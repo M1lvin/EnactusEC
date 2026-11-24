@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
-  'К содержимому': 'Skip to content', 'О нас': 'About us', 'Проекты': 'Projects', 'Достижения': 'Achievements', 'Партнёрам': 'Partners', 'Присоединиться': 'Join us', 'О клубе': 'About the club', 'Команда': 'Team', 'Достижения команды': 'Team achievements', 'Мы —': 'We are',
+  'К содержимому': 'Skip to content', 'О нас': 'About us', 'Проекты': 'Projects', 'Достижения': 'Achievements', 'Партнёрам': 'Partners', 'Студенты': 'Students', 'Присоединиться': 'Join us', 'О клубе': 'About the club', 'Команда': 'Team', 'Достижения команды': 'Team achievements', 'Мы —': 'We are',
   'Меню': 'Menu', 'Подменю': 'submenu', 'О нас submenu': 'About us submenu', 'Проекты submenu': 'Projects submenu', 'Достижения submenu': 'Achievements submenu', 'Партнёрам submenu': 'Partners submenu', 'Основная навигация': 'Main navigation', 'Навигация в подвале': 'Footer navigation',
   'Клубный постер Enactus EC': 'Enactus EC club poster', 'Команда Enactus EC': 'Enactus EC team', 'Команда Enactus EC с флагом Enactus и табличкой Инженерного колледжа': 'Enactus EC team with the Enactus flag and Engineering College sign', 'Команда Enactus Инженерного колледжа Light Academy, Бишкек': 'The Enactus team of Light Academy Engineering College, Bishkek',
   'Команда людей, которых объединяет желание расти, учиться и создавать реальные изменения': 'A team united by the desire to grow, learn and create real change', 'Enactus EC объединяет студентов, которые хотят развиваться, поддерживать друг друга и превращать идеи в действия.': 'Enactus EC brings together students who want to grow, support one another and turn ideas into action.',

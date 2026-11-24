@@ -16,7 +16,7 @@ export default function Footer({ clubName, contacts }) {
       <div className="ec-footer-top"><Link to="/" aria-label={`${clubName} — ${t('Главная')}`}><ClubLogo alt={clubName} dark /></Link><Link className="ec-action" to="/join">{t('Присоединиться')} <span aria-hidden="true">↗</span></Link></div>
       <div className="ec-footer-grid">
         <div><h2>{clubName}</h2><p>{t(contacts.address)}</p><a className="ec-social-link" href={contacts.instagram.href}>Instagram · {contacts.instagram.label} <span aria-hidden="true">↗</span></a></div>
-        <nav aria-label={t('Навигация в подвале')}><h2>{t('О клубе')}</h2>{navigation.filter(link => link.id !== 'join').map(link => <Link key={link.id} to={link.to}>{t(link.label)}</Link>)}<Link to="/team">{t('Команда')}</Link></nav>
+        <nav aria-label={t('Навигация в подвале')}><h2>{t('О клубе')}</h2>{navigation.filter(link => link.id !== 'join').map(link => <Link key={link.id} to={link.to}>{t(link.label)}</Link>)}</nav>
         <div><h2>{t('Контакты')}</h2><div className="ec-contact-links"><span>{t('Телефон колледжа')}</span><a href={contacts.phone.href}>{contacts.phone.label}</a><a href={contacts.website.href}>{contacts.website.label}</a><small>{t('Контакты необходимо проверить у клуба.')}</small></div><TodoNotice>{t(contacts.email || 'TODO: почта клуба.')}</TodoNotice></div>
       </div>
       <div className="ec-footer-bottom"><TodoNotice>{t(contacts.legal || 'TODO: юридическая строка и копирайт.')}</TodoNotice><button className="ec-back-top" type="button" onClick={goToTop}>{t('Наверх')} <span aria-hidden="true">↑</span></button></div>

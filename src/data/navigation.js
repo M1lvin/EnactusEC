@@ -15,5 +15,9 @@ export const navigation = [
     { id: 'partners-info', label: 'Партнёрам', to: '/partners' },
     { id: 'partners-projects', label: 'Проекты', to: '/projects' },
   ] },
+  { id: 'students', label: 'Студенты', to: '/team', children: [
+    { id: 'students-team', label: 'Команда', to: '/team' },
+    { id: 'students-join', label: 'Присоединиться', to: '/join' },
+  ] },
   { id: 'join', label: 'Присоединиться', to: '/join' },
 ]
