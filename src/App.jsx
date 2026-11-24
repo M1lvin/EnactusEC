@@ -9,10 +9,11 @@ import TeamPage from './pages/TeamPage.jsx'
 import PartnersPage from './pages/PartnersPage.jsx'
 import JoinPage from './pages/JoinPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import { LanguageProvider } from './context/LanguageContext.jsx'
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <LanguageProvider><BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
@@ -26,6 +27,6 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </BrowserRouter></LanguageProvider>
   )
 }

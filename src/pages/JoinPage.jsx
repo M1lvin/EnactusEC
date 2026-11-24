@@ -4,6 +4,7 @@ import { media } from '../data/media.js'
 import { useEffect, useRef, useState } from 'react'
 import TodoNotice from '../components/TodoNotice.jsx'
 import './JoinPage.css'
+import { useLanguage } from '../context/LanguageContext.jsx'
 
 const initialValues = { name: '', group: '', phone: '', motivation: '' }
 
@@ -19,6 +20,7 @@ function validateField(name, value) {
 }
 
 export default function JoinPage() {
+  const { t } = useLanguage()
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
@@ -63,37 +65,37 @@ export default function JoinPage() {
 
   if (submitted) return (
     <main className="ec-page ec-join-success">
-      <h1 ref={successRef} tabIndex={-1}>Поля успешно проверены</h1>
-      <TodoNotice>Заявка не отправлена в клуб. Это демонстрация проверки полей; личные данные не сохранены. TODO: согласовать способ передачи заявки.</TodoNotice>
+      <h1 ref={successRef} tabIndex={-1}>{t('Поля успешно проверены')}</h1>
+      <TodoNotice>{t('Заявка не отправлена в клуб. Это демонстрация проверки полей; личные данные не сохранены. TODO: согласовать способ передачи заявки.')}</TodoNotice>
     </main>
   )
 
   return (
     <main>
-      <PageHero title="Присоединиться" intro="Стать частью Enactus EC" /><div className="ec-page ec-page-content ec-join-layout"><div><h2>Начнём со знакомства</h2><TodoNotice>TODO: условия вступления уточняются у клуба. Сейчас работает только проверка полей: заявка не отправляется, личные данные не сохраняются.</TodoNotice>
+      <PageHero title="Присоединиться" intro="Стать частью Enactus EC" /><div className="ec-page ec-page-content ec-join-layout"><div><h2>{t('Начнём со знакомства')}</h2><TodoNotice>{t('TODO: условия вступления уточняются у клуба. Сейчас работает только проверка полей: заявка не отправляется, личные данные не сохраняются.')}</TodoNotice>
       <form ref={formRef} className="ec-join-form" noValidate onSubmit={onSubmit} autoComplete="off">
         <div className="ec-join-field">
-          <label htmlFor="join-name">Имя</label><input {...fieldProps('name')} type="text" />
-          <span className="ec-join-hint" id="name-hint">Обязательное поле.</span>
-          {errors.name && <span className="ec-join-error" id="name-error">{errors.name}</span>}
+          <label htmlFor="join-name">{t('Имя')}</label><input {...fieldProps('name')} type="text" />
+          <span className="ec-join-hint" id="name-hint">{t('Обязательное поле.')}</span>
+          {errors.name && <span className="ec-join-error" id="name-error">{t(errors.name)}</span>}
         </div>
         <div className="ec-join-field">
-          <label htmlFor="join-group">Группа</label><input {...fieldProps('group')} type="text" />
-          <span className="ec-join-hint" id="group-hint">Укажите свою группу. Обязательное поле.</span>
-          {errors.group && <span className="ec-join-error" id="group-error">{errors.group}</span>}
+          <label htmlFor="join-group">{t('Группа')}</label><input {...fieldProps('group')} type="text" />
+          <span className="ec-join-hint" id="group-hint">{t('Укажите свою группу. Обязательное поле.')}</span>
+          {errors.group && <span className="ec-join-error" id="group-error">{t(errors.group)}</span>}
         </div>
         <div className="ec-join-field">
-          <label htmlFor="join-phone">Телефон</label><input {...fieldProps('phone')} type="tel" inputMode="tel" />
-          <span className="ec-join-hint" id="phone-hint">Формат: +996 и 9 цифр или 9–12 цифр. Обязательное поле.</span>
-          {errors.phone && <span className="ec-join-error" id="phone-error">{errors.phone}</span>}
+          <label htmlFor="join-phone">{t('Телефон')}</label><input {...fieldProps('phone')} type="tel" inputMode="tel" />
+          <span className="ec-join-hint" id="phone-hint">{t('Формат: +996 и 9 цифр или 9–12 цифр. Обязательное поле.')}</span>
+          {errors.phone && <span className="ec-join-error" id="phone-error">{t(errors.phone)}</span>}
         </div>
         <div className="ec-join-field">
-          <label htmlFor="join-motivation">Почему хочу вступить</label><textarea {...fieldProps('motivation')} minLength={20} />
-          <span className="ec-join-hint" id="motivation-hint">Не менее 20 символов. Обязательное поле.</span>
-          {errors.motivation && <span className="ec-join-error" id="motivation-error">{errors.motivation}</span>}
+          <label htmlFor="join-motivation">{t('Почему хочу вступить')}</label><textarea {...fieldProps('motivation')} minLength={20} />
+          <span className="ec-join-hint" id="motivation-hint">{t('Не менее 20 символов. Обязательное поле.')}</span>
+          {errors.motivation && <span className="ec-join-error" id="motivation-error">{t(errors.motivation)}</span>}
         </div>
-        <button className="ec-join-submit" type="submit">Проверить заявку</button>
-      </form></div><aside className="ec-join-aside"><ClubPhoto photo={media.clubPoster} className="ec-photo" /><p className="ec-photo-caption">Клубный постер Enactus EC</p></aside></div>
+        <button className="ec-join-submit" type="submit">{t('Проверить заявку')}</button>
+      </form></div><aside className="ec-join-aside"><ClubPhoto photo={media.clubPoster} className="ec-photo" /><p className="ec-photo-caption">{t('Клубный постер Enactus EC')}</p></aside></div>
     </main>
   )
 }

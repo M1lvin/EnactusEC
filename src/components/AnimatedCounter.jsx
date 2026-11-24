@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function AnimatedCounter({ value, label, duration = 1400, todo = false }) {
+  const { t } = useLanguage()
   const [displayValue, setDisplayValue] = useState(0)
   const ref = useRef(null)
 
@@ -50,7 +52,7 @@ export default function AnimatedCounter({ value, label, duration = 1400, todo = 
       <span className="ec-stat-number" aria-hidden="true">{Number.isFinite(value) ? displayValue : '—'}</span>
       <span className="ec-sr-only">{Number.isFinite(value) ? value : 'Данные отсутствуют'}</span>
       <span>{label}</span>
-      {todo && <small>Демонстрационное значение · TODO: подтвердить</small>}
+      {todo && <small>{t('Демонстрационное значение · TODO: подтвердить')}</small>}
     </div>
   )
 }

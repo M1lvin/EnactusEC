@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import NavigationPanel from './NavigationPanel.jsx'
 import ClubLogo from './ClubLogo.jsx'
+import { useLanguage } from '../context/LanguageContext.jsx'
 import './Header.css'
 
 export default function Header({ links, clubName, description }) {
+  const { language, setLanguage, t } = useLanguage()
   const [open, setOpen] = useState(false)
   const [panel, setPanel] = useState(null)
   const menuRef = useRef(null)
@@ -83,22 +85,26 @@ export default function Header({ links, clubName, description }) {
               if (!event.currentTarget.contains(event.relatedTarget)) setPanel(current => current === link.id ? null : current)
             }}>
             <div className="nav-item">
-              <NavLink className="nav-primary" id={`nav-${link.id}`} to={link.to} end={link.to === '/'} onClick={closeNavigation}>{link.label}</NavLink>
+              <NavLink className="nav-primary" id={`nav-${link.id}`} to={link.to} end={link.to === '/'} onClick={closeNavigation}>{t(link.label)}</NavLink>
               {link.children?.length > 0 && <button ref={element => { buttons.current[link.id] = element }} className="nav-disclosure" type="button"
-                aria-label={`Подменю «${link.label}»`} aria-expanded={panel === link.id} aria-controls={`panel-${link.id}`}
+                aria-label={language === 'en' ? `${t(link.label)} submenu` : `Подменю «${link.label}»`} aria-expanded={panel === link.id} aria-controls={`panel-${link.id}`}
                 onClick={() => setPanel(current => current === link.id ? null : link.id)}
                 onKeyDown={event => { if (event.key === 'ArrowDown') { event.preventDefault(); openPanel(link.id, true) } }}>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
               </button>}
             </div>
-            {link.children?.length > 0 && <NavigationPanel item={link} description={description} open={panel === link.id} onNavigate={closeNavigation} />}
+            {link.children?.length > 0 && <NavigationPanel item={{...link, label:t(link.label), children:link.children.map(child=>({...child,label:t(child.label)}))}} description={t(description)} open={panel === link.id} onNavigate={closeNavigation} />}
           </div>
         ))}
-        {join && <NavLink className="ec-join ec-mobile-join" to={join.to} onClick={closeNavigation}>{join.label}</NavLink>}
+        {join && <NavLink className="ec-join ec-mobile-join" to={join.to} onClick={closeNavigation}>{t(join.label)}</NavLink>}
       </nav>
       <div className="ec-header-actions">
-
-        {join && <NavLink className="ec-join" to={join.to} onClick={closeNavigation}>{join.label}</NavLink>}
+        {join && <NavLink className="ec-join" to={join.to} onClick={closeNavigation}>{t(join.label)}</NavLink>}
+        <div className="ec-language-switch" aria-label={language === 'en' ? 'Choose language' : 'Выбрать язык'}>
+          <button type="button" lang="en" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
+          <span aria-hidden="true" />
+          <button type="button" lang="ru" aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>RU</button>
+        </div>
       </div>
       </div>
     </header>

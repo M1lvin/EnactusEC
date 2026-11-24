@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom'
 import './PageHero.css'
+import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function PageHero({ title, intro, children }) {
+  const { t } = useLanguage()
+  title = t(title)
   return <>
     <header className="ec-page-hero"><div className="ec-container">
       <p className="ec-kicker">Enactus EC</p><h1>{title}</h1>
-      {intro && <p className="ec-intro">{intro}</p>}{children}
+      {intro && <p className="ec-intro">{t(intro)}</p>}{children}
     </div></header>
-    <nav className="ec-breadcrumb ec-container" aria-label="Хлебные крошки"><Link to="/">Главная</Link><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>
+    <nav className="ec-breadcrumb ec-container" aria-label={t('Хлебные крошки')}><Link to="/">{t('Главная')}</Link><span aria-hidden="true"> / </span><span aria-current="page">{title}</span></nav>
   </>
 }
