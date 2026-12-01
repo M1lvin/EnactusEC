@@ -6,10 +6,21 @@ import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function Hero({ slogan, affiliation }) {
   const { t } = useLanguage()
-  return <section className="ec-home-hero" aria-labelledby="hero-title">
-    <div className="ec-hero-photo"><ClubPhoto photo={media.team} priority />
-      <div className="ec-hero-caption"><div className="ec-container"><p className="ec-kicker">{t(affiliation)}</p><h1 id="hero-title">{t('Мы —')} <span>Enactus EC</span></h1></div></div>
-    </div>
-    <div className="ec-hero-message"><div className="ec-container"><p>{t(slogan)}</p><ActionLink to="/join">{t('Присоединиться')}</ActionLink></div></div>
-  </section>
+  return (
+    <section className="ec-home-hero" aria-labelledby="hero-title">
+      <div className="ec-container ec-hero-layout">
+        <div className="ec-hero-copy">
+          <h1 id="hero-title"><span>{t('Мы —')}</span>{' '}Enactus EC</h1>
+          <p className="ec-hero-affiliation">{t(affiliation)}</p>
+          <p className="ec-hero-description">{t(slogan)}</p>
+          <div className="ec-hero-action">
+            <ActionLink to="/join">{t('Присоединиться')}</ActionLink>
+          </div>
+        </div>
+        <div className="ec-hero-photo">
+          <ClubPhoto photo={media.team} priority />
+        </div>
+      </div>
+    </section>
+  )
 }
