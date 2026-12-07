@@ -1,11 +1,17 @@
 .ec-home-hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(440px, 80svh, 850px);
   overflow: hidden;
   background: var(--bg);
 }
 .ec-home-hero .ec-hero-photo {
   display: block;
   width: 100%;
-  height: clamp(245px, 47svh, 600px);
+  position: absolute;
+  inset: 0;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 43%;
   filter: brightness(.88) contrast(1.07) saturate(.91);
@@ -13,7 +19,7 @@
 .ec-hero-panel {
   position: relative;
   isolation: isolate;
-  margin-top: clamp(-100px, -8vw, -62px);
+  margin-top: clamp(180px, 36svh, 420px);
   padding: clamp(58px, 6vw, 84px) 7vw clamp(36px, 3.8vw, 56px);
   text-align: center;
 }
@@ -30,25 +36,21 @@
 .band-yellow {
   --band: #ffbf23;
   --shape: polygon(0 3%, 90% 38%, 0 68%);
-  --from: -102%;
   --step: 0;
 }
 .band-white {
   --band: #fff;
   --shape: polygon(0 37%, 100% 9.5%, 100% 100%, 0 100%);
-  --from: 102%;
   --step: 1;
 }
 .band-gray {
   --band: #e6e7e4;
   --shape: polygon(0 46%, 48% 100%, 0 100%);
-  --from: -102%;
   --step: 2;
 }
 .band-gold {
   --band: #bc851c;
   --shape: polygon(37% 100%, 100% 62%, 100% 100%);
-  --from: 102%;
   --step: 3;
 }
 :root[data-theme="dark"] .band-white { --band: var(--bg); }
@@ -62,15 +64,18 @@
   text-wrap: balance;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ec-hero-panel { --band-time: 520ms; --text-time: 820ms; }
+  .ec-hero-panel { --photo-pause: 550ms; --band-time: 520ms; --text-time: 820ms; }
   .ec-hero-bands i {
-    animation: ec-band-arrive var(--band-time) linear calc(var(--step) * var(--band-time)) backwards;
+    animation: ec-band-arrive var(--band-time) linear calc(var(--photo-pause) + var(--step) * var(--band-time)) backwards;
   }
   .ec-hero-panel h1 {
-    animation: ec-hero-reveal var(--text-time) ease-in-out calc(4 * var(--band-time)) backwards;
+    animation: ec-hero-reveal var(--text-time) ease-in-out calc(var(--photo-pause) + 4 * var(--band-time)) backwards;
   }
   .ec-hero-panel .ec-action {
-    animation: ec-hero-reveal 450ms ease-out calc(4 * var(--band-time) + var(--text-time)) backwards;
+    animation: ec-hero-reveal 450ms ease-out calc(var(--photo-pause) + 4 * var(--band-time) + var(--text-time)) backwards;
+  }
+  .ec-home-hero[data-photo-ready="false"] :is(.ec-hero-bands i, h1, .ec-action) {
+    animation-play-state: paused;
   }
   .ec-hero-panel .ec-action:focus-visible { animation: none; }
   @keyframes ec-hero-reveal {
@@ -78,11 +83,11 @@
     to { opacity: 1; transform: translateY(0); filter: none; }
   }
   @keyframes ec-band-arrive {
-    from { transform: translateX(var(--from)); }
-    to { transform: translateX(0); }
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
   }
 }
 @media (max-width: 600px) {
-  .ec-home-hero .ec-hero-photo { height: auto; }
+  .ec-home-hero .ec-hero-photo { object-position: 50% 36%; }
   .band-gray { --shape: polygon(0 54%, 40% 100%, 0 100%); }
 }
