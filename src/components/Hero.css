@@ -64,7 +64,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .ec-hero-panel { --band-time: 520ms; --text-time: 820ms; }
   .ec-hero-bands i {
-    animation: ec-band-arrive var(--band-time) cubic-bezier(.3,.68,.24,1) calc(var(--step) * var(--band-time)) backwards;
+    animation: ec-band-arrive var(--band-time) linear calc(var(--step) * var(--band-time)) backwards;
   }
   .ec-hero-panel h1 {
     animation: ec-hero-reveal var(--text-time) ease-in-out calc(4 * var(--band-time)) backwards;
@@ -78,8 +78,8 @@
     to { opacity: 1; transform: translateY(0); filter: none; }
   }
   @keyframes ec-band-arrive {
-    from { transform: translate(var(--from), 22%); opacity: 0; }
-    to { transform: translate(0, 0); opacity: 1; }
+    from { transform: translateX(var(--from)); }
+    to { transform: translateX(0); }
   }
 }
 @media (max-width: 600px) {
