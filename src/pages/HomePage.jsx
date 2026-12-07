@@ -19,7 +19,7 @@ export default function HomePage() {
   const { t } = useLanguage()
   return (
     <main className="ec-home">
-      <Hero slogan={site.slogan} affiliation={site.affiliation} photo={site.heroPhoto} />
+      <Hero />
       <AboutPreview text={site.aboutText} />
       <RevealSection className="ec-section ec-reveal ec-home-stats" aria-labelledby="home-stats"><div className="ec-container">
         <SectionTitle title={<span id="home-stats">{t('В цифрах')}</span>} description={t('Демонстрационные значения. Данные уточняются у клуба.')} />

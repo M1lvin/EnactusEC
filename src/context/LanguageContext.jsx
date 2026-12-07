@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'В Enactus EC мы учимся друг у друга и вместе превращаем студенческие идеи в проекты.': 'At Enactus EC, we learn from one another and turn student ideas into projects together.',
+  'Узнать больше': 'Learn More',
   'К содержимому': 'Skip to content', 'О нас': 'About us', 'Проекты': 'Projects', 'Достижения': 'Achievements', 'Партнёрам': 'Partners', 'Студенты': 'Students', 'Присоединиться': 'Join us', 'О клубе': 'About the club', 'Команда': 'Team', 'Достижения команды': 'Team achievements', 'Мы —': 'We are',
   'Меню': 'Menu', 'Подменю': 'submenu', 'О нас submenu': 'About us submenu', 'Проекты submenu': 'Projects submenu', 'Достижения submenu': 'Achievements submenu', 'Партнёрам submenu': 'Partners submenu', 'Основная навигация': 'Main navigation', 'Навигация в подвале': 'Footer navigation',
   'Клубный постер Enactus EC': 'Enactus EC club poster', 'Команда Enactus EC': 'Enactus EC team', 'Команда Enactus EC с флагом Enactus и табличкой Инженерного колледжа': 'Enactus EC team with the Enactus flag and Engineering College sign', 'Команда Enactus Инженерного колледжа Light Academy, Бишкек': 'The Enactus team of Light Academy Engineering College, Bishkek',
