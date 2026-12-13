@@ -291,32 +291,99 @@
 }
 
 .ec-about-join {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding: clamp(24px, 6vw, 72px);
-  background: var(--accent);
+  --ticket-notch: clamp(10px, 1.55vw, 20px);
+  --ticket-padding: clamp(24px, 5vw, 68px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(235px, 31%);
+}
+
+.ec-about-join-copy,
+.ec-about-join-stub {
+  --ticket-top: 100% 0;
+  --ticket-bottom: 100% 100%;
+  --ticket-paper: var(--surface);
+  background:
+    radial-gradient(circle at var(--ticket-top), transparent var(--ticket-notch), var(--ticket-paper) calc(var(--ticket-notch) + 1px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--ticket-bottom), transparent var(--ticket-notch), var(--ticket-paper) calc(var(--ticket-notch) + 1px)) bottom / 100% 51% no-repeat;
+}
+
+.ec-about-join-copy {
+  padding: var(--ticket-padding);
 }
 
 .ec-site .ec-about-join h2 {
   margin: 0;
+  font-size: clamp(1.45rem, 3.5vw, 2.6rem);
+  line-height: 1.04;
+}
+
+.ec-about-join h2 strong {
+  display: block;
+  margin-top: .05em;
+  font-size: clamp(2.65rem, 7.3vw, 6.6rem);
+  letter-spacing: -.055em;
+}
+
+.ec-about-join-copy p {
+  margin-top: clamp(14px, 2vw, 24px);
+  color: var(--muted);
+}
+
+.ec-about .ec-about-join-stub {
+  --ticket-top: 0 0;
+  --ticket-bottom: 0 100%;
+  --ticket-paper: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(26px, 3.8vw, 52px);
   color: var(--on-accent);
+  font-weight: 800;
+  text-decoration: none;
 }
 
-.ec-about-join .ec-action {
-  background: var(--ink);
-  color: var(--on-ink) !important;
-  --focus: var(--on-accent);
+.ec-about-join-stub::before {
+  position: absolute;
+  inset: var(--ticket-notch) auto var(--ticket-notch) 1px;
+  border-inline-start: 2px dashed #201e1777;
+  content: '';
 }
 
-.ec-about-join .ec-action:hover {
-  background: var(--on-ink);
-  color: var(--ink) !important;
+.ec-about-join-arrow {
+  align-self: flex-end;
+  display: grid;
+  place-items: center;
+  width: clamp(50px, 6vw, 82px);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1;
+}
+
+.ec-about-join-stub:is(:hover, :focus-visible) .ec-about-join-arrow {
+  background: var(--on-accent);
+  color: var(--accent);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ec-about-join-stub {
+    transition: transform 250ms cubic-bezier(.2, .75, .25, 1);
+  }
+
+  .ec-about-join-stub:focus-visible {
+    transform: translateX(6px);
+  }
+
+  @media (hover: hover) and (min-width: 768px) {
+    .ec-about-join-stub:hover {
+      transform: translateX(8px) rotate(-1.5deg);
+    }
+  }
+
   .ec-about-project-visual img {
     transition: transform 360ms ease;
   }
@@ -411,5 +478,37 @@
 
   .ec-about-projects > ul > li[data-project] {
     grid-column: auto;
+  }
+
+  .ec-about-join {
+    grid-template-columns: 1fr;
+  }
+
+  .ec-about-join-copy {
+    --ticket-top: 0 100%;
+    --ticket-bottom: 100% 100%;
+  }
+
+  .ec-about-join-copy,
+  .ec-about-join-stub {
+    background-position: left, right;
+    background-size: 51% 100%;
+  }
+
+  .ec-about .ec-about-join-stub {
+    --ticket-bottom: 100% 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 18px var(--ticket-padding);
+  }
+
+  .ec-about-join-stub::before {
+    inset: 1px var(--ticket-notch) auto;
+    border-inline-start: 0;
+    border-top: 2px dashed #201e1777;
+  }
+
+  .ec-about-join-stub:focus-visible {
+    transform: none;
   }
 }

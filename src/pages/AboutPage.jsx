@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import ActionLink from '../components/ActionLink.jsx'
 import ClubPhoto from '../components/ClubPhoto.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
@@ -100,8 +99,14 @@ export default function AboutPage() {
 
         <RevealSection aria-labelledby="about-join">
           <div className="ec-about-join ec-container">
-            <h2 id="about-join">{t('Стать частью Enactus EC')}</h2>
-            <ActionLink to="/join">{t('Присоединиться')}</ActionLink>
+            <div className="ec-about-join-copy">
+              <h2 id="about-join">{t('Стать частью')} <strong>Enactus EC</strong></h2>
+              <p>{t('Расскажите, почему хотите вступить.')}</p>
+            </div>
+            <Link className="ec-about-join-stub" to="/join">
+              <span>{t('Присоединиться')}</span>
+              <span className="ec-about-join-arrow" aria-hidden="true">↗</span>
+            </Link>
           </div>
         </RevealSection>
       </div>
