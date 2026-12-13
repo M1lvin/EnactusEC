@@ -13,11 +13,9 @@
 .ec-project-detail-heading .ec-badge { display: inline-block; margin-top: 16px; }
 .ec-project-detail-copy { max-width: 65ch; font-size: clamp(1rem, 1.4vw, 1.125rem); }
 .ec-project-detail-copy .ec-todo { margin-top: 0; }
-.ec-site .ec-project-detail-copy h3 { margin: 28px 0 8px; font-size: 1.375rem; }
 .ec-project-detail-copy ul { margin: 0; padding-inline-start: 1.15em; }
 .ec-project-detail-copy li + li { margin-top: 12px; }
 .ec-project-detail-copy li::marker { color: var(--accent-text); }
-.ec-project-detail-copy .ec-project-members { margin-top: 24px; font-weight: 600; }
 @media (max-width: 767px) {
   .ec-project-detail-section { grid-template-columns: 1fr; gap: 20px; padding-block: 28px; }
   .ec-project-detail-heading .ec-badge { margin-top: 12px; }

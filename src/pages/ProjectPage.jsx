@@ -1,4 +1,5 @@
 import PageHero from '../components/PageHero.jsx'
+import EasyGoPage from './EasyGoPage.jsx'
 import { Link, useParams } from 'react-router-dom'
 import TodoNotice from '../components/TodoNotice.jsx'
 import { projects } from '../data/projects.js'
@@ -35,8 +36,10 @@ export default function ProjectPage() {
     </main>
   )
 
+  if (project.id === 'easygo') return <EasyGoPage project={project} />
+
   const direction = directions.find(item => item.id === project.direction)
-  const { payment, team, features = [] } = project
+  const { features = [] } = project
   const inDevelopment = Boolean(project.statusNote)
 
   return (
@@ -74,28 +77,11 @@ export default function ProjectPage() {
             {project.result ? <p>{t(project.result)}</p> : <TodoNotice>{t('TODO: результат уточняется у команды.')}</TodoNotice>}
           </DetailSection>
         )}
-        {payment && (
-          <DetailSection id="project-payment" title={payment.title} inDevelopment={inDevelopment}>
-            <p>{t(payment.summary)}</p>
-            <h3>{t('Для пассажира')}</h3>
-            <p>{t(payment.passenger)}</p>
-            <h3>{t('Для сервиса')}</h3>
-            <p>{t(payment.service)}</p>
-          </DetailSection>
-        )}
         {(features.length > 0 || project.todo) && (
           <DetailSection id="project-features" title={project.featuresTitle || 'Функции'} inDevelopment={inDevelopment}>
             {features.length > 0 ? (
               <ul>{features.map(feature => <li key={feature.id}>{t(feature.label)}</li>)}</ul>
             ) : <TodoNotice>{t('TODO: список функций уточняется у команды.')}</TodoNotice>}
-          </DetailSection>
-        )}
-        {team && (
-          <DetailSection id="project-team" title="Команда проекта">
-            <p>{t(team.history)}</p>
-            <ul className="ec-project-members" lang="ru">
-              {team.members.map(name => <li key={name}>{name}</li>)}
-            </ul>
           </DetailSection>
         )}
       </div>

@@ -2,6 +2,22 @@
 .ec-project-card { position: relative; min-width: 0; background: var(--surface); border: 0; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow var(--transition); }
 .ec-project-card:hover { box-shadow: 0 5px 0 var(--accent); }
 .ec-project-card:focus-within { outline: 3px solid var(--focus); outline-offset: 5px; }
+.eg-cover {
+  --road-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 240px;
+  background: radial-gradient(ellipse at bottom, #3d0b60, #0b0a10 72%);
+  border-bottom: 8px solid var(--accent);
+  font-size: clamp(42px, 5vw, 66px);
+}
+.eg-cover .eg-road { width: 100%; border-width: 2px; }
+.eg-cover .eg-pin { left: 75%; }
+@media (max-width: 767px) {
+  .eg-cover { --road-height: 56px; height: 190px; }
+}
 .ec-project-cover { min-height: 240px; padding: 36px; display: flex; flex-direction: column; justify-content: flex-end; background: var(--ink); color: var(--on-ink); border-bottom: 8px solid var(--accent); }
 .ec-project-cover b { font: 900 64px/1.1 var(--heading); color: var(--accent); }
 .ec-project-cover span { margin-top: 14px; font-size: 13px; color: var(--ink-muted); }
