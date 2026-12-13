@@ -1,5 +1,9 @@
 import presentation from '../media/easygo-presentation.jpg'
 import ecoBrewPresentation from '../media/ecobrew-presentation.webp'
+import ecoBrewLogo from '../media/project-logos/ecobrew.png'
+import easyGoLogo from '../media/project-logos/easygo.png'
+import keepoLogo from '../media/project-logos/keepo.png'
+import saktaLogo from '../media/project-logos/sakta.png'
 
 const easyGoSolution = 'В EasyGO водители и пассажиры находят друг друга и сами выбирают подходящую поездку.'
 
@@ -7,6 +11,7 @@ export const projects = [
   {
     id: 'ecobrew',
     name: 'EcoBrew',
+    logo: ecoBrewLogo,
     exhibition: 'EXPO 2026 «Жаштар Стартаптары»',
     direction: null, // TODO: заполнить у команды.
     description: 'EcoBrew перерабатывает кофейный жмых в продукт, который можно использовать в цветочном салоне.',
@@ -18,6 +23,7 @@ export const projects = [
   {
     id: 'easygo',
     name: 'EasyGO',
+    logo: easyGoLogo,
     instagram: 'https://www.instagram.com/easygo_kg_/',
     wordmark: ['Easy', 'GO!'],
     exhibition: 'EXPO 2026 «Жаштар Стартаптары»',
@@ -85,6 +91,7 @@ export const projects = [
   {
     id: 'keepo',
     name: 'KEEPO',
+    logo: keepoLogo,
     direction: null, // TODO: подтвердить направление у клуба.
     description: 'KEEPO разрабатывает решения для личной безопасности.',
     featuresTitle: 'Направления проекта',
@@ -97,6 +104,7 @@ export const projects = [
   {
     id: 'sakta',
     name: 'SAKTA',
+    logo: saktaLogo,
     direction: null, // TODO: подтвердить направление у клуба.
     description: 'SAKTA — приложение для покупки вечерней выпечки и десертов со скидкой в пекарнях и кофейнях Бишкека.',
     statusNote: 'Команда анонсировала запуск.',

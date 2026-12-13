@@ -190,8 +190,8 @@
 }
 
 .ec-about-project-card {
-  display: grid;
-  grid-template-rows: auto 1fr;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -204,7 +204,7 @@
   place-items: center;
   height: clamp(156px, 18vw, 248px);
   overflow: hidden;
-  background: var(--chrome);
+  background: var(--about-logo-bg, var(--chrome));
 }
 
 .ec-about-project-visual img {
@@ -216,58 +216,29 @@
   object-position: center 41%;
 }
 
-[data-project="easygo"] .ec-about-project-visual {
-  --road-height: clamp(52px, 6vw, 82px);
-  background: #271841;
+.ec-about-project-visual .ec-about-project-logo {
+  position: static;
+  width: min(72%, 218px);
+  height: min(94%, 218px);
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
 }
 
-[data-project="easygo"] .eg-road {
-  width: 116%;
-  min-width: 116%;
-  justify-self: center;
-  transform: rotate(-12deg);
+.ec-about-projects [data-project="ecobrew"] {
+  --about-logo-bg: #2e2119;
 }
 
-[data-project="keepo"] .ec-about-project-visual {
-  background: repeating-radial-gradient(circle at center, transparent 0 20px, #283d3729 21px 22px, transparent 23px 36px), #bcd4c6;
+.ec-about-projects [data-project="easygo"] {
+  --about-logo-bg: #160923;
 }
 
-[data-project="keepo"] .ec-about-project-mark {
-  display: grid;
-  place-items: center;
-  width: 62px;
-  aspect-ratio: 1;
-  border-radius: 50% 50% 0 50%;
-  background: #244b3e;
-  transform: translateY(-10%) rotate(45deg);
+.ec-about-projects [data-project="keepo"] {
+  --about-logo-bg: #ecebe6;
 }
 
-[data-project="keepo"] .ec-about-project-mark::after {
-  width: 20px;
-  aspect-ratio: 1;
-  border: 4px solid #dcefe1;
-  border-radius: 50%;
-  content: '';
-}
-
-[data-project="sakta"] .ec-about-project-visual {
-  background: repeating-linear-gradient(135deg, transparent 0 20px, #8a43251c 21px 22px), #f0bd97;
-}
-
-[data-project="sakta"] .ec-about-project-mark {
-  display: grid;
-  place-items: center;
-  width: clamp(110px, 17vw, 185px);
-  aspect-ratio: 1.8;
-  background: #743c2c;
-  color: #ffe6ca;
-  clip-path: polygon(0 0, 100% 0, 100% 38%, 93% 50%, 100% 62%, 100% 100%, 0 100%, 0 62%, 7% 50%, 0 38%);
-  transform: rotate(-11deg);
-}
-
-[data-project="sakta"] .ec-about-project-mark::after {
-  font: 900 clamp(36px, 6vw, 72px)/1 var(--heading);
-  content: '%';
+.ec-about-projects [data-project="sakta"] {
+  --about-logo-bg: linear-gradient(125deg, #1e7b5c, #124d43);
 }
 
 .ec-about-project-copy {

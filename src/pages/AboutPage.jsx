@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import ActionLink from '../components/ActionLink.jsx'
 import ClubPhoto from '../components/ClubPhoto.jsx'
-import { EasyGoRoad } from '../components/EasyGoArt.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { teamLifeAlternates } from '../data/media.js'
@@ -74,11 +73,13 @@ export default function AboutPage() {
               {projects.map(project => (
                 <li key={project.id} data-project={project.id}>
                   <Link className="ec-about-project-card" to={`/projects/${project.id}`} aria-labelledby={`about-project-${project.id}`}>
-                    <div className="ec-about-project-visual">
-                      {project.id === 'easygo' ? <EasyGoRoad /> : project.image ? (
+                    {(project.logo || project.image) && <div className="ec-about-project-visual">
+                      {project.logo ? (
+                        <img className="ec-about-project-logo" src={project.logo} alt="" loading="lazy" decoding="async" />
+                      ) : (
                         <img src={project.image} alt={t(project.imageAlt || project.name)} loading="lazy" decoding="async" />
-                      ) : <span className="ec-about-project-mark" aria-hidden="true" />}
-                    </div>
+                      )}
+                    </div>}
                     <div className="ec-about-project-copy">
                       <h3 id={`about-project-${project.id}`}>
                         {project.wordmark?.join('') || project.name}<span aria-hidden="true">↗</span>
