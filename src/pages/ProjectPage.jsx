@@ -50,7 +50,7 @@ export default function ProjectPage() {
         {(project.image || project.todo) && (
           <div className="ec-project-media">
             {project.image
-              ? <img className="ec-project-detail-image" src={project.image} alt={project.name} />
+              ? <img className="ec-project-detail-image" src={project.image} alt={t(project.imageAlt || project.name)} />
               : <TodoNotice>{t('TODO: фото проекта. Скоро.')}</TodoNotice>}
           </div>
         )}
@@ -68,6 +68,7 @@ export default function ProjectPage() {
           </DetailSection>
         )) : (
           <DetailSection id="project-description" title="О проекте">
+            {project.statusNote && <p>{t(project.statusNote)}</p>}
             <p>{t(project.solution || project.description)}</p>
             {project.problem && <p>{t(project.problem)}</p>}
           </DetailSection>
@@ -83,6 +84,11 @@ export default function ProjectPage() {
               <ul>{features.map(feature => <li key={feature.id}>{t(feature.label)}</li>)}</ul>
             ) : <TodoNotice>{t('TODO: список функций уточняется у команды.')}</TodoNotice>}
           </DetailSection>
+        )}
+        {project.instagram && (
+          <div className="ec-actions">
+            <a className="ec-action" href={project.instagram}>{t('Instagram проекта')} <span aria-hidden="true">↗</span></a>
+          </div>
         )}
       </div>
     </main>

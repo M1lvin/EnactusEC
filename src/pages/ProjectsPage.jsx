@@ -19,7 +19,7 @@ export default function ProjectsPage() {
 
   return (
     <main>
-      <PageHero title="Проекты" intro="EcoBrew и EasyGO" /><div className="ec-page ec-page-content">
+      <PageHero title="Проекты" /><div className="ec-page ec-page-content">
       <ProjectFilter options={directions} value={direction} onChange={setDirection} />
       <div aria-live="polite" aria-atomic="true" className="ec-sr-only">
         {direction === 'all' ? `${t('Всего проектов')}: ${projects.length}` : `${t('По направлению найдено')}: ${filteredProjects.length}. ${t('Без подтверждённого направления')}: ${unassignedProjects.length}`}

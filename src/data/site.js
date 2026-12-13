@@ -10,7 +10,7 @@ export const site = {
   enactusSource: 'https://enactus.org/who-we-are/',
   // TODO: подтвердить расписание встреч и форматы участия в клубе.
   aboutActivities: [
-    { title: 'Развиваем проекты', description: 'Работаем над студенческими проектами EasyGO и EcoBrew.' },
+    { title: 'Развиваем проекты', description: 'Работаем над студенческими проектами EcoBrew, EasyGO, KEEPO и SAKTA.' },
     { title: 'Учимся друг у друга', description: 'Обмениваемся опытом на встречах и тимбилдингах, вместе превращаем идеи в проекты.' },
     { title: 'Выступаем на выставках', description: 'Представляем студенческие проекты и знакомимся с идеями других команд на Pre-EXPO и EXPO Enactus.' },
   ],

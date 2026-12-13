@@ -1,4 +1,5 @@
 import presentation from '../media/easygo-presentation.jpg'
+import ecoBrewPresentation from '../media/ecobrew-presentation.webp'
 
 const easyGoSolution = 'В EasyGO водители и пассажиры находят друг друга и сами выбирают подходящую поездку.'
 
@@ -8,18 +9,16 @@ export const projects = [
     name: 'EcoBrew',
     exhibition: 'EXPO 2026 «Жаштар Стартаптары»',
     direction: null, // TODO: заполнить у команды.
-    description: null, // TODO: заполнить у команды.
-    problem: null, // TODO: заполнить у команды.
-    solution: null, // TODO: заполнить у команды.
-    result: null, // TODO: заполнить у команды.
-    image: null, // TODO: заполнить у команды.
-    statusNote: null, // TODO: заполнить у команды.
-    features: [],
-    todo: true,
+    description: 'EcoBrew перерабатывает кофейный жмых в продукт, который можно использовать в цветочном салоне.',
+    result: 'По сообщению команды, первую партию EcoBrew использует цветочный салон CMD.',
+    image: ecoBrewPresentation,
+    imageAlt: 'Участники презентации показывают упаковки EcoBrew',
+    instagram: 'https://www.instagram.com/eco_brew.ec/',
   },
   {
     id: 'easygo',
     name: 'EasyGO',
+    instagram: 'https://www.instagram.com/easygo_kg_/',
     wordmark: ['Easy', 'GO!'],
     exhibition: 'EXPO 2026 «Жаштар Стартаптары»',
     direction: null, // TODO: заполнить у команды.
@@ -30,6 +29,7 @@ export const projects = [
     image: presentation,
     imageAlt: 'Студенты представляют EasyGO на сцене',
     statusNote: 'Некоторые функции в разработке',
+    statusLabel: 'В разработке',
     hero: {
       lead: 'В твоей машине есть',
       headline: 'свободное место.',
@@ -81,5 +81,26 @@ export const projects = [
       members: ['Айдин Калысбеков', 'Оятулло Сидиков', 'Камиль Али Гюрлер'],
     },
     todo: false,
+  },
+  {
+    id: 'keepo',
+    name: 'KEEPO',
+    direction: null, // TODO: подтвердить направление у клуба.
+    description: 'KEEPO разрабатывает решения для личной безопасности.',
+    featuresTitle: 'Направления проекта',
+    features: [
+      { id: 'kids', label: 'KEEPO Kids — компактный GPS-трекер для детей.' },
+      { id: 'sos', label: 'KEEPO SOS — экстренная помощь для женщин.' },
+    ],
+    instagram: 'https://www.instagram.com/keepo_kg/',
+  },
+  {
+    id: 'sakta',
+    name: 'SAKTA',
+    direction: null, // TODO: подтвердить направление у клуба.
+    description: 'SAKTA — приложение для покупки вечерней выпечки и десертов со скидкой в пекарнях и кофейнях Бишкека.',
+    statusNote: 'Команда анонсировала запуск.',
+    statusLabel: 'Анонс',
+    instagram: 'https://www.instagram.com/kg_sakta/',
   },
 ]

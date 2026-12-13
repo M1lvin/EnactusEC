@@ -21,7 +21,7 @@ export default function AboutPreview({ text }) {
             </Link>
             <Link to="/projects">
               <h3>{t('Наши проекты')}</h3>
-              <span>{t('EcoBrew и EasyGO')}</span>
+              <span>{t('Все проекты')}</span>
             </Link>
             <Link to="/team">
               <h3>{t('Наша команда')}</h3>

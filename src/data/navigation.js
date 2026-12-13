@@ -1,3 +1,5 @@
+import { projects } from './projects.js'
+
 export const navigation = [
   { id: 'about', label: 'О нас', to: '/about', children: [
     { id: 'about-club', label: 'О клубе', to: '/about' },
@@ -5,10 +7,9 @@ export const navigation = [
     { id: 'about-phrases', label: 'Слова, которые объединяют', to: '/about/phrases' },
     { id: 'about-contacts', label: 'Контакты', to: '/about/contacts' },
   ] },
-  { id: 'projects', label: 'Проекты', to: '/projects', children: [
-    { id: 'project-ecobrew', label: 'EcoBrew', to: '/projects/ecobrew' },
-    { id: 'project-easygo', label: 'EasyGO', to: '/projects/easygo' },
-  ] },
+  { id: 'projects', label: 'Проекты', to: '/projects', children: projects.map(project => ({
+    id: `project-${project.id}`, label: project.name, to: `/projects/${project.id}`,
+  })) },
   { id: 'achievements', label: 'Достижения', to: '/achievements', children: [
     { id: 'awards', label: 'Достижения команды', to: '/achievements' },
     { id: 'awards-stats', label: 'В цифрах', to: '/achievements/stats' },

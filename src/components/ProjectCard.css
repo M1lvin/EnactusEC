@@ -21,7 +21,8 @@
 .ec-project-cover { min-height: 240px; padding: 36px; display: flex; flex-direction: column; justify-content: flex-end; background: var(--ink); color: var(--on-ink); border-bottom: 8px solid var(--accent); }
 .ec-project-cover b { font: 900 64px/1.1 var(--heading); color: var(--accent); }
 .ec-project-cover span { margin-top: 14px; font-size: 13px; color: var(--ink-muted); }
-.ec-project-cover img { width: 100%; height: 240px; object-fit: cover; }
+.ec-project-cover:has(img) { padding: 0; }
+.ec-project-cover img { width: 100%; height: 232px; object-fit: cover; }
 .ec-card-copy { padding: 32px; display: flex; flex-direction: column; flex: 1; }
 .ec-card-copy .ec-meta { margin-bottom: 18px; }
 .ec-site .ec-project-card h3 { margin-bottom: 18px; font-size: 36px; }
@@ -31,3 +32,4 @@
 .ec-badge { border-radius: 4px; font-size: 12px; border-color: var(--accent-text); }
 .ec-card-copy .ec-card-more { margin: auto 0 0; padding-top: 24px; font-weight: 600; }
 @media(max-width:767px) { .ec-projects-grid { grid-template-columns: 1fr; } .ec-project-cover { min-height: 190px; padding: 26px; } .ec-card-copy { padding: 26px; } }
+@media(max-width:767px) { .ec-project-cover img { height: 182px; } }

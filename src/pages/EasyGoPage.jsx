@@ -94,6 +94,9 @@ function ProjectTeam({ project }) {
           {project.team.members.map(name => <li key={name}>{name}</li>)}
         </ul>
         <p className="eg-exhibition">{t(project.exhibition)}</p>
+        <div className="ec-actions">
+          <a className="ec-action" href={project.instagram}>{t('Instagram проекта')} <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <img src={project.image} alt={t(project.imageAlt)} width="2560" height="1708" loading="lazy" />
     </RevealSection>

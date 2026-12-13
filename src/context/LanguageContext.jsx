@@ -1,6 +1,17 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'EcoBrew перерабатывает кофейный жмых в продукт, который можно использовать в цветочном салоне.': 'EcoBrew turns used coffee grounds into a product for use in flower shops.',
+  'По сообщению команды, первую партию EcoBrew использует цветочный салон CMD.': 'The team reports that CMD, a flower shop, is using the first batch of EcoBrew.',
+  'Участники презентации показывают упаковки EcoBrew': 'Presenters hold up packages of EcoBrew',
+  'KEEPO разрабатывает решения для личной безопасности.': 'KEEPO develops personal safety solutions.',
+  'Направления проекта': 'Project areas',
+  'KEEPO Kids — компактный GPS-трекер для детей.': 'KEEPO Kids is a compact GPS tracker for children.',
+  'KEEPO SOS — экстренная помощь для женщин.': 'KEEPO SOS focuses on emergency help for women.',
+  'SAKTA — приложение для покупки вечерней выпечки и десертов со скидкой в пекарнях и кофейнях Бишкека.': 'SAKTA is an app for buying discounted pastries and desserts from bakeries and cafés in Bishkek near closing time.',
+  'Команда анонсировала запуск.': 'The team has announced the launch.',
+  'Анонс': 'Announced',
+  'Instagram проекта': 'Project Instagram',
   'Что мы делаем вместе': 'What we do together',
   'Выступаем на выставках': 'Presenting at exhibitions',
   'Представляем студенческие проекты и знакомимся с идеями других команд на Pre-EXPO и EXPO Enactus.': 'We present student projects and discover ideas from other teams at Enactus Pre-EXPO and EXPO.',
@@ -75,7 +86,7 @@ const english = {
   'Enactus — международное движение, в котором студенческие команды применяют предпринимательские навыки, чтобы решать социальные и экологические проблемы.': 'Enactus is a global movement where student teams use entrepreneurial skills to address social and environmental problems.',
   'Зачем мы вместе': 'Why we came together',
   'Развиваем проекты': 'We develop projects',
-  'Работаем над студенческими проектами EasyGO и EcoBrew.': 'We work on the student projects EasyGO and EcoBrew.',
+  'Работаем над студенческими проектами EcoBrew, EasyGO, KEEPO и SAKTA.': 'We work on four student projects: EcoBrew, EasyGO, KEEPO, and SAKTA.',
   'Пример проекта': 'Project spotlight',
   'Подробнее об EasyGO': 'More about EasyGO',
   'EasyGO помогает водителям и пассажирам в Бишкеке найти друг друга для совместной поездки. Цель команды — уменьшить пробки и выбросы от автомобилей.': 'EasyGO helps drivers and passengers in Bishkek share rides. The team aims to reduce traffic congestion and vehicle emissions.',
