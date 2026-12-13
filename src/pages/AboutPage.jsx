@@ -1,39 +1,92 @@
 import { Link } from 'react-router-dom'
-import RevealSection from '../components/RevealSection.jsx'
 import ActionLink from '../components/ActionLink.jsx'
-import TodoNotice from '../components/TodoNotice.jsx'
 import ClubPhoto from '../components/ClubPhoto.jsx'
-import { media } from '../data/media.js'
+import RevealSection from '../components/RevealSection.jsx'
+import { useLanguage } from '../context/LanguageContext.jsx'
+import { teamLifeAlternates } from '../data/media.js'
 import { site } from '../data/site.js'
 import './AboutPage.css'
-import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function AboutPage() {
   const { t } = useLanguage()
-  return <main>
-    <header className="ec-about-hero">
-      <nav className="ec-breadcrumb ec-container" aria-label={t('Хлебные крошки')}>
-        <Link to="/">{t('Главная')}</Link><span aria-hidden="true"> / </span><span aria-current="page">{t('О нас')}</span>
-      </nav>
-      <div className="ec-about-hero-grid ec-container">
-        <div className="ec-about-hero-copy">
-          <h1>{t('О нас')}</h1>
-          <p className="ec-intro">{t(site.aboutText)}</p>
-          <p className="ec-about-affiliation">{t(site.affiliation)}</p>
-          <div className="ec-actions"><ActionLink to="/team">{t('Наша команда')}</ActionLink></div>
+
+  return (
+    <main className="ec-about">
+      <header className="ec-about-hero">
+        <nav className="ec-breadcrumb ec-container" aria-label={t('Хлебные крошки')}>
+          <Link to="/">{t('Главная')}</Link><span aria-hidden="true"> / </span><span aria-current="page">{t('О нас')}</span>
+        </nav>
+        <div className="ec-about-hero-grid ec-container">
+          <div className="ec-about-hero-copy">
+            <p className="ec-about-affiliation">{t(site.affiliation)}</p>
+            <h1><span>{t('О нас')}</span></h1>
+            <p className="ec-intro">{t(site.aboutText)}</p>
+            <div className="ec-about-page-links">
+              <a href="#about-enactus">{t('Что такое Enactus')} <span aria-hidden="true">↓</span></a>
+              <Link to="/team">{t('Наша команда')}</Link>
+            </div>
+          </div>
+          <figure className="ec-about-hero-figure">
+            <div className="ec-about-shutter">
+              <ClubPhoto photo={teamLifeAlternates[0]} className="ec-about-hero-photo" priority />
+            </div>
+            <figcaption>{t('Команда на презентации EasyGO')}</figcaption>
+          </figure>
         </div>
-        <ClubPhoto
-          photo={media.team}
-          className="ec-photo ec-about-hero-photo"
-          priority
-          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1248px) 55vw, 660px"
-        />
+      </header>
+
+      <div className="ec-container">
+        <RevealSection aria-labelledby="about-enactus">
+          <div className="ec-about-context">
+            <div>
+              <h2 id="about-enactus">{t('Что такое Enactus')}</h2>
+              <p>{t(site.enactusExplanation)}</p>
+              <a className="ec-about-text-link" href={site.enactusSource}>{t('О движении Enactus')}</a>
+            </div>
+            <div>
+              <h3>{t('Зачем мы вместе')}</h3>
+              <p>{site.mission ? t(site.mission) : `${t(site.slogan)}.`}</p>
+            </div>
+          </div>
+        </RevealSection>
+
+        <RevealSection aria-labelledby="about-work">
+          <div className="ec-about-work">
+            <h2 id="about-work">{t('Как мы работаем')}</h2>
+            <ul>
+              {site.aboutActivities.map(({ title, description }) => (
+                <li key={title}>
+                  <h3>{t(title)}</h3>
+                  <p>{t(description)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </RevealSection>
+
+        <RevealSection aria-labelledby="about-project">
+          <div className="ec-about-project">
+            <div>
+              <p className="ec-about-project-label">{t('Пример проекта')}</p>
+              <h2 id="about-project">EasyGO!</h2>
+            </div>
+            <div>
+              <p>{t(site.aboutProject)}</p>
+              <div className="ec-about-page-links">
+                <Link to="/projects/easygo">{t('Подробнее об EasyGO')}</Link>
+                <Link to="/projects">{t('Наши проекты')}</Link>
+              </div>
+            </div>
+          </div>
+        </RevealSection>
+
+        <RevealSection aria-labelledby="about-join">
+          <div className="ec-about-join">
+            <h2 id="about-join">{t('Стать частью Enactus EC')}</h2>
+            <ActionLink to="/join">{t('Присоединиться')}</ActionLink>
+          </div>
+        </RevealSection>
       </div>
-    </header>
-    <div className="ec-page ec-about-page">
-      <RevealSection aria-labelledby="about-enactus"><div className="ec-about-section"><h2 id="about-enactus">{t('Что такое Enactus')}</h2><div>{site.enactusExplanation ? <p>{t(site.enactusExplanation)}</p> : <TodoNotice>{t('TODO: согласовать объяснение движения Enactus.')}</TodoNotice>}</div></div></RevealSection>
-      <RevealSection aria-labelledby="about-mission"><div className="ec-about-section"><h2 id="about-mission">{t('Наша миссия')}</h2><div>{site.mission ? <p>{t(site.mission)}</p> : <TodoNotice>{t('TODO: миссия клуба в одном предложении от команды.')}</TodoNotice>}</div></div></RevealSection>
-      <RevealSection aria-labelledby="about-work"><div className="ec-about-section"><h2 id="about-work">{t('Как мы работаем')}</h2><div>{site.howWeWork ? <p>{t(site.howWeWork)}</p> : <TodoNotice>{t('TODO: как клуб работает (встречи, форматы участия).')}</TodoNotice>}<div className="ec-actions"><ActionLink to="/projects">{t('Наши проекты')}</ActionLink><ActionLink to="/join">{t('Присоединиться')}</ActionLink></div></div></div></RevealSection>
-    </div>
-  </main>
+    </main>
+  )
 }

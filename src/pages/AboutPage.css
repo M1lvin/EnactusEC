@@ -1,40 +1,196 @@
 .ec-about-hero {
-  padding-bottom: clamp(40px, 6vw, 88px);
+  overflow: hidden;
+  background: var(--surface);
 }
 
 .ec-about-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
   align-items: center;
-  gap: clamp(28px, 5vw, 72px);
-  padding-top: clamp(12px, 3vw, 44px);
+  gap: clamp(30px, 5vw, 76px);
+  padding-block: clamp(20px, 4vw, 55px) clamp(36px, 6vw, 88px);
 }
 
-.ec-about-hero-copy {
-  max-width: 29rem;
-}
-
-.ec-site .ec-about-hero-copy h1 {
-  margin-bottom: clamp(16px, 2vw, 26px);
+.ec-about-affiliation,
+.ec-about-hero-figure figcaption {
+  color: var(--muted);
+  font-size: var(--text-sm);
 }
 
 .ec-about-affiliation {
-  color: var(--muted);
+  max-width: 30ch;
+}
+
+.ec-site .ec-about-hero h1 {
+  overflow: hidden;
+  margin: 14px 0 22px;
+  font-size: clamp(4rem, 10.4vw, 9rem);
+  line-height: .98;
+}
+
+.ec-about-hero h1 span {
+  display: block;
+  padding-bottom: .09em;
+}
+
+.ec-about-hero-copy .ec-intro {
+  max-width: 34ch;
+}
+
+.ec-about-hero-figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.ec-about-shutter {
+  position: relative;
+  overflow: hidden;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--about-cut)), calc(100% - var(--about-cut)) 100%, 0 100%);
+  --about-cut: clamp(32px, 6vw, 92px);
 }
 
 .ec-about-hero-photo {
-  aspect-ratio: 3 / 2;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ec-about-shutter::after {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  clip-path: polygon(100% calc(100% - var(--about-cut)), calc(100% - var(--about-cut)) 100%, calc(100% - var(--about-cut) - 7px) 100%, 100% calc(100% - var(--about-cut) - 7px));
+  content: '';
+  pointer-events: none;
+}
+
+.ec-about-hero-figure figcaption {
+  margin-top: 10px;
+}
+
+.ec-about-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 12px;
+}
+
+.ec-about-page-links a,
+.ec-about-text-link {
+  font-weight: 700;
+  text-decoration-color: var(--accent-text);
+  text-underline-offset: .28em;
+}
+
+.ec-about-page-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+.ec-about-page-links a:hover,
+.ec-about-text-link:hover {
+  color: var(--accent-text);
+}
+
+.ec-about-context,
+.ec-about-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 88px);
+  align-items: center;
+}
+
+.ec-about-context p,
+.ec-about-project p {
+  max-width: 49ch;
+  font-size: var(--text-lead);
+}
+
+.ec-about-context .ec-about-text-link {
+  display: inline-block;
+  margin-top: 18px;
+}
+
+.ec-about-context > div + div {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: clamp(20px, 4vw, 52px);
+}
+
+.ec-about > .ec-container > .ec-section + .ec-section {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(42px, 6vw, 84px);
+}
+
+.ec-about-work ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 44px);
+  padding: 0;
+  margin: 32px 0 0;
+  list-style: none;
+}
+
+.ec-about-work li {
+  padding-top: 18px;
+  border-top: 2px solid var(--accent);
+}
+
+.ec-about-project {
+  padding: clamp(24px, 5vw, 64px);
   background: var(--surface);
 }
 
-.ec-about-section { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; }
-.ec-about-page .ec-section { border-top: 1px solid var(--border); padding-block: 56px; }
-.ec-about-section .ec-todo { margin-top: 0; }
+.ec-about-project-label {
+  color: var(--muted);
+}
+
+.ec-site .ec-about-project h2 {
+  margin: 4px 0 0;
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+}
+
+.ec-about-join {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.ec-site .ec-about-join h2 {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ec-about-hero h1 span {
+    animation: ec-about-title-in 680ms 150ms cubic-bezier(.2, .75, .2, 1) backwards;
+  }
+
+  .ec-about-hero-photo {
+    animation: ec-about-photo-in 900ms cubic-bezier(.65, 0, .2, 1) backwards;
+  }
+}
+
+@keyframes ec-about-title-in {
+  from { transform: translateY(108%) skewY(5deg); }
+  to { transform: translateY(0) skewY(0); }
+}
+
+@keyframes ec-about-photo-in {
+  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  40% { clip-path: polygon(0 0, 55% 0, 30% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
 
 @media (max-width: 767px) {
   .ec-about-hero-grid,
-  .ec-about-section {
+  .ec-about-context,
+  .ec-about-project,
+  .ec-about-work ul {
     grid-template-columns: 1fr;
-    gap: 28px;
   }
 }
