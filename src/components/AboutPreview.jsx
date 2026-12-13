@@ -15,6 +15,6 @@ export default function AboutPreview({ text }) {
         <Link to="/team"><h3>{t('Наша команда')}</h3><span>{t('Студенты Инженерного колледжа')}</span></Link>
       </div>
     </div>
-    <figure><ClubPhoto photo={media.teamPoster} className="ec-photo" /><figcaption className="ec-photo-caption">{t('Enactus EC · Инженерный колледж Light Academy')}</figcaption></figure>
+    <figure><ClubPhoto photo={media.teamApplause} className="ec-photo" /></figure>
   </div></RevealSection>
 }
