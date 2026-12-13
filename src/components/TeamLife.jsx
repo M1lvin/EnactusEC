@@ -5,14 +5,18 @@ import ClubPhoto from './ClubPhoto.jsx'
 import RevealSection from './RevealSection.jsx'
 import './TeamLife.css'
 
+function switchFrame(frames, index) {
+  return frames.map((alternate, position) => position === index ? !alternate : alternate)
+}
+
 export default function TeamLife() {
   const { t } = useLanguage()
   const track = useRef(null)
-  const [step, setStep] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const nextCard = useRef(0)
+  const [alternateFrames, setAlternateFrames] = useState(() => teamLifePhotos.map(() => false))
+  const [hovered, setHovered] = useState(false)
   const [visible, setVisible] = useState(false)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const frameCount = teamLifePhotos.length * 2
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
@@ -27,28 +31,31 @@ export default function TeamLife() {
   }, [])
 
   useEffect(() => {
-    if (!visible || paused || reduced) return
+    if (!visible || hovered || reduced) return
     const timer = setInterval(() => {
-      if (!document.hidden) setStep(value => (value + 1) % frameCount)
+      if (document.hidden || track.current?.contains(document.activeElement)) return
+      const index = nextCard.current
+      nextCard.current = (index + 1) % teamLifePhotos.length
+      setAlternateFrames(frames => switchFrame(frames, index))
     }, 5000)
     return () => clearInterval(timer)
-  }, [visible, paused, reduced, frameCount])
+  }, [visible, hovered, reduced])
 
   return (
     <RevealSection className="ec-section ec-reveal ec-team-life" aria-labelledby="team-life-title">
       <div className="ec-container">
-        <div className="ec-team-life-heading">
-          <h2 id="team-life-title">{t('Жизнь команды')}</h2>
-          <div className="ec-team-life-controls">
-            <button type="button" onClick={() => setStep(value => (value + 1) % frameCount)}>{t('Следующее фото')}</button>
-            {!reduced && (
-              <button type="button" onClick={() => setPaused(value => !value)}>{t(paused ? 'Продолжить фото' : 'Пауза фото')}</button>
-            )}
-          </div>
-        </div>
-        <div ref={track} className="ec-team-life-track" role="group" aria-labelledby="team-life-title" tabIndex={0}>
+        <h2 id="team-life-title">{t('Жизнь команды')}</h2>
+        <div
+          ref={track}
+          className="ec-team-life-track"
+          role="group"
+          aria-labelledby="team-life-title"
+          onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true) }}
+          onPointerLeave={() => setHovered(false)}
+        >
           {teamLifePhotos.map((photo, index) => {
-            const alternate = step > index && step <= index + teamLifePhotos.length
+            const alternate = alternateFrames[index]
+            const currentPhoto = alternate ? teamLifeAlternates[index] : photo
             return (
               <figure key={photo.src}>
                 <div className="ec-team-life-frame" aria-hidden={alternate} data-active={!alternate}>
@@ -58,6 +65,14 @@ export default function TeamLife() {
                   <ClubPhoto photo={teamLifeAlternates[index]} />
                 </div>
                 <figcaption>{t(photo.caption)}</figcaption>
+                <button
+                  type="button"
+                  className="ec-team-life-switch"
+                  aria-label={`${t('Сменить кадр')} — ${t(photo.caption)}`}
+                  aria-describedby={`team-life-photo-${index}`}
+                  onClick={() => setAlternateFrames(frames => switchFrame(frames, index))}
+                />
+                <span className="ec-sr-only" id={`team-life-photo-${index}`}>{t(currentPhoto.alt)}</span>
               </figure>
             )
           })}
