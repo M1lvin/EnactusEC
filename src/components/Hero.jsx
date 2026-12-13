@@ -10,6 +10,12 @@ export default function Hero() {
   return (
     <section className="ec-home-hero" aria-labelledby="hero-title">
       <ClubPhoto photo={media.teamApplause} className="ec-hero-photo" priority />
+      <div className="ec-hero-bands" aria-hidden="true">
+        <span className="band-yellow" />
+        <span className="band-base" />
+        <span className="band-shadow" />
+        <span className="band-gold" />
+      </div>
       <div className="ec-container ec-hero-panel">
         <h1 id="hero-title">{site.name}</h1>
         <p>{t(site.affiliation)}</p>

@@ -1,6 +1,8 @@
 .ec-home-hero {
+  --band-height: min(5svh, 64px);
   position: relative;
   isolation: isolate;
+  overflow: clip;
   display: grid;
   align-items: end;
   min-height: calc(100vh - var(--header-height));
@@ -32,8 +34,43 @@
     linear-gradient(65deg, rgb(9 10 9 / 75%), transparent 52%);
 }
 
+.ec-hero-bands {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--band-height);
+  pointer-events: none;
+}
+
+.ec-hero-bands span {
+  position: absolute;
+  inset: 0;
+}
+
+.ec-hero-bands .band-yellow {
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 85%, 100% 100%, 0 100%);
+}
+
+.ec-hero-bands .band-base {
+  background: var(--bg);
+  clip-path: polygon(0 65%, 100% 10%, 100% 100%, 0 100%);
+  animation-delay: 250ms;
+}
+
+.ec-hero-bands .band-shadow {
+  background: color-mix(in srgb, var(--text) 12%, var(--bg));
+  clip-path: polygon(0 72%, 42% 100%, 0 100%);
+  animation-delay: 380ms;
+}
+
+.ec-hero-bands .band-gold {
+  background: #bc851c;
+  clip-path: polygon(40% 100%, 100% 54%, 100% 100%);
+  animation-delay: 510ms;
+}
+
 .ec-hero-panel {
-  padding-block: 190px clamp(40px, min(5vw, 7svh), 84px);
+  padding-block: 190px calc(var(--band-height) + clamp(16px, 3svh, 40px));
 }
 
 .ec-site .ec-hero-panel h1 {
@@ -81,7 +118,7 @@
   }
 
   .ec-hero-panel {
-    padding-block: min(230px, 35svh) 40px;
+    padding-top: min(230px, 35svh);
   }
 
   .ec-site .ec-hero-panel h1 {
@@ -96,7 +133,7 @@
 
 @media (max-height: 560px) {
   .ec-hero-panel {
-    padding-block: 24px;
+    padding-block: 16px calc(var(--band-height) + 12px);
   }
 
   .ec-site .ec-hero-panel h1 {
@@ -115,11 +152,51 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ec-hero-panel {
-    animation: ec-hero-reveal 500ms ease-out;
+  .ec-home-hero {
+    --hero-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .ec-home-hero .ec-hero-photo {
+    animation: ec-photo-arrive 1500ms ease-out;
+  }
+
+  .ec-hero-bands span {
+    animation: ec-band-arrive 580ms var(--hero-ease) 120ms backwards;
+  }
+
+  .ec-hero-panel > * {
+    animation: ec-hero-reveal 620ms var(--hero-ease) 360ms backwards;
+  }
+
+  .ec-hero-panel p {
+    animation-delay: 490ms;
+  }
+
+  .ec-hero-panel .ec-action {
+    animation-delay: 620ms;
+  }
+
+  .ec-hero-panel .ec-action:focus-visible {
+    animation: none;
+  }
+
+  .ec-hero-panel svg {
+    transition: transform var(--transition);
+  }
+
+  .ec-hero-panel .ec-action:is(:hover, :focus-visible) svg {
+    transform: translateY(3px);
+  }
+
+  @keyframes ec-photo-arrive {
+    from { transform: scale(1.035); }
+  }
+
+  @keyframes ec-band-arrive {
+    from { transform: translateY(100%); }
   }
 
   @keyframes ec-hero-reveal {
-    from { opacity: 0; transform: translateY(10px); }
+    from { opacity: 0; transform: translateY(18px); }
   }
 }
