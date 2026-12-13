@@ -1,6 +1,13 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Жизнь команды': 'Team life',
+  'На сцене': 'On stage',
+  'На трибунах': 'In the stands',
+  'В горах': 'In the mountains',
+  'Команда представляет EasyGO на фоне экрана с приложением': 'The team presents EasyGO in front of a screen showing the app',
+  'Болельщики держат флаг Кыргызстана на трибуне стадиона': 'Fans hold the flag of Kyrgyzstan in the stadium stands',
+  'Участники с флагами Кыргызстана и Enactus у горного склона': 'Participants hold the Kyrgyzstan and Enactus flags at the foot of a mountain',
   'Адрес клуба': 'Club address',
   'Социальные сети': 'Social media',
   'ул. Сухэ-Батора, 23': '23 Sukhe-Bator Street',
