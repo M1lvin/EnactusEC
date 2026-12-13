@@ -4,6 +4,7 @@ import ClubPhoto from '../components/ClubPhoto.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { teamLifeAlternates } from '../data/media.js'
+import { projects } from '../data/projects.js'
 import { site } from '../data/site.js'
 import './AboutPage.css'
 
@@ -27,7 +28,7 @@ export default function AboutPage() {
             </div>
           </div>
           <figure className="ec-about-hero-figure">
-            <div className="ec-about-shutter">
+            <div className="ec-about-photo-frame">
               <ClubPhoto photo={teamLifeAlternates[0]} className="ec-about-hero-photo" priority />
             </div>
             <figcaption>{t('Команда на презентации EasyGO')}</figcaption>
@@ -65,18 +66,21 @@ export default function AboutPage() {
         </RevealSection>
 
         <RevealSection aria-labelledby="about-project">
-          <div className="ec-about-project">
-            <div>
-              <p className="ec-about-project-label">{t('Пример проекта')}</p>
-              <h2 id="about-project">EasyGO!</h2>
+          <div className="ec-about-projects">
+            <div className="ec-about-projects-heading">
+              <h2 id="about-project">{t('Наши проекты')}</h2>
+              <Link className="ec-about-text-link" to="/projects">{t('Все проекты')}</Link>
             </div>
-            <div>
-              <p>{t(site.aboutProject)}</p>
-              <div className="ec-about-page-links">
-                <Link to="/projects/easygo">{t('Подробнее об EasyGO')}</Link>
-                <Link to="/projects">{t('Наши проекты')}</Link>
-              </div>
-            </div>
+            <ul>
+              {projects.map(project => (
+                <li key={project.id}>
+                  <Link className="ec-about-project-card" to={`/projects/${project.id}`}>
+                    <h3>{project.wordmark?.join('') || project.name}<span aria-hidden="true">↗</span></h3>
+                    {project.description && <p>{t(project.description)}</p>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </RevealSection>
 

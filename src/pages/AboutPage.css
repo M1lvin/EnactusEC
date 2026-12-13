@@ -42,28 +42,15 @@
   margin: 0;
 }
 
-.ec-about-shutter {
-  position: relative;
+.ec-about-photo-frame {
   overflow: hidden;
-  background: var(--accent);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--about-cut)), calc(100% - var(--about-cut)) 100%, 0 100%);
-  --about-cut: clamp(32px, 6vw, 92px);
+  background: var(--surface);
 }
 
 .ec-about-hero-photo {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.ec-about-shutter::after {
-  position: absolute;
-  inset: 0;
-  background: var(--accent);
-  clip-path: polygon(100% calc(100% - var(--about-cut)), calc(100% - var(--about-cut)) 100%, calc(100% - var(--about-cut) - 7px) 100%, 100% calc(100% - var(--about-cut) - 7px));
-  content: '';
-  pointer-events: none;
-  z-index: 1;
 }
 
 .ec-about-hero-figure figcaption {
@@ -97,16 +84,14 @@
   color: var(--accent-text);
 }
 
-.ec-about-context,
-.ec-about-project {
+.ec-about-context {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(24px, 6vw, 88px);
   align-items: center;
 }
 
-.ec-about-context p,
-.ec-about-project p {
+.ec-about-context p {
   max-width: 49ch;
   font-size: var(--text-lead);
 }
@@ -141,43 +126,74 @@
   background: var(--surface);
 }
 
-.ec-about-project {
-  --about-project-gutter: clamp(24px, 5vw, 64px);
-  align-items: stretch;
-  gap: 0;
+.ec-about-projects {
+  padding: clamp(24px, 5vw, 64px);
   background: var(--ink);
   color: var(--on-ink);
 }
 
-.ec-about-project > div {
-  padding: var(--about-project-gutter);
+.ec-about-projects-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 24px;
 }
 
-.ec-about-project > div:first-child {
-  display: grid;
-  align-content: center;
-  border-inline-end: 1px dashed var(--ink-muted);
+.ec-site .ec-about-projects-heading h2 {
+  margin: 0;
+  color: var(--on-ink);
 }
 
-.ec-about-project-label {
-  color: var(--ink-muted);
-}
-
-.ec-site .ec-about-project h2 {
-  margin: 4px 0 0;
-  font-size: clamp(3.5rem, 9vw, 7.5rem);
-  color: var(--accent);
-}
-
-.ec-about-project .ec-about-page-links a {
+.ec-about-projects .ec-about-text-link {
   text-decoration-color: var(--accent);
+  color: var(--on-ink);
 }
 
-.ec-about-project .ec-about-page-links a:hover {
+.ec-about-projects ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(24px, 5vw, 64px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ec-about-projects li {
+  border-top: 1px solid var(--ink-muted);
+}
+
+.ec-about-project-card {
+  display: block;
+  height: 100%;
+  padding-block: 20px;
+  text-decoration: none;
+}
+
+.ec-site .ec-about-project-card h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
   color: var(--accent);
 }
 
-.ec-about-project a:focus-visible {
+.ec-about-project-card h3 span {
+  font-size: .65em;
+}
+
+.ec-about-project-card:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.ec-about-project-card p {
+  max-width: 36ch;
+}
+
+.ec-about-projects a:focus-visible {
   --focus: var(--accent);
 }
 
@@ -221,7 +237,7 @@
   .ec-about-context > div,
   .ec-about-work > h2,
   .ec-about-work li,
-  .ec-about-project,
+  .ec-about-projects,
   .ec-about-join {
     transition: opacity 480ms ease, transform 480ms cubic-bezier(.2, .75, .25, 1);
     transition-delay: var(--about-reveal-delay, 0ms);
@@ -236,25 +252,19 @@
     --about-reveal-delay: 150ms;
   }
 
-  .ec-about .ec-reveal-pending:not(:focus-within) :is(.ec-about-context > div, .ec-about-work > h2, .ec-about-work li, .ec-about-project, .ec-about-join) {
+  .ec-about .ec-reveal-pending:not(:focus-within) :is(.ec-about-context > div, .ec-about-work > h2, .ec-about-work li, .ec-about-projects, .ec-about-join) {
     opacity: 0;
     transform: translateY(16px);
     transition: none;
   }
 
-  .ec-about .ec-reveal:focus-within :is(.ec-about-context > div, .ec-about-project, .ec-about-join) {
+  .ec-about .ec-reveal:focus-within :is(.ec-about-context > div, .ec-about-projects, .ec-about-join) {
     transition: none;
   }
 
   @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 200px) {
-    .ec-about-shutter::before {
-      position: absolute;
-      inset: 0 0 0 50%;
-      background: var(--accent);
-      clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
-      content: '';
-      pointer-events: none;
-      animation: ec-about-shutter-open linear both;
+    .ec-about-hero-photo {
+      animation: ec-about-photo-settle linear both;
       animation-timeline: scroll(root block);
       animation-range: 0px clamp(140px, 28svh, 260px);
     }
@@ -266,21 +276,16 @@
   to { transform: translateY(0) skewY(0); }
 }
 
-@keyframes ec-about-shutter-open {
-  from { transform: translateX(24%); }
-  to { transform: translateX(100%); }
+@keyframes ec-about-photo-settle {
+  from { transform: scale(1.035); }
+  to { transform: scale(1); }
 }
 
 @media (max-width: 767px) {
   .ec-about-hero-grid,
   .ec-about-context,
-  .ec-about-project,
+  .ec-about-projects ul,
   .ec-about-work ul {
     grid-template-columns: 1fr;
-  }
-
-  .ec-about-project > div:first-child {
-    border-inline-end: 0;
-    border-bottom: 1px dashed var(--ink-muted);
   }
 }
