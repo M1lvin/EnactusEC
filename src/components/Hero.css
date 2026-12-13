@@ -1,5 +1,5 @@
 .ec-home-hero {
-  --band-height: min(5svh, 64px);
+  --band-height: min(13svh, 168px);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -44,6 +44,7 @@
 .ec-hero-bands span {
   position: absolute;
   inset: 0;
+  transform-origin: bottom;
 }
 
 .ec-hero-bands .band-yellow {
@@ -54,23 +55,23 @@
 .ec-hero-bands .band-base {
   background: var(--bg);
   clip-path: polygon(0 65%, 100% 10%, 100% 100%, 0 100%);
-  animation-delay: 250ms;
+  animation-delay: 300ms;
 }
 
 .ec-hero-bands .band-shadow {
   background: color-mix(in srgb, var(--text) 12%, var(--bg));
   clip-path: polygon(0 72%, 42% 100%, 0 100%);
-  animation-delay: 380ms;
+  animation-delay: 480ms;
 }
 
 .ec-hero-bands .band-gold {
   background: #bc851c;
   clip-path: polygon(40% 100%, 100% 54%, 100% 100%);
-  animation-delay: 510ms;
+  animation-delay: 660ms;
 }
 
 .ec-hero-panel {
-  padding-block: 190px calc(var(--band-height) + clamp(16px, 3svh, 40px));
+  padding-block: min(190px, 28svh) calc(var(--band-height) + clamp(16px, 3svh, 40px));
 }
 
 .ec-site .ec-hero-panel h1 {
@@ -108,6 +109,12 @@
   stroke-width: 2;
 }
 
+@media (max-width: 767px), (max-height: 560px) {
+  .ec-home-hero {
+    --band-height: min(10svh, 100px);
+  }
+}
+
 @media (max-width: 767px) {
   .ec-home-hero .ec-hero-photo {
     object-position: 64% center;
@@ -115,10 +122,6 @@
 
   .ec-home-hero::before {
     background: linear-gradient(0deg, rgb(9 10 9 / 92%), rgb(9 10 9 / 58%) 32%, transparent 66%);
-  }
-
-  .ec-hero-panel {
-    padding-top: min(230px, 35svh);
   }
 
   .ec-site .ec-hero-panel h1 {
@@ -161,7 +164,7 @@
   }
 
   .ec-hero-bands span {
-    animation: ec-band-arrive 580ms var(--hero-ease) 120ms backwards;
+    animation: ec-band-arrive 880ms cubic-bezier(.25, .75, .35, 1) 120ms backwards;
   }
 
   .ec-hero-panel > * {
@@ -173,7 +176,7 @@
   }
 
   .ec-hero-panel .ec-action {
-    animation-delay: 620ms;
+    animation-delay: 760ms;
   }
 
   .ec-hero-panel .ec-action:focus-visible {
@@ -194,6 +197,8 @@
 
   @keyframes ec-band-arrive {
     from { transform: translateY(100%); }
+    58% { transform: translateY(0) scaleY(1.35); }
+    to { transform: translateY(0) scaleY(1); }
   }
 
   @keyframes ec-hero-reveal {
