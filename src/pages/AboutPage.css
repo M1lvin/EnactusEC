@@ -1,6 +1,40 @@
-.ec-about-intro { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; }
-.ec-about-page .ec-section:first-child { padding-top: 24px; }
+.ec-about-hero {
+  padding-bottom: clamp(40px, 6vw, 88px);
+}
+
+.ec-about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding-top: clamp(12px, 3vw, 44px);
+}
+
+.ec-about-hero-copy {
+  max-width: 29rem;
+}
+
+.ec-site .ec-about-hero-copy h1 {
+  margin-bottom: clamp(16px, 2vw, 26px);
+}
+
+.ec-about-affiliation {
+  color: var(--muted);
+}
+
+.ec-about-hero-photo {
+  aspect-ratio: 3 / 2;
+  background: var(--surface);
+}
+
 .ec-about-section { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; }
-.ec-about-page .ec-section + .ec-section { border-top: 1px solid var(--border); padding-block: 56px; }
+.ec-about-page .ec-section { border-top: 1px solid var(--border); padding-block: 56px; }
 .ec-about-section .ec-todo { margin-top: 0; }
-@media(max-width:767px) { .ec-about-intro,.ec-about-section { grid-template-columns: 1fr; gap: 28px; } }
+
+@media (max-width: 767px) {
+  .ec-about-hero-grid,
+  .ec-about-section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
