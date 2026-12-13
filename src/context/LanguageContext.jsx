@@ -85,6 +85,8 @@ const english = {
   'О движении Enactus': 'About the Enactus movement',
   'Enactus — международное движение, в котором студенческие команды применяют предпринимательские навыки, чтобы решать социальные и экологические проблемы.': 'Enactus is a global movement where student teams use entrepreneurial skills to address social and environmental problems.',
   'Зачем мы вместе': 'Why we came together',
+  'Студенты учатся на практике: в командах они превращают идеи в предпринимательские проекты, которые приносят пользу людям или окружающей среде.': 'Students learn by doing. They work in teams to turn ideas into ventures that benefit people or the environment.',
+  'В Enactus EC студенты Инженерного колледжа Light Academy работают над четырьмя проектами, обмениваются опытом на встречах и тимбилдингах и представляют свои идеи другим командам на выставках Enactus.': 'At Enactus EC, Light Academy Engineering College students work on four projects, share what they learn at meetings and team-building events, and present their ideas to other teams at Enactus exhibitions.',
   'Развиваем проекты': 'We develop projects',
   'Работаем над студенческими проектами EcoBrew, EasyGO, KEEPO и SAKTA.': 'We work on four student projects: EcoBrew, EasyGO, KEEPO, and SAKTA.',
   'Пример проекта': 'Project spotlight',

@@ -14,10 +14,11 @@ export default function AboutPage() {
   return (
     <main className="ec-about">
       <header className="ec-about-hero">
+        <ClubPhoto photo={teamLifeAlternates[0]} className="ec-about-hero-photo" priority />
         <nav className="ec-breadcrumb ec-container" aria-label={t('Хлебные крошки')}>
           <Link to="/">{t('Главная')}</Link><span aria-hidden="true"> / </span><span aria-current="page">{t('О нас')}</span>
         </nav>
-        <div className="ec-about-hero-grid ec-container">
+        <div className="ec-about-hero-inner ec-container">
           <div className="ec-about-hero-copy">
             <p className="ec-about-affiliation">{t(site.affiliation)}</p>
             <h1><span>{t('О нас')}</span></h1>
@@ -27,32 +28,29 @@ export default function AboutPage() {
               <Link to="/team">{t('Наша команда')}</Link>
             </div>
           </div>
-          <figure className="ec-about-hero-figure">
-            <div className="ec-about-photo-frame">
-              <ClubPhoto photo={teamLifeAlternates[0]} className="ec-about-hero-photo" priority />
-            </div>
-            <figcaption>{t('Команда на презентации EasyGO')}</figcaption>
-          </figure>
         </div>
       </header>
 
-      <div className="ec-container">
+      <div className="ec-about-sections">
         <RevealSection aria-labelledby="about-enactus">
-          <div className="ec-about-context">
+          <div className="ec-about-context ec-container">
             <div>
               <h2 id="about-enactus">{t('Что такое Enactus')}</h2>
               <p>{t(site.enactusExplanation)}</p>
+              <p>{t(site.enactusInPractice)}</p>
               <a className="ec-about-text-link" href={site.enactusSource}>{t('О движении Enactus')}</a>
             </div>
             <div>
               <h3>{t('Зачем мы вместе')}</h3>
               <p>{site.mission ? t(site.mission) : `${t(site.slogan)}.`}</p>
+              <p>{t(site.aboutClubLife)}</p>
+              <Link className="ec-about-text-link" to="/team">{t('Наша команда')}</Link>
             </div>
           </div>
         </RevealSection>
 
-        <RevealSection aria-labelledby="about-work">
-          <div className="ec-about-work">
+        <RevealSection className="ec-section ec-reveal ec-about-work-band" aria-labelledby="about-work">
+          <div className="ec-about-work ec-container">
             <h2 id="about-work">{t('Как мы работаем')}</h2>
             <ul>
               {site.aboutActivities.map(({ title, description }) => (
@@ -65,8 +63,8 @@ export default function AboutPage() {
           </div>
         </RevealSection>
 
-        <RevealSection aria-labelledby="about-project">
-          <div className="ec-about-projects">
+        <RevealSection className="ec-section ec-reveal ec-about-project-band" aria-labelledby="about-project">
+          <div className="ec-about-projects ec-container">
             <div className="ec-about-projects-heading">
               <h2 id="about-project">{t('Наши проекты')}</h2>
               <Link className="ec-about-text-link" to="/projects">{t('Все проекты')}</Link>
@@ -77,6 +75,11 @@ export default function AboutPage() {
                   <Link className="ec-about-project-card" to={`/projects/${project.id}`}>
                     <h3>{project.wordmark?.join('') || project.name}<span aria-hidden="true">↗</span></h3>
                     {project.description && <p>{t(project.description)}</p>}
+                    {(project.result || project.problem) && <p>{t(project.result || project.problem)}</p>}
+                    {!project.result && !project.problem && project.features?.slice(0, 2).map(feature => (
+                      <p key={feature.id}>{t(feature.label)}</p>
+                    ))}
+                    {project.statusNote && <p className="ec-about-project-status">{t(project.statusNote)}</p>}
                   </Link>
                 </li>
               ))}
@@ -85,7 +88,7 @@ export default function AboutPage() {
         </RevealSection>
 
         <RevealSection aria-labelledby="about-join">
-          <div className="ec-about-join">
+          <div className="ec-about-join ec-container">
             <h2 id="about-join">{t('Стать частью Enactus EC')}</h2>
             <ActionLink to="/join">{t('Присоединиться')}</ActionLink>
           </div>

@@ -1,31 +1,51 @@
 .ec-about-hero {
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.ec-about-hero-grid {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
-  align-items: center;
-  gap: clamp(30px, 5vw, 76px);
-  padding-block: clamp(20px, 4vw, 55px) clamp(36px, 6vw, 88px);
+  grid-template-rows: auto 1fr;
+  min-height: clamp(440px, 64svh, 680px);
+  background: #151c23;
+  color: #fffdf7;
+  --focus: var(--accent);
 }
 
-.ec-about-affiliation,
-.ec-about-hero-figure figcaption {
-  color: var(--muted);
-  font-size: var(--text-sm);
+.ec-about-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #151c2314 8%, #151c2333 34%, #151c23ed 67%, #151c23 100%),
+    linear-gradient(180deg, #151c23a8, transparent 28%);
+  content: '';
+}
+
+.ec-about-hero .ec-breadcrumb {
+  color: #fffdf7;
+}
+
+.ec-about-hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-block: 24px clamp(36px, 5vw, 76px);
+}
+
+.ec-about-hero-copy {
+  width: min(42%, 30rem);
 }
 
 .ec-about-affiliation {
-  max-width: 30ch;
+  max-width: 38ch;
+  font-size: var(--text-sm);
+  color: #e0e3e6;
 }
 
 .ec-site .ec-about-hero h1 {
   overflow: hidden;
   margin: 14px 0 22px;
-  font-size: clamp(4rem, 10.4vw, 9rem);
+  font-size: clamp(3.5rem, 7.5vw, 7rem);
   line-height: .98;
+  color: inherit;
 }
 
 .ec-about-hero h1 span {
@@ -34,27 +54,19 @@
 }
 
 .ec-about-hero-copy .ec-intro {
-  max-width: 34ch;
-}
-
-.ec-about-hero-figure {
-  min-width: 0;
-  margin: 0;
-}
-
-.ec-about-photo-frame {
-  overflow: hidden;
-  background: var(--surface);
+  max-width: 42ch;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: inherit;
 }
 
 .ec-about-hero-photo {
-  display: block;
+  position: absolute;
+  z-index: -2;
+  inset: 0;
   width: 100%;
-  height: auto;
-}
-
-.ec-about-hero-figure figcaption {
-  margin-top: 10px;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
 }
 
 .ec-about-page-links {
@@ -84,16 +96,24 @@
   color: var(--accent-text);
 }
 
+.ec-about-hero .ec-about-page-links a {
+  text-decoration-color: #d9e0e7;
+}
+
+.ec-about-hero .ec-about-page-links a:hover {
+  color: var(--accent);
+}
+
 .ec-about-context {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(24px, 6vw, 88px);
-  align-items: center;
+  align-items: start;
 }
 
 .ec-about-context p {
-  max-width: 49ch;
-  font-size: var(--text-lead);
+  max-width: 64ch;
+  line-height: 1.7;
 }
 
 .ec-about-context .ec-about-text-link {
@@ -102,13 +122,17 @@
 }
 
 .ec-about-context > div + div {
-  border-inline-start: 3px solid var(--accent);
-  padding-inline-start: clamp(20px, 4vw, 52px);
+  border-inline-start: 2px solid var(--accent);
+  padding: clamp(20px, 3vw, 42px);
+  background: var(--surface);
 }
 
-.ec-about > .ec-container > .ec-section + .ec-section {
-  border-top: 1px solid var(--border);
+.ec-about-sections > .ec-section {
   padding-block: clamp(42px, 6vw, 84px);
+}
+
+.ec-about-work-band {
+  background: repeating-linear-gradient(128deg, transparent 0 70px, color-mix(in srgb, var(--text) 8%, transparent) 70px 71px), var(--surface);
 }
 
 .ec-about-work ul {
@@ -123,13 +147,12 @@
 .ec-about-work li {
   padding: clamp(18px, 2.5vw, 30px);
   border-top: 3px solid var(--accent);
-  background: var(--surface);
+  background: var(--bg);
 }
 
-.ec-about-projects {
-  padding: clamp(24px, 5vw, 64px);
-  background: var(--ink);
-  color: var(--on-ink);
+.ec-about-project-band {
+  background: radial-gradient(ellipse at 90% 0%, #253d50, #141f29 62%);
+  color: #fffdf7;
 }
 
 .ec-about-projects-heading {
@@ -161,13 +184,13 @@
 }
 
 .ec-about-projects li {
-  border-top: 1px solid var(--ink-muted);
+  border-top: 1px solid #ffffff45;
 }
 
 .ec-about-project-card {
   display: block;
   height: 100%;
-  padding-block: 20px;
+  padding-block: 24px;
   text-decoration: none;
 }
 
@@ -177,6 +200,7 @@
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 8px;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
   color: var(--accent);
 }
 
@@ -190,7 +214,17 @@
 }
 
 .ec-about-project-card p {
-  max-width: 36ch;
+  max-width: 57ch;
+  font-size: .96rem;
+  line-height: 1.6;
+}
+
+.ec-site .ec-about-project-card p + p {
+  margin-top: .55rem;
+}
+
+.ec-about-project-status {
+  color: #d5dde6;
 }
 
 .ec-about-projects a:focus-visible {
@@ -228,7 +262,7 @@
     animation: ec-about-title-in 680ms 150ms cubic-bezier(.2, .75, .2, 1) backwards;
   }
 
-  .ec-about > .ec-container > .ec-reveal {
+  .ec-about-sections > .ec-reveal {
     opacity: 1;
     transform: none;
     transition: none;
@@ -282,7 +316,24 @@
 }
 
 @media (max-width: 767px) {
-  .ec-about-hero-grid,
+  .ec-about-hero-inner {
+    align-items: flex-end;
+    padding-top: clamp(160px, 28svh, 260px);
+  }
+
+  .ec-about-hero-copy {
+    width: 100%;
+  }
+
+  .ec-about-hero-photo {
+    height: 76%;
+    object-position: 26% 34%;
+  }
+
+  .ec-about-hero::after {
+    background: linear-gradient(180deg, #151c23a8, transparent 17%, #151c2320 29%, #151c23ed 59%, #151c23 78%);
+  }
+
   .ec-about-context,
   .ec-about-projects ul,
   .ec-about-work ul {
