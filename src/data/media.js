@@ -28,3 +28,10 @@ export const teamLifeAlternates = [
   { src: stadiumAlternate, width: 1024, height: 768, alt: 'Группа с флагом Кыргызстана у футбольного поля' },
   { src: mountainsAlternate, width: 1024, height: 768, alt: 'Групповое селфи на фоне зелёного склона' },
 ]
+
+export const featuredReel = {
+  title: 'Enactus EC на Pre-EXPO',
+  url: 'https://www.instagram.com/enactus_ec/reel/Dgw5g7IvWDc/',
+  duration: '0:37',
+  cover: media.team,
+}

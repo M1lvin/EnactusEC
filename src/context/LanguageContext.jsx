@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Enactus EC на Pre-EXPO': 'Enactus EC at Pre-EXPO',
+  'Смотреть в Instagram': 'Watch on Instagram',
   'EcoBrew перерабатывает кофейный жмых в продукт, который можно использовать в цветочном салоне.': 'EcoBrew turns used coffee grounds into a product for use in flower shops.',
   'По сообщению команды, первую партию EcoBrew использует цветочный салон CMD.': 'The team reports that CMD, a flower shop, is using the first batch of EcoBrew.',
   'Участники презентации показывают упаковки EcoBrew': 'Presenters hold up packages of EcoBrew',
