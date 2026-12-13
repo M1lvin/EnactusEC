@@ -1,0 +1,22 @@
+.ec-join-form { max-width: 760px; display: grid; gap: 24px; margin-top: 28px; }
+.ec-join-field { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.ec-join-field label { font-weight: 600; }
+
+.ec-join-field :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.ec-join-field textarea { min-height: 132px; resize: vertical; }
+.ec-join-field [aria-invalid="true"] { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.ec-join-hint { color: var(--muted); font-size: 14px; }
+.ec-join-error { color: var(--error); font-size: 14px; }
+.ec-join-submit { justify-self: start; }
+.ec-join-success { margin-top: 28px; }
+@media (max-width: 650px) { .ec-join-submit { width: 100%; justify-content: center; } }
