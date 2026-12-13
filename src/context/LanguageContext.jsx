@@ -1,6 +1,19 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Что мы делаем вместе': 'What we do together',
+  'Выступаем на выставках': 'Presenting at exhibitions',
+  'Представляем студенческие проекты и знакомимся с идеями других команд на Pre-EXPO и EXPO Enactus.': 'We present student projects and discover ideas from other teams at Enactus Pre-EXPO and EXPO.',
+  'Учимся друг у друга': 'Learning from each other',
+  'Обмениваемся опытом на встречах и тимбилдингах, вместе превращаем идеи в проекты.': 'We share what we learn at meetings and team-building events and turn ideas into projects together.',
+  'Фан-клуб сборной': 'National team fan club',
+  'Наш фан-клуб поддерживает национальную сборную Кыргызстана.': 'Our fan club supports Kyrgyzstan’s national team.',
+  'Следующее фото': 'Next photo',
+  'Пауза фото': 'Pause photos',
+  'Продолжить фото': 'Resume photos',
+  'Выступающий с микрофоном на презентации EasyGO': 'A speaker with a microphone during the EasyGO presentation',
+  'Группа с флагом Кыргызстана у футбольного поля': 'A group with the Kyrgyzstan flag beside the football pitch',
+  'Групповое селфи на фоне зелёного склона': 'A group selfie in front of a green hillside',
   'Жизнь команды': 'Team life',
   'На сцене': 'On stage',
   'На трибунах': 'In the stands',

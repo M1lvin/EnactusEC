@@ -2,6 +2,27 @@
   padding-top: 0;
 }
 
+.ec-team-life-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.ec-site .ec-team-life-heading h2 { margin-bottom: 0; }
+.ec-team-life-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.ec-team-life-controls button {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+}
+.ec-team-life-controls button:hover { background: var(--chrome); }
+
 .ec-team-life-track {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -23,6 +44,15 @@
   height: 100%;
   object-fit: cover;
 }
+
+.ec-team-life-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.ec-team-life-frame[data-active="true"] { opacity: 1; }
 
 .ec-team-life-track figcaption {
   position: absolute;

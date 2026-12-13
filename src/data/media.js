@@ -5,6 +5,9 @@ import teamApplause from '../media/team-applause.jpg'
 import teamStage from '../media/team-stage.jpg'
 import teamStadium from '../media/team-stadium.jpg'
 import teamMountains from '../media/team-mountains.jpg'
+import stageCloseup from '../media/easygo-presentation.jpg'
+import stadiumAlternate from '../media/team-stadium-alt.webp'
+import mountainsAlternate from '../media/team-mountains-alt.webp'
 
 // Club photographs: publication approved by the owner.
 // Copies only; frozen originals remain untouched. No AI retouching.
@@ -18,4 +21,10 @@ export const teamLifePhotos = [
   { src: teamStage, width: 1024, height: 683, caption: 'На сцене', alt: 'Команда представляет EasyGO на фоне экрана с приложением' },
   { src: teamStadium, width: 1024, height: 768, caption: 'На трибунах', alt: 'Болельщики держат флаг Кыргызстана на трибуне стадиона' },
   { src: teamMountains, width: 1024, height: 768, caption: 'В горах', alt: 'Участники с флагами Кыргызстана и Enactus у горного склона' },
+]
+
+export const teamLifeAlternates = [
+  { src: stageCloseup, width: 2560, height: 1708, alt: 'Выступающий с микрофоном на презентации EasyGO' },
+  { src: stadiumAlternate, width: 1024, height: 768, alt: 'Группа с флагом Кыргызстана у футбольного поля' },
+  { src: mountainsAlternate, width: 1024, height: 768, alt: 'Групповое селфи на фоне зелёного склона' },
 ]
