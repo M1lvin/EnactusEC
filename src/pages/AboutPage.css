@@ -151,8 +151,8 @@
 }
 
 .ec-about-project-band {
-  background: radial-gradient(ellipse at 90% 0%, #253d50, #141f29 62%);
-  color: #fffdf7;
+  background: var(--bg);
+  border-block: 1px solid var(--border);
 }
 
 .ec-about-projects-heading {
@@ -161,37 +161,117 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px 20px;
-  margin-bottom: 24px;
+  margin-bottom: clamp(20px, 3vw, 36px);
 }
 
 .ec-site .ec-about-projects-heading h2 {
   margin: 0;
-  color: var(--on-ink);
 }
 
-.ec-about-projects .ec-about-text-link {
-  text-decoration-color: var(--accent);
-  color: var(--on-ink);
-}
-
-.ec-about-projects ul {
+.ec-about-projects > ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(24px, 5vw, 64px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 26px);
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
-.ec-about-projects li {
-  border-top: 1px solid #ffffff45;
+.ec-about-projects > ul > li {
+  grid-column: span 6;
+}
+
+.ec-about-projects :is([data-project="ecobrew"], [data-project="sakta"]) {
+  grid-column: span 7;
+}
+
+.ec-about-projects :is([data-project="easygo"], [data-project="keepo"]) {
+  grid-column: span 5;
 }
 
 .ec-about-project-card {
-  display: block;
+  display: grid;
+  grid-template-rows: auto 1fr;
   height: 100%;
-  padding-block: 24px;
+  border: 1px solid var(--border);
+  background: var(--surface);
   text-decoration: none;
+}
+
+.ec-about-project-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(156px, 18vw, 248px);
+  overflow: hidden;
+  background: var(--chrome);
+}
+
+.ec-about-project-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 41%;
+}
+
+[data-project="easygo"] .ec-about-project-visual {
+  --road-height: clamp(52px, 6vw, 82px);
+  background: #271841;
+}
+
+[data-project="easygo"] .eg-road {
+  width: 116%;
+  min-width: 116%;
+  justify-self: center;
+  transform: rotate(-12deg);
+}
+
+[data-project="keepo"] .ec-about-project-visual {
+  background: repeating-radial-gradient(circle at center, transparent 0 20px, #283d3729 21px 22px, transparent 23px 36px), #bcd4c6;
+}
+
+[data-project="keepo"] .ec-about-project-mark {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  aspect-ratio: 1;
+  border-radius: 50% 50% 0 50%;
+  background: #244b3e;
+  transform: translateY(-10%) rotate(45deg);
+}
+
+[data-project="keepo"] .ec-about-project-mark::after {
+  width: 20px;
+  aspect-ratio: 1;
+  border: 4px solid #dcefe1;
+  border-radius: 50%;
+  content: '';
+}
+
+[data-project="sakta"] .ec-about-project-visual {
+  background: repeating-linear-gradient(135deg, transparent 0 20px, #8a43251c 21px 22px), #f0bd97;
+}
+
+[data-project="sakta"] .ec-about-project-mark {
+  display: grid;
+  place-items: center;
+  width: clamp(110px, 17vw, 185px);
+  aspect-ratio: 1.8;
+  background: #743c2c;
+  color: #ffe6ca;
+  clip-path: polygon(0 0, 100% 0, 100% 38%, 93% 50%, 100% 62%, 100% 100%, 0 100%, 0 62%, 7% 50%, 0 38%);
+  transform: rotate(-11deg);
+}
+
+[data-project="sakta"] .ec-about-project-mark::after {
+  font: 900 clamp(36px, 6vw, 72px)/1 var(--heading);
+  content: '%';
+}
+
+.ec-about-project-copy {
+  padding: clamp(18px, 2.6vw, 31px);
 }
 
 .ec-site .ec-about-project-card h3 {
@@ -201,16 +281,28 @@
   gap: 16px;
   margin-bottom: 8px;
   font-size: clamp(1.35rem, 2.5vw, 2rem);
-  color: var(--accent);
 }
 
 .ec-about-project-card h3 span {
-  font-size: .65em;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  font-size: 16px;
 }
 
 .ec-about-project-card:is(:hover, :focus-visible) h3 {
   text-decoration: underline;
   text-underline-offset: .18em;
+}
+
+.ec-about-project-card:is(:hover, :focus-visible) h3 span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .ec-about-project-card p {
@@ -224,11 +316,7 @@
 }
 
 .ec-about-project-status {
-  color: #d5dde6;
-}
-
-.ec-about-projects a:focus-visible {
-  --focus: var(--accent);
+  color: var(--muted);
 }
 
 .ec-about-join {
@@ -258,6 +346,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ec-about-project-visual img {
+    transition: transform 360ms ease;
+  }
+
+  @media (hover: hover) {
+    .ec-about-project-card:hover img {
+      transform: scale(1.035);
+    }
+  }
+
   .ec-about-hero h1 span {
     animation: ec-about-title-in 680ms 150ms cubic-bezier(.2, .75, .2, 1) backwards;
   }
@@ -335,8 +433,12 @@
   }
 
   .ec-about-context,
-  .ec-about-projects ul,
+  .ec-about-projects > ul,
   .ec-about-work ul {
     grid-template-columns: 1fr;
+  }
+
+  .ec-about-projects > ul > li[data-project] {
+    grid-column: auto;
   }
 }

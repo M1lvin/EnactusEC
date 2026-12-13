@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import ActionLink from '../components/ActionLink.jsx'
 import ClubPhoto from '../components/ClubPhoto.jsx'
+import { EasyGoRoad } from '../components/EasyGoArt.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { teamLifeAlternates } from '../data/media.js'
@@ -71,15 +72,24 @@ export default function AboutPage() {
             </div>
             <ul>
               {projects.map(project => (
-                <li key={project.id}>
-                  <Link className="ec-about-project-card" to={`/projects/${project.id}`}>
-                    <h3>{project.wordmark?.join('') || project.name}<span aria-hidden="true">↗</span></h3>
-                    {project.description && <p>{t(project.description)}</p>}
-                    {(project.result || project.problem) && <p>{t(project.result || project.problem)}</p>}
-                    {!project.result && !project.problem && project.features?.slice(0, 2).map(feature => (
-                      <p key={feature.id}>{t(feature.label)}</p>
-                    ))}
-                    {project.statusNote && <p className="ec-about-project-status">{t(project.statusNote)}</p>}
+                <li key={project.id} data-project={project.id}>
+                  <Link className="ec-about-project-card" to={`/projects/${project.id}`} aria-labelledby={`about-project-${project.id}`}>
+                    <div className="ec-about-project-visual">
+                      {project.id === 'easygo' ? <EasyGoRoad /> : project.image ? (
+                        <img src={project.image} alt={t(project.imageAlt || project.name)} loading="lazy" decoding="async" />
+                      ) : <span className="ec-about-project-mark" aria-hidden="true" />}
+                    </div>
+                    <div className="ec-about-project-copy">
+                      <h3 id={`about-project-${project.id}`}>
+                        {project.wordmark?.join('') || project.name}<span aria-hidden="true">↗</span>
+                      </h3>
+                      {project.description && <p>{t(project.description)}</p>}
+                      {(project.result || project.problem) && <p>{t(project.result || project.problem)}</p>}
+                      {!project.result && !project.problem && project.features?.slice(0, 2).map(feature => (
+                        <p key={feature.id}>{t(feature.label)}</p>
+                      ))}
+                      {project.statusNote && <p className="ec-about-project-status">{t(project.statusNote)}</p>}
+                    </div>
                   </Link>
                 </li>
               ))}
