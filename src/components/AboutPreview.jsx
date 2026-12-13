@@ -12,7 +12,7 @@ export default function AboutPreview({ text }) {
     <RevealSection aria-labelledby="home-about-title">
       <div id="home-about" className="ec-container ec-about-preview">
         <div className="ec-about-copy">
-          <h2 id="home-about-title">{t('Команда Enactus EC')}</h2>
+          <h2 id="home-about-title">{t('Что такое Enactus')}</h2>
           <p>{t(text)}</p>
           <div className="ec-about-links">
             <Link to="/about">
