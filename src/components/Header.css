@@ -1,7 +1,12 @@
+.ec-site {
+  --header-height: 88px;
+  --header-padding: 6px;
+}
+
 .ec-header { position: sticky; top: 0; z-index: 40; background: var(--bg); box-shadow: 0 3px 12px var(--panel-shadow); }
-.ec-header-inner { width: min(var(--container), calc(100% - 2 * var(--gutter))); min-height: 88px; margin: auto; padding-block: 6px; display: flex; align-items: center; gap: 24px; }
+.ec-header-inner { width: min(var(--container), calc(100% - 2 * var(--gutter))); min-height: var(--header-height); margin: auto; padding-block: var(--header-padding); display: flex; align-items: center; gap: 24px; }
 .ec-brand { display: flex; flex-shrink: 0; text-decoration: none; background: transparent; }
-.ec-brand img { display: block; width: 140px; height: 76px; object-fit: contain; }
+.ec-brand img { display: block; width: 140px; height: calc(var(--header-height) - 2 * var(--header-padding)); object-fit: contain; }
 .ec-header nav { display: flex; align-items: center; justify-content: center; gap: 18px; flex: 1; }
 .nav-item { display: flex; align-items: center; }
 .nav-primary { padding: 16px 0; font-weight: 500; white-space: nowrap; text-decoration: none; }
@@ -34,8 +39,9 @@
 .ec-menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media(max-width:1200px) { .ec-header-inner { gap: 14px; } .ec-header nav { gap: 10px; } .nav-primary { font-size: 15px; } .ec-header-actions { gap: 10px; } }
 @media(max-width:1100px) {
- .ec-header-inner { flex-wrap: wrap; min-height: 82px; gap: 12px; }
- .ec-brand img { width: 132px; height: 72px; }
+ .ec-site { --header-height: 84px; }
+ .ec-header-inner { flex-wrap: wrap; gap: 12px; }
+ .ec-brand img { width: 132px; }
  .ec-menu { display: grid; place-items: center; order: 3; }
  .ec-header-actions { margin-left: auto; }
  .ec-header nav { flex: 0 0 100%; margin-left: 0; }
@@ -50,8 +56,9 @@
  .ec-site .nav-panel h2 { font-size: 22px; }
 }
 @media(max-width:600px) {
- .ec-header-inner { width: calc(100% - 24px); min-height: 72px; gap: 4px; }
- .ec-brand img { width: clamp(100px, 31vw, 124px); height: auto; }
+ .ec-site { --header-height: clamp(72px, 17.5vw + 12px, 82px); }
+ .ec-header-inner { width: calc(100% - 24px); gap: 4px; }
+ .ec-brand img { width: clamp(100px, 31vw, 124px); }
  .ec-header-actions { gap: 6px; }
  .ec-language-switch { gap: 7px; font-size: 14px; }
  .ec-join { font-size: 13px; padding: 9px 10px; }
