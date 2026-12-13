@@ -46,7 +46,9 @@ export default function Footer({ clubName, contacts }) {
         <div className="ec-footer-grid">
           <div>
             <h2>{clubName}</h2>
-            <address className="ec-footer-address">{t(contacts.address)}</address>
+            <address className="ec-footer-address">
+              {contacts.addressLines.map(line => <div key={line}>{t(line)}</div>)}
+            </address>
             <h3 className="ec-footer-social-title">{language === 'en' ? 'Social media' : 'Социальные сети'}</h3>
             <ul className="ec-footer-socials">
               {socialIcons.map(({ name, icon }) => (

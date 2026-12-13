@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'ул. Сухэ-Батора, 23': '23 Sukhe-Bator Street',
+  '6-й микрорайон': '6th Microdistrict',
+  'Октябрьский район': 'Oktyabrsky District',
+  'Бишкек': 'Bishkek',
   'О проекте': 'About the project',
   'В EasyGO водители и пассажиры находят друг друга и сами выбирают подходящую поездку.': 'EasyGO helps drivers and passengers find each other and choose the ride that suits them.',
   'Команда хочет уменьшить пробки в Бишкеке и сократить выбросы от автомобилей.': 'The team aims to reduce traffic congestion and vehicle emissions in Bishkek.',
