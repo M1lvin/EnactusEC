@@ -1,2 +1,33 @@
-.ec-theme-toggle select { width: 116px; min-height: 44px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-small); background: var(--bg); color: var(--text); font-size: 13px; }
-@media(max-width:600px) { .ec-theme-toggle select { width: 116px; padding: 8px; font-size: 13px; } }
+.ec-theme-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.ec-theme-toggle svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ec-theme-toggle select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.ec-theme-toggle:hover {
+  background: var(--surface);
+}
+
+.ec-theme-toggle:focus-within {
+  outline: 3px solid var(--focus);
+}

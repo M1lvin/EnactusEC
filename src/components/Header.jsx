@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import NavigationPanel from './NavigationPanel.jsx'
 import ClubLogo from './ClubLogo.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './Header.css'
 
@@ -105,6 +106,7 @@ export default function Header({ links, clubName, description }) {
           <span aria-hidden="true" />
           <button type="button" lang="ru" aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>RU</button>
         </div>
+        <ThemeToggle />
       </div>
       </div>
     </header>

@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/logo-centered.svg" />
-    <link rel="preload" href="/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="preload" href="/fonts/Oswald.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Roboto.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/RobotoCondensed.ttf" as="font" type="font/ttf" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       (() => {
@@ -14,14 +14,10 @@
           if (['light', 'dark', 'system'].includes(saved)) preference = saved
         } catch { /* Системная тема доступна без хранилища. */ }
         const systemTheme = matchMedia('(prefers-color-scheme: dark)')
-        function applyTheme() {
-          document.documentElement.dataset.themePreference = preference
-          document.documentElement.dataset.theme = preference === 'system'
-            ? (systemTheme.matches ? 'dark' : 'light')
-            : preference
-        }
-        applyTheme()
-        systemTheme.addEventListener('change', applyTheme)
+        document.documentElement.dataset.themePreference = preference
+        document.documentElement.dataset.theme = preference === 'system'
+          ? (systemTheme.matches ? 'dark' : 'light')
+          : preference
       })()
     </script>
     <link rel="stylesheet" href="/src/styles/theme.css" />
