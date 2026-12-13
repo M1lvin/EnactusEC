@@ -1,6 +1,14 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'К наградам': 'View awards',
+  'Награда команды': 'Team award',
+  'На выставке молодёжных стартапов EXPO 2026 команда Enactus EC получила награду «Прорыв года».': 'Enactus EC received the “Breakthrough of the Year” award at EXPO 2026, a showcase for young entrepreneurs.',
+  'Нас отметили за активность, инновационный подход и стремление создавать проекты с реальным потенциалом. На выставке мы представили EcoBrew и EasyGO.': 'The award recognised our initiative, innovative approach and commitment to developing projects with real potential. We presented EcoBrew and EasyGO at the exhibition.',
+  'Фотографии с выставки': 'Exhibition photos',
+  'Номинация': 'Nomination',
+  'Академического эдвайзера Enactus EC отметили за наставничество и поддержку студенческих проектов.': 'The Enactus EC academic advisor was recognised for mentoring students and supporting their projects.',
+  'Видео с церемонии': 'Watch the ceremony',
   'Стать частью': 'Become part of',
   'Enactus EC на Pre-EXPO': 'Enactus EC at Pre-EXPO',
   'Смотреть в Instagram': 'Watch on Instagram',

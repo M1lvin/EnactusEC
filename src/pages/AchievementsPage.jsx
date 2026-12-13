@@ -1,33 +1,101 @@
-import PageHero from '../components/PageHero.jsx'
-import TodoNotice from '../components/TodoNotice.jsx'
-import { achievements } from '../data/achievements.js'
-import './AchievementsPage.css'
+import { Link } from 'react-router-dom'
+import { ProjectLogo } from '../components/ProjectBrand.jsx'
+import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
+import { achievements } from '../data/achievements.js'
+import { projects } from '../data/projects.js'
+import cup from '../media/achievements-cup.webp'
+import './AchievementsPage.css'
+
+const published = achievements
+  .filter(item => item.publicationApproved && item.year)
+  .sort((a, b) => b.year - a.year)
+const years = [...new Set(published.map(item => item.year))]
+const lead = published.find(item => item.intro)
+
+function AwardYear({ year, entries }) {
+  const { t } = useLanguage()
+
+  return (
+    <section className="ec-awards-year ec-container" aria-labelledby={`year-${year}`}>
+      <h2 id={`year-${year}`}>{year}</h2>
+      {entries.map((entry, index) => (
+        <RevealSection
+          key={entry.id}
+          className="ec-awards-entry"
+          aria-labelledby={entry.id}
+        >
+          {entry.event && entry.event !== entries[index - 1]?.event && (
+            <p className="ec-awards-event">{t(entry.event)}</p>
+          )}
+          <div className="ec-awards-story">
+            <p className="ec-awards-label">{t(entry.label)}</p>
+            <h3 id={entry.id} className={entry === lead ? 'ec-awards-lead' : undefined}>
+              {t(entry.title)}
+            </h3>
+            <p className="ec-awards-description">{t(entry.description)}</p>
+            {entry.report && (
+              <a className="ec-awards-link" href={entry.report}>
+                {t(entry.reportLabel)} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </RevealSection>
+      ))}
+    </section>
+  )
+}
 
 export default function AchievementsPage() {
   const { t } = useLanguage()
-  const years = [...new Set(achievements.map(item => item.year))].sort((a, b) => (b ?? 0) - (a ?? 0))
 
   return (
-    <main>
-      <PageHero title="Достижения" /><div className="ec-page ec-page-content">
-      {!achievements.length && <TodoNotice>{t('TODO: достижения уточняются у клуба.')}</TodoNotice>}
-      {years.map(year => (
-        <section className="ec-achievement-year" key={year ?? 'unknown'} aria-labelledby={`achievements-${year ?? 'unknown'}`}>
-          <h2 id={`achievements-${year ?? 'unknown'}`}>{year ?? t('Год уточняется')}</h2>
-          {year == null && <TodoNotice>{t('TODO: подтвердить год у клуба.')}</TodoNotice>}
-          <div className="ec-achievement-list">
-            {achievements.filter(item => item.year === year).map(item => (
-              <article className="ec-achievement" key={item.id}>
-                <h3>{item.title || t('Достижение уточняется')}</h3>
-                {item.event ? <p className="ec-achievement-event">{item.event}</p> : <TodoNotice>{t('TODO: мероприятие уточняется.')}</TodoNotice>}
-                {item.description ? <p>{t(item.description)}</p> : <TodoNotice>{t('TODO: описание достижения уточняется.')}</TodoNotice>}
-                {!item.publicationApproved && <TodoNotice>{t('TODO: подтвердить формулировки у клуба; нужно согласие на публикацию имени.')}</TodoNotice>}
-              </article>
-            ))}
+    <main className="ec-awards">
+      <header className="ec-awards-hero">
+        <div className="ec-container">
+          <nav className="ec-breadcrumb" aria-label={t('Хлебные крошки')}>
+            <Link to="/">{t('Главная')}</Link>
+            <span aria-hidden="true"> / </span>
+            <span aria-current="page">{t('Достижения')}</span>
+          </nav>
+          <div className="ec-awards-copy">
+            <h1>{t('Достижения')}</h1>
+            {lead && <p>{t(lead.intro)}</p>}
+            {years.length > 0 && (
+              <a href={`#year-${years[0]}`} className="ec-awards-jump">
+                <span aria-hidden="true">↓</span> {t('К наградам')}
+              </a>
+            )}
           </div>
-        </section>
-      ))}
-    </div></main>
+          <img src={cup} width="1536" height="1024" alt="" fetchPriority="high" />
+        </div>
+      </header>
+
+      {years.length > 0 && (
+        <div className="ec-awards-timeline">
+          {years.map(year => (
+            <AwardYear key={year} year={year} entries={published.filter(item => item.year === year)} />
+          ))}
+        </div>
+      )}
+
+      <section className="ec-awards-projects" aria-labelledby="awards-projects">
+        <div className="ec-container">
+          <h2 id="awards-projects">
+            <Link to="/projects">{t('Наши проекты')} <span aria-hidden="true">↗</span></Link>
+          </h2>
+          <ul>
+            {projects.map(project => (
+              <li key={project.id}>
+                <Link to={`/projects/${project.id}`}>
+                  <ProjectLogo src={project.logo} />
+                  {project.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
   )
 }
