@@ -1,23 +1,24 @@
-import { useState } from 'react'
 import ClubPhoto from './ClubPhoto.jsx'
 import { media } from '../data/media.js'
+import { site } from '../data/site.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './Hero.css'
 
 export default function Hero() {
-  const [photoReady, setPhotoReady] = useState(false)
   const { t } = useLanguage()
+
   return (
-    <section className="ec-home-hero" aria-labelledby="hero-title" data-photo-ready={photoReady}
-      onLoadCapture={() => setPhotoReady(true)} onErrorCapture={() => setPhotoReady(true)}>
-      <ClubPhoto photo={media.team} className="ec-hero-photo" priority />
-      <div className="ec-hero-panel">
-        <div className="ec-hero-bands" aria-hidden="true">
-          <i className="band-yellow" /><i className="band-white" />
-          <i className="band-gray" /><i className="band-gold" />
-        </div>
-        <h1 id="hero-title">{t('В Enactus EC мы учимся друг у друга и вместе превращаем студенческие идеи в проекты.')}</h1>
-        <a className="ec-action" href="#home-about">{t('Узнать больше')}</a>
+    <section className="ec-home-hero" aria-labelledby="hero-title">
+      <ClubPhoto photo={media.teamApplause} className="ec-hero-photo" priority />
+      <div className="ec-container ec-hero-panel">
+        <h1 id="hero-title">{site.name}</h1>
+        <p>{t(site.affiliation)}</p>
+        <a className="ec-action" href="#home-about">
+          {t('Узнать больше')}
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 3v14m-6-6 6 6 6-6" />
+          </svg>
+        </a>
       </div>
     </section>
   )

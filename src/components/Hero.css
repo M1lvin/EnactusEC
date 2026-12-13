@@ -1,93 +1,108 @@
 .ec-home-hero {
   position: relative;
+  isolation: isolate;
   display: grid;
   align-items: end;
-  min-height: clamp(440px, 80svh, 850px);
-  overflow: hidden;
-  background: var(--bg);
+  min-height: clamp(540px, 73svh, 800px);
+  background: var(--ink);
+  color: var(--on-ink);
+  --focus: var(--on-ink);
 }
-.ec-home-hero .ec-hero-photo {
-  display: block;
+
+.ec-home-hero .ec-hero-photo,
+.ec-home-hero::before {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  position: absolute;
-  inset: 0;
   height: 100%;
+}
+
+.ec-home-hero .ec-hero-photo {
+  z-index: -2;
   object-fit: cover;
-  object-position: 50% 43%;
-  filter: brightness(.88) contrast(1.07) saturate(.91);
+  object-position: 50% 42%;
 }
+
+.ec-home-hero::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(0deg, rgb(9 10 9 / 70%), transparent 62%),
+    linear-gradient(65deg, rgb(9 10 9 / 75%), transparent 52%);
+}
+
 .ec-hero-panel {
-  position: relative;
-  isolation: isolate;
-  margin-top: clamp(180px, 36svh, 420px);
-  padding: clamp(58px, 6vw, 84px) 7vw clamp(36px, 3.8vw, 56px);
-  text-align: center;
+  padding-block: 190px clamp(40px, min(5vw, 7svh), 84px);
 }
-.ec-hero-bands, .ec-hero-bands i {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.ec-hero-bands { z-index: -1; }
-.ec-hero-bands i {
-  background: var(--band);
-  clip-path: var(--shape);
-}
-.band-yellow {
-  --band: #ffbf23;
-  --shape: polygon(0 3%, 100% 42%, 100% 100%, 0 100%);
-  --step: 0;
-}
-.band-white {
-  --band: #fff;
-  --shape: polygon(0 37%, 100% 9.5%, 100% 100%, 0 100%);
-  --step: 1;
-}
-.band-gray {
-  --band: #e6e7e4;
-  --shape: polygon(0 46%, 48% 100%, 0 100%);
-  --step: 2;
-}
-.band-gold {
-  --band: #bc851c;
-  --shape: polygon(37% 100%, 100% 62%, 100% 100%);
-  --step: 3;
-}
-:root[data-theme="dark"] .band-white { --band: var(--bg); }
-:root[data-theme="dark"] .band-gray { --band: #36393c; }
 
 .ec-site .ec-hero-panel h1 {
+  font-size: clamp(64px, min(8vw, 11svh), 120px);
+  letter-spacing: -.04em;
+  line-height: 1;
+  margin-bottom: 16px;
+  color: inherit;
+}
+
+.ec-hero-panel p {
   max-width: 36ch;
-  margin: 0 auto 16px;
-  font-size: clamp(21px, 2.3vw, 39px);
-  line-height: 1.12;
+  font-size: clamp(18px, min(1.6vw, 2.6svh), 24px);
+  line-height: 1.4;
   text-wrap: balance;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ec-hero-panel { --photo-pause: 550ms; --band-time: 520ms; --text-time: 820ms; }
-  .ec-hero-bands i {
-    animation: ec-band-arrive var(--band-time) linear calc(var(--photo-pause) + var(--step) * var(--band-time)) backwards;
+
+.ec-hero-panel .ec-action {
+  margin-top: 28px;
+  min-height: 48px;
+  gap: 18px;
+}
+
+.ec-hero-panel .ec-action:hover {
+  background: var(--on-ink);
+  color: var(--ink) !important;
+}
+
+.ec-hero-panel svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+@media (max-width: 767px) {
+  .ec-home-hero {
+    min-height: clamp(480px, 72svh, 660px);
   }
-  .ec-hero-panel h1 {
-    animation: ec-hero-reveal var(--text-time) ease-in-out calc(var(--photo-pause) + 4 * var(--band-time)) backwards;
+
+  .ec-home-hero .ec-hero-photo {
+    object-position: 64% center;
   }
+
+  .ec-home-hero::before {
+    background: linear-gradient(0deg, rgb(9 10 9 / 92%), rgb(9 10 9 / 58%) 32%, transparent 66%);
+  }
+
+  .ec-hero-panel {
+    padding-block: 230px 40px;
+  }
+
+  .ec-site .ec-hero-panel h1 {
+    font-size: clamp(54px, 15vw, 80px);
+    margin-bottom: 12px;
+  }
+
   .ec-hero-panel .ec-action {
-    animation: ec-hero-reveal 450ms ease-out calc(var(--photo-pause) + 4 * var(--band-time) + var(--text-time)) backwards;
-  }
-  .ec-home-hero[data-photo-ready="false"] :is(.ec-hero-bands i, h1, .ec-action) {
-    animation-play-state: paused;
-  }
-  .ec-hero-panel .ec-action:focus-visible { animation: none; }
-  @keyframes ec-hero-reveal {
-    from { opacity: 0; transform: translateY(6px); filter: brightness(.6) blur(3px) drop-shadow(0 4px 5px rgb(0 0 0 / 35%)); }
-    to { opacity: 1; transform: translateY(0); filter: none; }
-  }
-  @keyframes ec-band-arrive {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
+    margin-top: 22px;
   }
 }
-@media (max-width: 600px) {
-  .ec-home-hero .ec-hero-photo { object-position: 50% 36%; }
-  .band-gray { --shape: polygon(0 54%, 40% 100%, 0 100%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ec-hero-panel {
+    animation: ec-hero-reveal 500ms ease-out;
+  }
+
+  @keyframes ec-hero-reveal {
+    from { opacity: 0; transform: translateY(10px); }
+  }
 }
