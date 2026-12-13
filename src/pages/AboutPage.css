@@ -63,6 +63,7 @@
   clip-path: polygon(100% calc(100% - var(--about-cut)), calc(100% - var(--about-cut)) 100%, calc(100% - var(--about-cut) - 7px) 100%, 100% calc(100% - var(--about-cut) - 7px));
   content: '';
   pointer-events: none;
+  z-index: 1;
 }
 
 .ec-about-hero-figure figcaption {
@@ -135,22 +136,49 @@
 }
 
 .ec-about-work li {
-  padding-top: 18px;
-  border-top: 2px solid var(--accent);
-}
-
-.ec-about-project {
-  padding: clamp(24px, 5vw, 64px);
+  padding: clamp(18px, 2.5vw, 30px);
+  border-top: 3px solid var(--accent);
   background: var(--surface);
 }
 
+.ec-about-project {
+  --about-project-gutter: clamp(24px, 5vw, 64px);
+  align-items: stretch;
+  gap: 0;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.ec-about-project > div {
+  padding: var(--about-project-gutter);
+}
+
+.ec-about-project > div:first-child {
+  display: grid;
+  align-content: center;
+  border-inline-end: 1px dashed var(--ink-muted);
+}
+
 .ec-about-project-label {
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 
 .ec-site .ec-about-project h2 {
   margin: 4px 0 0;
   font-size: clamp(3.5rem, 9vw, 7.5rem);
+  color: var(--accent);
+}
+
+.ec-about-project .ec-about-page-links a {
+  text-decoration-color: var(--accent);
+}
+
+.ec-about-project .ec-about-page-links a:hover {
+  color: var(--accent);
+}
+
+.ec-about-project a:focus-visible {
+  --focus: var(--accent);
 }
 
 .ec-about-join {
@@ -159,10 +187,24 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 24px;
+  padding: clamp(24px, 6vw, 72px);
+  background: var(--accent);
 }
 
 .ec-site .ec-about-join h2 {
   margin: 0;
+  color: var(--on-accent);
+}
+
+.ec-about-join .ec-action {
+  background: var(--ink);
+  color: var(--on-ink) !important;
+  --focus: var(--on-accent);
+}
+
+.ec-about-join .ec-action:hover {
+  background: var(--on-ink);
+  color: var(--ink) !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -170,8 +212,52 @@
     animation: ec-about-title-in 680ms 150ms cubic-bezier(.2, .75, .2, 1) backwards;
   }
 
-  .ec-about-hero-photo {
-    animation: ec-about-photo-in 900ms cubic-bezier(.65, 0, .2, 1) backwards;
+  .ec-about > .ec-container > .ec-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ec-about-context > div,
+  .ec-about-work > h2,
+  .ec-about-work li,
+  .ec-about-project,
+  .ec-about-join {
+    transition: opacity 480ms ease, transform 480ms cubic-bezier(.2, .75, .25, 1);
+    transition-delay: var(--about-reveal-delay, 0ms);
+  }
+
+  .ec-about-context > div + div,
+  .ec-about-work li:nth-child(2) {
+    --about-reveal-delay: 75ms;
+  }
+
+  .ec-about-work li:nth-child(3) {
+    --about-reveal-delay: 150ms;
+  }
+
+  .ec-about .ec-reveal-pending:not(:focus-within) :is(.ec-about-context > div, .ec-about-work > h2, .ec-about-work li, .ec-about-project, .ec-about-join) {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: none;
+  }
+
+  .ec-about .ec-reveal:focus-within :is(.ec-about-context > div, .ec-about-project, .ec-about-join) {
+    transition: none;
+  }
+
+  @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 200px) {
+    .ec-about-shutter::before {
+      position: absolute;
+      inset: 0 0 0 50%;
+      background: var(--accent);
+      clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+      content: '';
+      pointer-events: none;
+      animation: ec-about-shutter-open linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px clamp(140px, 28svh, 260px);
+    }
   }
 }
 
@@ -180,10 +266,9 @@
   to { transform: translateY(0) skewY(0); }
 }
 
-@keyframes ec-about-photo-in {
-  from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
-  40% { clip-path: polygon(0 0, 55% 0, 30% 100%, 0 100%); }
-  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+@keyframes ec-about-shutter-open {
+  from { transform: translateX(24%); }
+  to { transform: translateX(100%); }
 }
 
 @media (max-width: 767px) {
@@ -192,5 +277,10 @@
   .ec-about-project,
   .ec-about-work ul {
     grid-template-columns: 1fr;
+  }
+
+  .ec-about-project > div:first-child {
+    border-inline-end: 0;
+    border-bottom: 1px dashed var(--ink-muted);
   }
 }
