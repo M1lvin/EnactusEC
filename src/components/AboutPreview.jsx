@@ -19,6 +19,10 @@ export default function AboutPreview({ text }) {
               <h3>{t('О клубе')}</h3>
               <span>{t('Узнать об Enactus EC')}</span>
             </Link>
+            <Link to="/projects">
+              <h3>{t('Наши проекты')}</h3>
+              <span>{t('EcoBrew и EasyGO')}</span>
+            </Link>
             <Link to="/team">
               <h3>{t('Наша команда')}</h3>
               <span>{t('Студенты Инженерного колледжа')}</span>
