@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Адрес клуба': 'Club address',
+  'Социальные сети': 'Social media',
   'ул. Сухэ-Батора, 23': '23 Sukhe-Bator Street',
   '6-й микрорайон': '6th Microdistrict',
   'Октябрьский район': 'Oktyabrsky District',

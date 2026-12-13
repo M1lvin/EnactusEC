@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext.jsx'
-import { navigation } from '../data/navigation.js'
+import { projects } from '../data/projects.js'
 import ActionLink from './ActionLink.jsx'
 import ClubLogo from './ClubLogo.jsx'
 import './Footer.css'
@@ -29,7 +29,7 @@ const socialIcons = [
 ]
 
 export default function Footer({ clubName, contacts }) {
-  const { language, t } = useLanguage()
+  const { t } = useLanguage()
 
   function goToTop() {
     document.getElementById('page-top')?.focus({ preventScroll: true })
@@ -39,34 +39,32 @@ export default function Footer({ clubName, contacts }) {
   return (
     <footer className="ec-footer" id="contacts">
       <div className="ec-container">
-        <Link className="ec-footer-logo" to="/" aria-label={`${clubName} — ${t('Главная')}`}>
-          <ClubLogo alt={clubName} dark />
-        </Link>
+        <div className="ec-footer-top">
+          <Link className="ec-footer-logo" to="/" aria-label={`${clubName} — ${t('Главная')}`}>
+            <ClubLogo alt={clubName} dark />
+          </Link>
+          <ActionLink to="/join">{t('Присоединиться')}</ActionLink>
+        </div>
 
         <div className="ec-footer-grid">
           <div>
-            <h2>{clubName}</h2>
+            <h2>{t('Адрес клуба')}</h2>
             <address className="ec-footer-address">
               {contacts.addressLines.map(line => <div key={line}>{t(line)}</div>)}
             </address>
-            <h3 className="ec-footer-social-title">{language === 'en' ? 'Social media' : 'Социальные сети'}</h3>
-            <ul className="ec-footer-socials">
-              {socialIcons.map(({ name, icon }) => (
-                <li key={name}>
-                  <svg viewBox="0 0 24 24" role="img" aria-label={name} fill="currentColor">
-                    <title>{name}</title>
-                    {icon}
-                  </svg>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <nav aria-label={t('Навигация в подвале')}>
-            <h2>{t('О клубе')}</h2>
+            <h2><Link to="/about">{t('О клубе')}</Link></h2>
             <ul className="ec-footer-nav">
-              {navigation.filter(link => link.id !== 'join').map(link => (
-                <li key={link.id}><Link to={link.to}>{t(link.label)}</Link></li>
+              <li><Link to="/team">{t('Команда')}</Link></li>
+              <li><Link to="/achievements">{t('Достижения')}</Link></li>
+              <li><Link to="/partners">{t('Партнёрам')}</Link></li>
+            </ul>
+            <h2><Link to="/projects">{t('Проекты')}</Link></h2>
+            <ul className="ec-footer-nav">
+              {projects.map(project => (
+                <li key={project.id}><Link to={`/projects/${project.id}`}>{project.name}</Link></li>
               ))}
             </ul>
           </nav>
@@ -80,7 +78,17 @@ export default function Footer({ clubName, contacts }) {
               <dd><a href={contacts.website.href}>{contacts.website.label}</a></dd>
             </dl>
             {contacts.email && <p>{contacts.email}</p>}
-            <ActionLink to="/join">{t('Присоединиться')}</ActionLink>
+            <h3 className="ec-footer-social-title">{t('Социальные сети')}</h3>
+            <ul className="ec-footer-socials">
+              {socialIcons.map(({ name, icon }) => (
+                <li key={name}>
+                  <svg viewBox="0 0 24 24" role="img" aria-label={name} fill="currentColor">
+                    <title>{name}</title>
+                    {icon}
+                  </svg>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
