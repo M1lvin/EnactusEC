@@ -6,11 +6,21 @@ import { directions } from '../data/directions.js'
 import './ProjectPage.css'
 import { useLanguage } from '../context/LanguageContext.jsx'
 
-function DetailSection({ id, title, value, todo }) {
+const draftFields = [
+  { key: 'description', title: 'Описание', placeholder: 'TODO: описание проекта готовится.' },
+  { key: 'problem', title: 'Проблема', placeholder: 'TODO: описание проблемы уточняется у команды.' },
+  { key: 'solution', title: 'Решение', placeholder: 'TODO: решение уточняется у команды.' },
+]
+
+function DetailSection({ id, title, inDevelopment, children }) {
+  const { t } = useLanguage()
   return (
     <section className="ec-project-detail-section" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
-      {value ? <p>{value}</p> : <TodoNotice>{todo}</TodoNotice>}
+      <div className="ec-project-detail-heading">
+        <h2 id={id}>{t(title)}</h2>
+        {inDevelopment && <span className="ec-badge">{t('В разработке')}</span>}
+      </div>
+      <div className="ec-project-detail-copy">{children}</div>
     </section>
   )
 }
@@ -26,25 +36,69 @@ export default function ProjectPage() {
   )
 
   const direction = directions.find(item => item.id === project.direction)
+  const { payment, team, features = [] } = project
+  const inDevelopment = Boolean(project.statusNote)
 
   return (
     <main>
-      <PageHero title={project.name} intro={project.exhibition} /><div className="ec-page ec-page-content">
-      <Link className="ec-project-back" to="/projects">{t('Все проекты')}</Link>
-      <div className="ec-project-media">
-        {project.image ? <img className="ec-project-detail-image" src={project.image} alt={project.name} /> : <TodoNotice>{t('TODO: фото проекта. Скоро.')}</TodoNotice>}
+      <PageHero title={project.name} intro={project.exhibition} />
+      <div className="ec-page ec-page-content">
+        <Link className="ec-project-back" to="/projects">{t('Все проекты')}</Link>
+        {(project.image || project.todo) && (
+          <div className="ec-project-media">
+            {project.image
+              ? <img className="ec-project-detail-image" src={project.image} alt={project.name} />
+              : <TodoNotice>{t('TODO: фото проекта. Скоро.')}</TodoNotice>}
+          </div>
+        )}
+        {(direction || project.todo) && (
+          <DetailSection id="project-direction" title="Направление">
+            {direction
+              ? <p>{t(direction.label)}</p>
+              : <TodoNotice>{t('TODO: направление проекта уточняется у команды.')}</TodoNotice>}
+            {direction?.todo && <TodoNotice>{t('TODO: подтвердить направление у клуба.')}</TodoNotice>}
+          </DetailSection>
+        )}
+        {project.todo ? draftFields.map(({ key, title, placeholder }) => (
+          <DetailSection key={key} id={`project-${key}`} title={title}>
+            {project[key] ? <p>{t(project[key])}</p> : <TodoNotice>{t(placeholder)}</TodoNotice>}
+          </DetailSection>
+        )) : (
+          <DetailSection id="project-description" title="О проекте">
+            <p>{t(project.solution || project.description)}</p>
+            {project.problem && <p>{t(project.problem)}</p>}
+          </DetailSection>
+        )}
+        {(project.result || project.todo) && (
+          <DetailSection id="project-result" title="Результат">
+            {project.result ? <p>{t(project.result)}</p> : <TodoNotice>{t('TODO: результат уточняется у команды.')}</TodoNotice>}
+          </DetailSection>
+        )}
+        {payment && (
+          <DetailSection id="project-payment" title={payment.title} inDevelopment={inDevelopment}>
+            <p>{t(payment.summary)}</p>
+            <h3>{t('Для пассажира')}</h3>
+            <p>{t(payment.passenger)}</p>
+            <h3>{t('Для сервиса')}</h3>
+            <p>{t(payment.service)}</p>
+          </DetailSection>
+        )}
+        {(features.length > 0 || project.todo) && (
+          <DetailSection id="project-features" title={project.featuresTitle || 'Функции'} inDevelopment={inDevelopment}>
+            {features.length > 0 ? (
+              <ul>{features.map(feature => <li key={feature.id}>{t(feature.label)}</li>)}</ul>
+            ) : <TodoNotice>{t('TODO: список функций уточняется у команды.')}</TodoNotice>}
+          </DetailSection>
+        )}
+        {team && (
+          <DetailSection id="project-team" title="Команда проекта">
+            <p>{t(team.history)}</p>
+            <ul className="ec-project-members" lang="ru">
+              {team.members.map(name => <li key={name}>{name}</li>)}
+            </ul>
+          </DetailSection>
+        )}
       </div>
-      <DetailSection id="project-direction" title={t('Направление')} value={t(direction?.label || project.direction)} todo={t('TODO: направление проекта уточняется у команды.')} />
-      {direction?.todo && <TodoNotice>{t('TODO: подтвердить направление у клуба.')}</TodoNotice>}
-      <DetailSection id="project-description" title={t('Описание')} value={t(project.description)} todo={t('TODO: описание проекта готовится.')} />
-      <DetailSection id="project-problem" title={t('Проблема')} value={project.problem} todo={t('TODO: описание проблемы уточняется у команды.')} />
-      <DetailSection id="project-solution" title={t('Решение')} value={project.solution} todo={t('TODO: решение уточняется у команды.')} />
-      <DetailSection id="project-result" title={t('Результат')} value={project.result} todo={t('TODO: результат уточняется у команды.')} />
-      <section className="ec-project-detail-section" aria-labelledby="project-features">
-        <div className="ec-project-detail-heading"><h2 id="project-features">{t('Функции')}</h2>{project.statusNote && <span className="ec-badge">{t('В разработке')}</span>}</div>
-        {project.statusNote && <p>{t(project.statusNote)}</p>}
-        {project.features?.length ? <ul>{project.features.map(feature => <li key={feature.id}>{t(feature.label)}</li>)}</ul> : <TodoNotice>{t('TODO: список функций уточняется у команды.')}</TodoNotice>}
-      </section>
-    </div></main>
+    </main>
   )
 }
