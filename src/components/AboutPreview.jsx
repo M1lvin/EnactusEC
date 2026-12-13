@@ -11,7 +11,6 @@ export default function AboutPreview({ text }) {
     <div><h2 id="home-about">{t('Что такое Enactus')}</h2><p>{t(text)}</p>
       <div className="ec-about-links">
         <Link to="/about"><h3>{t('О клубе')}</h3><span>{t('Узнать об Enactus EC')}</span></Link>
-        <Link to="/projects"><h3>{t('Наши проекты')}</h3><span>EcoBrew и EasyGO</span></Link>
         <Link to="/team"><h3>{t('Наша команда')}</h3><span>{t('Студенты Инженерного колледжа')}</span></Link>
       </div>
     </div>

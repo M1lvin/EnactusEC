@@ -21,7 +21,7 @@ export default function Layout() {
       <a className="ec-skip" href="#content">{t('К содержимому')}</a>
       <Header links={navigation} clubName={site.name} description={site.aboutText} />
       <div id="content" tabIndex={-1}><Outlet /></div>
-      <Footer clubName={site.name} contacts={site.contacts} />
+      <Footer clubName={site.name} contacts={site.contacts} showContacts={pathname !== '/'} />
     </div>
   )
 }

@@ -2,6 +2,8 @@ export const navigation = [
   { id: 'about', label: 'О нас', to: '/about', children: [
     { id: 'about-club', label: 'О клубе', to: '/about' },
     { id: 'about-team', label: 'Команда', to: '/team' },
+    { id: 'about-phrases', label: 'Слова, которые объединяют', to: '/about/phrases' },
+    { id: 'about-contacts', label: 'Контакты', to: '/about/contacts' },
   ] },
   { id: 'projects', label: 'Проекты', to: '/projects', children: [
     { id: 'project-ecobrew', label: 'EcoBrew', to: '/projects/ecobrew' },
@@ -9,6 +11,7 @@ export const navigation = [
   ] },
   { id: 'achievements', label: 'Достижения', to: '/achievements', children: [
     { id: 'awards', label: 'Достижения команды', to: '/achievements' },
+    { id: 'awards-stats', label: 'В цифрах', to: '/achievements/stats' },
     { id: 'awards-team', label: 'Команда', to: '/team' },
   ] },
   { id: 'partners', label: 'Партнёрам', to: '/partners', children: [

@@ -1,0 +1,3 @@
+.ec-stats .ec-stat { background: var(--surface); padding: 24px; text-align: center; }
+.ec-stat-number { color: var(--text); font: 900 72px/1.1 var(--heading); }
+.ec-stat-number::after { content: ''; display: block; width: 56px; height: 3px; background: var(--accent); margin: 16px auto; }

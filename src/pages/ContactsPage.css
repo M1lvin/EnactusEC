@@ -1,0 +1,5 @@
+.ec-contacts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px; }
+.ec-contacts a { padding-top: 20px; border-top: 2px solid var(--accent); font-size: 22px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.ec-contacts small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-bottom: 14px; }
+.ec-contacts a:hover { text-decoration: underline; }
+@media(max-width:767px) { .ec-contacts { grid-template-columns: 1fr; } }
