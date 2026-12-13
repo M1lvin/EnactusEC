@@ -1,9 +1,9 @@
 import presentation from '../media/easygo-presentation.jpg'
 import ecoBrewPresentation from '../media/ecobrew-presentation.webp'
-import ecoBrewLogo from '../media/project-logos/ecobrew.png'
-import easyGoLogo from '../media/project-logos/easygo.png'
-import keepoLogo from '../media/project-logos/keepo.png'
-import saktaLogo from '../media/project-logos/sakta.png'
+import ecoBrewLogo from '../media/project-logos/ecobrew.webp'
+import easyGoLogo from '../media/project-logos/easygo.webp'
+import keepoLogo from '../media/project-logos/keepo.webp'
+import saktaLogo from '../media/project-logos/sakta.webp'
 
 const easyGoSolution = 'В EasyGO водители и пассажиры находят друг друга и сами выбирают подходящую поездку.'
 

@@ -1,4 +1,5 @@
 import PageHero from '../components/PageHero.jsx'
+import { ProjectLogo } from '../components/ProjectBrand.jsx'
 import EasyGoPage from './EasyGoPage.jsx'
 import { Link, useParams } from 'react-router-dom'
 import TodoNotice from '../components/TodoNotice.jsx'
@@ -44,7 +45,11 @@ export default function ProjectPage() {
 
   return (
     <main>
-      <PageHero title={project.name} intro={project.exhibition} />
+      <PageHero
+        title={project.name}
+        titleIcon={<ProjectLogo src={project.logo} loading="eager" />}
+        intro={project.exhibition}
+      />
       <div className="ec-page ec-page-content">
         <Link className="ec-project-back" to="/projects">{t('Все проекты')}</Link>
         {(project.image || project.todo) && (

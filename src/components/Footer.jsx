@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext.jsx'
 import { projects } from '../data/projects.js'
 import ActionLink from './ActionLink.jsx'
 import ClubLogo from './ClubLogo.jsx'
+import { ProjectLogo } from './ProjectBrand.jsx'
 import './Footer.css'
 
 // TODO: подключить ссылки на профили после подтверждения клуба.
@@ -64,7 +65,11 @@ export default function Footer({ clubName, contacts }) {
             <h2><Link to="/projects">{t('Проекты')}</Link></h2>
             <ul className="ec-footer-nav">
               {projects.map(project => (
-                <li key={project.id}><Link to={`/projects/${project.id}`}>{project.name}</Link></li>
+                <li key={project.id}>
+                  <Link to={`/projects/${project.id}`}>
+                    <ProjectLogo src={project.logo} />{project.name}
+                  </Link>
+                </li>
               ))}
             </ul>
           </nav>

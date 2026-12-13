@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { EasyGoPhone, EasyGoRoad, EasyGoWordmark, SafetyPhone } from '../components/EasyGoArt.jsx'
+import { ProjectLogo } from '../components/ProjectBrand.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './EasyGoPage.css'
@@ -12,7 +13,10 @@ function RideIntro({ project }) {
       <header className="eg-hero">
         <div className="ec-container eg-mast">
           <div className="eg-intro">
-            <h1><EasyGoWordmark parts={project.wordmark} /></h1>
+            <h1>
+              <ProjectLogo src={project.logo} loading="eager" />
+              <EasyGoWordmark parts={project.wordmark} />
+            </h1>
             <p className="eg-lead">{t(hero.lead)} <strong>{t(hero.headline)}</strong></p>
             <p className="eg-subtitle">{t(hero.subtitle)}</p>
           </div>

@@ -181,11 +181,11 @@
   grid-column: span 6;
 }
 
-.ec-about-projects :is([data-project="ecobrew"], [data-project="sakta"]) {
+.ec-about-projects > ul > :is([data-project="ecobrew"], [data-project="sakta"]) {
   grid-column: span 7;
 }
 
-.ec-about-projects :is([data-project="easygo"], [data-project="keepo"]) {
+.ec-about-projects > ul > :is([data-project="easygo"], [data-project="keepo"]) {
   grid-column: span 5;
 }
 
@@ -196,49 +196,6 @@
   border: 1px solid var(--border);
   background: var(--surface);
   text-decoration: none;
-}
-
-.ec-about-project-visual {
-  position: relative;
-  display: grid;
-  place-items: center;
-  height: clamp(156px, 18vw, 248px);
-  overflow: hidden;
-  background: var(--about-logo-bg, var(--chrome));
-}
-
-.ec-about-project-visual img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 41%;
-}
-
-.ec-about-project-visual .ec-about-project-logo {
-  position: static;
-  width: min(72%, 218px);
-  height: min(94%, 218px);
-  min-height: 0;
-  object-fit: contain;
-  object-position: center;
-}
-
-.ec-about-projects [data-project="ecobrew"] {
-  --about-logo-bg: #2e2119;
-}
-
-.ec-about-projects [data-project="easygo"] {
-  --about-logo-bg: #160923;
-}
-
-.ec-about-projects [data-project="keepo"] {
-  --about-logo-bg: #ecebe6;
-}
-
-.ec-about-projects [data-project="sakta"] {
-  --about-logo-bg: linear-gradient(125deg, #1e7b5c, #124d43);
 }
 
 .ec-about-project-copy {
@@ -381,16 +338,6 @@
   @media (hover: hover) and (min-width: 768px) {
     .ec-about-join-stub:hover {
       transform: translateX(8px) rotate(-1.5deg);
-    }
-  }
-
-  .ec-about-project-visual img {
-    transition: transform 360ms ease;
-  }
-
-  @media (hover: hover) {
-    .ec-about-project-card:hover img {
-      transform: scale(1.035);
     }
   }
 

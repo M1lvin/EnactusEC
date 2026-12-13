@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ClubPhoto from '../components/ClubPhoto.jsx'
+import { ProjectCover } from '../components/ProjectBrand.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { teamLifeAlternates } from '../data/media.js'
@@ -72,13 +73,7 @@ export default function AboutPage() {
               {projects.map(project => (
                 <li key={project.id} data-project={project.id}>
                   <Link className="ec-about-project-card" to={`/projects/${project.id}`} aria-labelledby={`about-project-${project.id}`}>
-                    {(project.logo || project.image) && <div className="ec-about-project-visual">
-                      {project.logo ? (
-                        <img className="ec-about-project-logo" src={project.logo} alt="" loading="lazy" decoding="async" />
-                      ) : (
-                        <img src={project.image} alt={t(project.imageAlt || project.name)} loading="lazy" decoding="async" />
-                      )}
-                    </div>}
+                    {(project.logo || project.image) && <ProjectCover project={project} />}
                     <div className="ec-about-project-copy">
                       <h3 id={`about-project-${project.id}`}>
                         {project.wordmark?.join('') || project.name}<span aria-hidden="true">↗</span>

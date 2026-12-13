@@ -1,0 +1,53 @@
+.ec-project-logo {
+  width: 1.35em;
+  height: auto;
+  margin-inline-end: .45em;
+  border-radius: 22%;
+  vertical-align: middle;
+}
+
+.ec-project-cover {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  height: clamp(156px, 18vw, 248px);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 900 2.5rem/1 var(--heading);
+}
+
+.ec-project-cover[data-project="ecobrew"] { background: #2e2119; }
+.ec-project-cover[data-project="easygo"] {
+  --logo-height: 70%;
+  background: #160923;
+}
+.ec-project-cover[data-project="keepo"] { background: #ecebe6; }
+.ec-project-cover[data-project="sakta"] { background: linear-gradient(125deg, #1e7b5c, #124d43); }
+
+.ec-project-cover img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 41%;
+}
+
+.ec-project-cover .ec-project-logo {
+  width: auto;
+  max-width: 100%;
+  height: min(var(--logo-height, 92%), 218px);
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ec-project-cover img {
+    transition: transform 360ms ease;
+  }
+
+  :is(.ec-about-project-card, .ec-project-card):hover .ec-project-cover img {
+    transform: scale(1.035);
+  }
+}

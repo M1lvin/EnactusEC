@@ -8,7 +8,7 @@ export const navigation = [
     { id: 'about-contacts', label: 'Контакты', to: '/about/contacts' },
   ] },
   { id: 'projects', label: 'Проекты', to: '/projects', children: projects.map(project => ({
-    id: `project-${project.id}`, label: project.name, to: `/projects/${project.id}`,
+    id: `project-${project.id}`, label: project.name, logo: project.logo, to: `/projects/${project.id}`,
   })) },
   { id: 'achievements', label: 'Достижения', to: '/achievements', children: [
     { id: 'awards', label: 'Достижения команды', to: '/achievements' },
