@@ -1,0 +1,26 @@
+.ec-section-divider {
+  --divider-teal: #397d79;
+  --divider-gold: #b48537;
+  --divider-terracotta: #a75b49;
+  --divider-olive: #71814d;
+  --divider-plum: #836387;
+  --divider-blue: #536d8a;
+  height: 6px;
+  background: repeating-linear-gradient(90deg,
+    var(--divider-teal) 0 12%,
+    var(--divider-gold) 12% 20%,
+    var(--divider-terracotta) 20% 27%,
+    var(--divider-olive) 27% 38%,
+    var(--divider-plum) 38% 44%,
+    var(--divider-blue) 44% 50%
+  );
+}
+
+:root[data-theme="dark"] .ec-section-divider {
+  --divider-teal: #4b9690;
+  --divider-gold: #c89b4f;
+  --divider-terracotta: #bb725b;
+  --divider-olive: #8a9861;
+  --divider-plum: #99759a;
+  --divider-blue: #6883a2;
+}
