@@ -43,14 +43,25 @@
   mask-image: radial-gradient(ellipse 66% 64%, black 75%, transparent 100%);
 }
 
-.ec-awards-jump {
+.ec-awards-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px clamp(18px, 2.5vw, 40px);
+  margin-top: 28px;
+}
+
+.ec-awards-shortcuts a {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 10px;
   min-height: 44px;
-  text-decoration: none;
+  text-underline-offset: .35em;
+  text-decoration-color: var(--accent);
   font-weight: 600;
+}
+
+.ec-awards-jump {
+  text-decoration: none;
 }
 
 .ec-awards-jump span {
@@ -89,10 +100,6 @@
 
 .ec-awards-year {
   position: relative;
-}
-
-.ec-awards-year + .ec-awards-year {
-  margin-top: var(--story-gap);
 }
 
 .ec-site .ec-awards-year h2 {
@@ -188,7 +195,7 @@
   text-wrap: pretty;
 }
 
-.ec-awards-story .ec-awards-link {
+.ec-awards .ec-awards-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -199,9 +206,367 @@
   text-underline-offset: .3em;
 }
 
-.ec-awards-story .ec-awards-link:hover,
+.ec-awards .ec-awards-link:hover,
 .ec-awards-projects a:hover {
   color: var(--accent-text);
+}
+
+/* Фоторепортаж. Верхний угол листа повторяет сгиб бумажного кубка. */
+.ec-awards-report {
+  --focus: var(--accent);
+  --accent-text: var(--accent);
+  --text: var(--on-ink);
+  position: relative;
+  isolation: isolate;
+  background: #0b2032;
+  color: var(--text);
+  padding-block: clamp(52px, 6vw, 94px);
+}
+
+.ec-awards-report::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(124deg, #18354e 15%, transparent 15% 73%, #10293e 73%),
+    linear-gradient(46deg, #10293e 32%, transparent 32%);
+  content: '';
+}
+
+.ec-awards-report .ec-container {
+  display: grid;
+  grid-template-columns: 53% 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 92px);
+}
+
+.ec-awards-report-copy {
+  grid-column: 2;
+}
+
+.ec-awards-dateline,
+.ec-awards-sources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.ec-awards-dateline {
+  gap: 6px 14px;
+  font-weight: 600;
+}
+
+.ec-awards time {
+  display: block;
+  color: var(--accent-text);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ec-awards time::first-letter {
+  text-transform: uppercase;
+}
+
+.ec-awards-dateline time::after {
+  content: '';
+  display: inline-block;
+  margin-left: 14px;
+  width: 30px;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+.ec-site .ec-awards-report h2 {
+  margin: 14px 0 20px;
+  font-size: clamp(3.5rem, 6vw, 5.6rem);
+  letter-spacing: -.045em;
+}
+
+.ec-awards-report-copy p {
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  text-wrap: pretty;
+}
+
+.ec-awards-report-copy p + p {
+  font-size: 1rem;
+  color: #d3dfe7;
+  line-height: 1.6;
+}
+
+.ec-awards-sources {
+  margin-top: 12px;
+}
+
+.ec-awards figure {
+  margin: 0;
+}
+
+.ec-awards-album {
+  grid-area: 1 / 1;
+}
+
+.ec-awards-print {
+  --fold: clamp(30px, 4vw, 68px);
+  position: relative;
+  display: grid;
+  grid-template: 100% / 100%;
+  aspect-ratio: 3 / 2;
+  background: var(--ink);
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+}
+
+.ec-awards-print::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--fold);
+  height: var(--fold);
+  background: linear-gradient(135deg, #ffe599, var(--accent) 65%, #d3910f);
+  box-shadow: -4px 5px 12px #0004;
+}
+
+.ec-awards-print > div {
+  grid-area: 1 / 1;
+  min-height: 0;
+}
+
+.ec-awards-print > [aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.ec-awards-print img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ec-awards-album figcaption,
+.ec-awards-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ec-awards-album figcaption {
+  justify-content: space-between;
+  padding-top: 18px;
+  font-size: .95rem;
+}
+
+.ec-awards-album figcaption > span:first-child {
+  display: flex;
+  gap: 16px;
+  text-wrap: pretty;
+}
+
+.ec-awards-album b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.ec-awards-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #a1afbb;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  font: 400 1.5rem/1 var(--body);
+}
+
+.ec-awards-controls button:is(:hover, :focus-visible) {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Год и архивный снимок остаются рядом с записями при прокрутке. */
+.ec-awards-chronicle {
+  padding-block: var(--section-space);
+}
+
+.ec-awards-chronicle > header,
+.ec-awards-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ec-awards-chronicle > header {
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 36px;
+}
+
+.ec-site .ec-awards-chronicle h2 {
+  font-size: clamp(2.55rem, 5vw, 4.65rem);
+  margin-bottom: 10px;
+  letter-spacing: -.04em;
+}
+
+.ec-awards-chronicle p,
+.ec-awards-yearbook figcaption {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.ec-awards-filters {
+  gap: 20px;
+}
+
+.ec-awards-filters button {
+  min-height: 44px;
+  padding: 8px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ec-awards-filters button:hover {
+  color: var(--accent-text);
+}
+
+.ec-awards-filters button[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.ec-awards-season {
+  display: grid;
+  grid-template-columns: 33% 1fr;
+  gap: 8%;
+  align-items: start;
+  border-top: 1px solid var(--border);
+}
+
+.ec-awards-season + .ec-awards-season {
+  margin-top: 48px;
+}
+
+.ec-awards-yearbook {
+  padding-top: 36px;
+}
+
+@media (min-width: 768px) and (min-height: 640px) {
+  .ec-awards-yearbook {
+    position: sticky;
+    top: 100px;
+  }
+}
+
+.ec-site .ec-awards-yearbook h3 {
+  font-size: clamp(4.5rem, 8vw, 7.5rem);
+  color: var(--accent-text);
+  letter-spacing: -.05em;
+  line-height: .9;
+  margin-bottom: 28px;
+}
+
+.ec-awards-yearbook .ec-awards-print {
+  --fold: 30px;
+}
+
+.ec-awards-yearbook figcaption {
+  margin-top: 12px;
+  font-size: .93rem;
+}
+
+.ec-awards-season ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ec-awards-season li + li {
+  border-top: 1px solid var(--border);
+}
+
+.ec-awards-season a {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 10px clamp(16px, 2vw, 36px);
+  padding-block: 28px;
+  text-decoration: none;
+}
+
+.ec-awards-season time {
+  font-size: .9rem;
+}
+
+.ec-site .ec-awards-season h4 {
+  font: 800 clamp(1.5rem, 2.3vw, 2.1rem)/1.1 var(--heading);
+  letter-spacing: -.02em;
+  margin: 6px 0 0;
+  text-wrap: balance;
+}
+
+.ec-awards-season p {
+  grid-column: 2;
+}
+
+.ec-awards-open {
+  grid-area: 1 / 3;
+  color: var(--muted);
+  font-size: 1.5rem;
+}
+
+.ec-awards-season a:is(:hover, :focus-visible) :is(h4, .ec-awards-open) {
+  color: var(--accent-text);
+}
+
+.ec-awards-season .ec-project-logo,
+.ec-awards-paper {
+  width: 100%;
+  margin: 4px 0 0;
+  aspect-ratio: 1;
+}
+
+.ec-awards-paper {
+  display: block;
+  --paper: #ffc222;
+  background: conic-gradient(from 45deg, var(--paper) 25%, color-mix(in srgb, var(--paper) 64%, #101e35) 25% 50%, var(--paper) 50% 75%, color-mix(in srgb, var(--paper) 66%, white) 75%);
+}
+
+.ec-awards-paper--stage {
+  clip-path: polygon(0 30%, 100% 4%, 69% 95%, 44% 66%, 25% 86%, 25% 50%, 74% 22%, 20% 46%);
+}
+
+.ec-awards-paper--chess {
+  --paper: #95a8c9;
+  clip-path: polygon(19% 93%, 25% 78%, 48% 48%, 18% 58%, 8% 42%, 29% 21%, 28% 4%, 48% 14%, 64% 14%, 83% 38%, 78% 76%, 90% 93%);
+}
+
+.ec-awards-paper--flag {
+  --paper: #ed634d;
+  clip-path: polygon(11% 6%, 50% 14%, 50% 25%, 94% 18%, 77% 43%, 95% 62%, 45% 69%, 45% 57%, 19% 51%, 19% 95%, 11% 95%);
+}
+
+.ec-awards-paper--water {
+  --paper: #46b6cd;
+  clip-path: polygon(50% 1%, 89% 58%, 81% 83%, 50% 98%, 19% 83%, 11% 58%);
+}
+
+.ec-awards-paper--check {
+  --paper: #43aa88;
+  clip-path: polygon(0 45%, 15% 31%, 40% 57%, 85% 10%, 100% 25%, 40% 87%);
+}
+
+.ec-awards-paper--mountain {
+  --paper: #76b0e6;
+  clip-path: polygon(0 85%, 32% 28%, 43% 49%, 64% 9%, 100% 85%);
+}
+
+.ec-awards-paper--shield {
+  --paper: #a385cf;
+  clip-path: polygon(50% 3%, 91% 20%, 83% 71%, 50% 97%, 17% 71%, 9% 20%);
 }
 
 .ec-awards-projects {
@@ -251,9 +616,59 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ec-awards .ec-awards-entry {
+  .ec-awards .ec-awards-entry,
+  .ec-awards .ec-awards-report {
     opacity: 1;
     transform: none;
+  }
+
+  .ec-awards-report-copy,
+  .ec-awards-album {
+    transition: opacity 480ms ease, transform 600ms cubic-bezier(.2,.75,.2,1);
+  }
+
+  .ec-awards-report.ec-reveal-pending:not(:focus-within) :is(.ec-awards-report-copy, .ec-awards-album) {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: none;
+  }
+
+  .ec-awards-print > [aria-hidden="false"] {
+    animation: ec-awards-unfold 480ms cubic-bezier(.18,.72,.22,1);
+  }
+
+  .ec-awards-hero img {
+    animation: ec-awards-unfold 800ms cubic-bezier(.18,.72,.22,1);
+  }
+
+  @supports (animation-timeline: view()) {
+    .ec-awards-season a:not(:focus-visible) :is(.ec-awards-paper, .ec-project-logo) {
+      animation: ec-awards-turn linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 12%;
+    }
+
+    @keyframes ec-awards-turn {
+      from { rotate: y 65deg; opacity: .45; }
+      to { rotate: y 0deg; opacity: 1; }
+    }
+  }
+
+  @keyframes ec-awards-unfold {
+    from { clip-path: polygon(0 0, 0 0, 0 0, 0 100%); }
+    to { clip-path: polygon(0 0, 150% 0, 100% 100%, 0 100%); }
+  }
+
+  .ec-awards-season :is(.ec-awards-open, .ec-awards-paper, .ec-project-logo) {
+    transition: transform 220ms ease;
+  }
+
+  .ec-awards-season a:is(:hover, :focus-visible) .ec-awards-open {
+    transform: translate(3px, -3px);
+  }
+
+  .ec-awards-season a:is(:hover, :focus-visible) :is(.ec-awards-paper, .ec-project-logo) {
+    transform: rotate(-6deg) translateY(-3px);
   }
 
   .ec-awards-story::before {
@@ -277,6 +692,17 @@
 
   .ec-awards-story:focus-within > * {
     transition: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .ec-awards-report .ec-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ec-awards-report-copy,
+  .ec-awards-album {
+    grid-area: auto;
   }
 }
 
@@ -316,8 +742,10 @@
     margin-bottom: 16px;
   }
 
-  .ec-awards-jump {
+  .ec-awards-shortcuts {
     margin-top: 18px;
+    gap: 4px 16px;
+    font-size: .93rem;
   }
 
   .ec-awards-timeline {
@@ -358,6 +786,70 @@
     font-size: clamp(2.35rem, 11.7vw, 4.5rem);
   }
 
+  .ec-awards-sources {
+    gap: 0 18px;
+    font-size: .93rem;
+  }
+
+  .ec-awards-album .ec-awards-print {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ec-awards-album img {
+    object-position: 60% center;
+  }
+
+  .ec-awards-album figcaption {
+    align-items: flex-start;
+    font-size: .875rem;
+    min-height: 84px;
+  }
+
+  .ec-awards-album figcaption > span:first-child {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ec-awards-controls {
+    gap: 8px;
+  }
+
+  .ec-awards-chronicle > header {
+    gap: 16px;
+    padding-bottom: 22px;
+  }
+
+  .ec-awards-season {
+    display: block;
+  }
+
+  .ec-awards-season + .ec-awards-season {
+    margin-top: 22px;
+  }
+
+  .ec-awards-yearbook {
+    padding: 28px 0 10px;
+  }
+
+  .ec-site .ec-awards-yearbook h3 {
+    margin-bottom: 20px;
+  }
+
+  .ec-awards-season a {
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding-block: 24px;
+  }
+
+  .ec-awards-season p {
+    grid-column: 1 / -1;
+    font-size: .96rem;
+  }
+
+  .ec-awards-open {
+    font-size: 1.25rem;
+  }
+
   .ec-awards-projects ul {
     grid-template-columns: repeat(2, 1fr);
     gap: 24px 12px;
@@ -366,5 +858,11 @@
   .ec-awards-projects li a {
     gap: 10px;
     font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .ec-awards-jump span {
+    display: none;
   }
 }

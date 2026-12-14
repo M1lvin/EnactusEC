@@ -90,9 +90,23 @@
 ## Достижения
 - На EXPO 2026 «Жаштар Стартаптары» Enactus EC представила EcoBrew и EasyGO. Команда получила награду «Прорыв года» за активность, инновационный подход и стремление создавать проекты с реальным потенциалом. [Совместная публикация колледжа и Enactus EC от 17 июня 2026 года](https://www.instagram.com/engineering.college.la/p/DZrli75jtr6/).
 - Номинация «Лучший академический эдвайзер года». Академического эдвайзера Enactus EC отметили за наставничество и поддержку студенческих проектов. [Видео клуба с церемонии](https://www.instagram.com/enactus_ec/reel/DZP4V7cNU6u/) · [Итоги от Enactus Kyrgyzstan с полным названием номинации](https://www.instagram.com/enactus_kyrgyzstan/reel/DZS1CqgiQOi/).
-- Для обложки используется декоративная иллюстрация. На архивных фото презентации EasyGO (IMG_5894.JPG, IMG_5895.JPG) видны бейджи Hult Prize.
+- В мае команда [вышла на национальный этап Hult Prize](https://www.instagram.com/enactus_ec/reel/DYRXf86N8qI/). В [совместном ролике с колледжем](https://www.instagram.com/enactus_ec/reel/DYXOqMgiDIf/) Enactus EC сообщает о номинации с проектом EcoBrew. TODO: не указывать призовое место или прохождение в следующий раунд без подтверждения организаторов.
+- Для обложки используется декоративная иллюстрация. Фото из архива клуба на Hult Prize Kyrgyzstan 2026 — зал (IMG_5893.JPG), презентация EasyGO (IMG_5894.JPG, IMG_5895.JPG) и образцы EcoBrew (IMG_5896.JPG). Групповой снимок IMG_5889.JPG относится к Pre-EXPO 2025. Баннер и табличка колледжа видны в [ролике первого выступления](https://www.instagram.com/enactus_ec/reel/DR_TmwTgi3b/).
 - TODO: получить согласие на публикацию имени и фото академического эдвайзера Алыкуловой Жибек Эргешовны. До этого на сайте указывать только роль.
 - TODO: согласовать публикацию сведений о делегации. Организаторы сообщили о возможности войти в состав национальной делегации Кыргызстана на Enactus World Cup 2026 в Бразилии. Фактическое участие требует отдельного подтверждения.
+
+### Хроника команды
+
+Месяцы соответствуют публикациям в Instagram. В хронике собраны также этапы разработки и события клуба. В число наград они не входят.
+
+- Декабрь 2026 — [команда на Pre-EXPO](https://www.instagram.com/enactus_ec/reel/Dgw5g7IvWDc/) и [презентация KEEPO Kids](https://www.instagram.com/enactus_ec/p/Dge5J64jUAM/). [Описание трекера от KEEPO](https://www.instagram.com/keepo_kg/p/DgkTPQBl9PJ/).
+- Ноябрь 2026 — [SAKTA объявила о поиске первых партнёров](https://www.instagram.com/kg_sakta/reel/DgPWDmAhoUM/). TODO: запуск и подключение пекарен требуют отдельного подтверждения.
+- Октябрь 2026 — [формат Enactus Chess Cup](https://www.instagram.com/enactus_ec/p/DemcZOKNqO1/) и [итоги турнира](https://www.instagram.com/enactus_ec/reel/De18c2vtvsg/), [знакомство с EasyGO](https://www.instagram.com/easygo_kg_/p/DeRs_q1FSiE/), [создание фан-клуба сборной](https://www.instagram.com/enactus_ec/p/DeRis43AngI/).
+- Май 2026 — [продажи EcoBrew](https://www.instagram.com/enactus_ec/reel/DYtng1RtBh4/). Данных для публикации объёмов нет.
+- Апрель 2026 — [уборка берега Ала-Арчинского водохранилища](https://www.instagram.com/enactus_ec/reel/DXjqMmyAgru/) и [успешный пре-аудит](https://www.instagram.com/enactus_ec/reel/DXJco6wDey4/).
+- Март 2026 — [первая партия EcoBrew в салоне CMD](https://www.instagram.com/enactus_ec/reel/DWZTwnNjVaP/) и [Winter Camp в Бостери с 27 февраля по 1 марта](https://www.instagram.com/enactus_ec/reel/DVVya-IiBw3/).
+- Декабрь 2025 — [первый Innovation Bootcamp](https://www.instagram.com/enactus_ec/reel/DS1ygLzDY3O/) и [дебют на Pre-EXPO](https://www.instagram.com/enactus_ec/reel/DR_TmwTgi3b/).
+- Ноябрь 2025 — [тренинг на старте «Каравана цифровой безопасности»](https://www.instagram.com/enactus_ec/reel/DRkRdxNjNPN/).
 
 ## Команда
 - TODO: список участников (имя, роль) с их согласия
