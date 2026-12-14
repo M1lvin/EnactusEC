@@ -10,7 +10,6 @@
   isolation: isolate;
 }
 
-.ec-home-content::before,
 .ec-home-content::after {
   content: '';
   position: absolute;
@@ -20,14 +19,6 @@
   aspect-ratio: 4 / 5;
   background: linear-gradient(139deg, var(--home-fold) 0 52%, var(--home-facet) 52% 70%, var(--home-gold) 70%);
   clip-path: polygon(0 0, 100% 56%, 52% 56%, 0 100%);
-}
-
-.ec-home-content::before {
-  top: 32%;
-  left: 0;
-}
-
-.ec-home-content::after {
   top: 70%;
   right: 0;
   transform: scaleX(-1);
@@ -39,8 +30,53 @@
   --home-fold: color-mix(in srgb, var(--accent) 17%, transparent);
 }
 
-.ec-home-content > .ec-section + .ec-section-divider + .ec-section {
+.ec-home-content > .ec-section-divider:not(:first-child) + :is(.ec-section, .ec-home-team-story) {
   padding-top: clamp(44px, 6vw, 88px);
+}
+
+.ec-home-team-story {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 0 56%, var(--home-gold), transparent 55%),
+    linear-gradient(165deg, transparent 43%, var(--home-gold) 74%, transparent 100%);
+}
+
+.ec-home-team-story::before,
+.ec-home-team-story::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ec-home-team-story::before {
+  top: 54%;
+  left: 0;
+  width: clamp(120px, 18vw, 330px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  clip-path: polygon(0 4%, 100% 54%, 65% 54%, 0 95%);
+  background: linear-gradient(145deg, var(--home-fold) 0 48%, var(--home-facet) 48% 69%, var(--home-gold) 69%);
+}
+
+.ec-home-team-story::after {
+  top: 34%;
+  right: 0;
+  width: min(28vw, 420px);
+  aspect-ratio: 4 / 3;
+  background: repeating-linear-gradient(145deg, transparent 0 16px, var(--home-facet) 17px 18px, transparent 19px 30px);
+  mask-image: radial-gradient(ellipse at right, #000, transparent 70%);
+}
+
+.ec-home-team-story .ec-team-activities {
+  padding-bottom: clamp(38px, 5vw, 68px);
+}
+
+@media (max-width: 767px) {
+  .ec-home-team-story::before { left: -52px; }
+  .ec-home-team-story::after { width: 38vw; }
 }
 
 .ec-featured-reel { text-align: center; }

@@ -21,9 +21,10 @@ export default function HomePage() {
         <SectionDivider />
         <AboutPreview text={site.aboutText} />
         <SectionDivider />
-        <TeamActivities />
-        <SectionDivider />
-        <TeamLife />
+        <div className="ec-home-team-story">
+          <TeamActivities />
+          <TeamLife />
+        </div>
         <SectionDivider />
         <RevealSection className="ec-section ec-reveal ec-featured-reel" aria-labelledby="home-reel-title">
           <div className="ec-container">
