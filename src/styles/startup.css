@@ -13,7 +13,7 @@
   padding-inline: clamp(28px, 12vw, 190px);
   background: var(--startup-paper);
   color: var(--text);
-  transition: clip-path 320ms var(--startup-ease), opacity 240ms ease;
+  transition: clip-path 140ms var(--startup-ease), opacity 120ms ease;
   clip-path: inset(0);
 }
 
@@ -37,7 +37,7 @@
   width: clamp(300px, 61vw, 1100px);
   aspect-ratio: 1;
   transform: translateY(-50%);
-  animation: ec-folds-enter 550ms var(--startup-ease) both;
+  animation: ec-folds-enter 250ms var(--startup-ease) both;
 }
 
 .ec-startup-folds::before,
@@ -70,7 +70,7 @@
   --scatter-x: -.25em;
   --scatter-y: -.16em;
   --gather-x: .19em;
-  animation: ec-wordmark-focus 610ms cubic-bezier(.3, .04, .2, 1) both;
+  animation: ec-wordmark-focus 280ms cubic-bezier(.3, .04, .2, 1) both;
 }
 
 .ec-startup-name > :nth-child(2) {
