@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import ProjectFilter from '../components/ProjectFilter.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
+import EmptyState from '../components/EmptyState.jsx'
 import { projects } from '../data/projects.js'
 import { directions } from '../data/directions.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
@@ -12,6 +13,7 @@ export default function ProjectsPage() {
   const all = direction === 'all'
   const matches = all ? projects : projects.filter(project => project.direction === direction)
   const pending = all ? [] : projects.filter(project => project.direction == null)
+  const selectedDirection = directions.find(item => item.id === direction)
   const en = language === 'en'
 
   return (
@@ -31,11 +33,14 @@ export default function ProjectsPage() {
         <ProjectFilter options={directions} value={direction} onChange={setDirection} />
       </div>
       <div role="status" className={all ? 'ec-sr-only' : 'catalogue-count'}>
-        {all ? `${t('Всего проектов')}: ${projects.length}` : (
-          <>{t(directions.find(item => item.id === direction).label)} · {t('По направлению найдено')}: {matches.length}. {t('Без подтверждённого направления')}: {pending.length}.</>
-        )}
+        {selectedDirection
+          ? `${t(selectedDirection.label)} · ${t('По направлению найдено')}: ${matches.length}`
+          : `${t('Всего проектов')}: ${projects.length}`}
       </div>
       {matches.map(project => <ProjectCard key={project.id} project={project} />)}
+      {matches.length === 0 && (
+        <EmptyState title={t('Проекты пока не добавлены')} description={t('Выберите все направления, чтобы увидеть полный список.')} />
+      )}
       {pending.length > 0 && (
         <section aria-labelledby="pending-heading">
           <h2 id="pending-heading">{en ? 'Projects awaiting classification' : 'Направление ещё уточняется'}</h2>

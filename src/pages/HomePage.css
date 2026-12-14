@@ -79,6 +79,8 @@
   .ec-home-team-story::after { width: 38vw; }
 }
 
+.ec-home-stats p { max-width: 64ch; color: var(--muted); margin-bottom: 28px; }
+
 .ec-featured-reel { text-align: center; }
 
 .ec-featured-reel-link {

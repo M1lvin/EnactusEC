@@ -19,7 +19,7 @@ export const projects = [
     name: 'EcoBrew',
     logo: ecoBrewLogo,
     exhibition: 'EXPO 2026 «Жаштар Стартаптары»',
-    direction: null, // TODO: заполнить у команды.
+    direction: 'ecology',
     description: 'EcoBrew делает натуральное удобрение для растений из кофейного жмыха и яичной скорлупы.',
     hero: {
       image: ecoBrewHero,
@@ -71,7 +71,7 @@ export const projects = [
     instagram: 'https://www.instagram.com/easygo_kg_/',
     wordmark: ['Easy', 'GO!'],
     exhibition: 'EXPO 2026 «Жаштар Стартаптары»',
-    direction: null, // TODO: заполнить у команды.
+    direction: 'mobility',
     description: easyGoSolution,
     problem: 'Команда хочет уменьшить пробки в Бишкеке и сократить выбросы от автомобилей.',
     solution: easyGoSolution,
@@ -136,7 +136,7 @@ export const projects = [
     id: 'keepo',
     name: 'KEEPO',
     logo: keepoLogo,
-    direction: null, // TODO: подтвердить направление у клуба.
+    direction: 'social',
     description: 'KEEPO разрабатывает решения для личной безопасности.',
     headline: 'Ближе к тем, кто дорог',
     intro: 'Команда KEEPO разрабатывает носимые устройства и приложение для личной безопасности.',
@@ -169,7 +169,7 @@ export const projects = [
     id: 'sakta',
     name: 'SAKTA',
     logo: saktaLogo,
-    direction: null, // TODO: подтвердить направление у клуба.
+    direction: 'ecology',
     description: 'SAKTA помогает покупать боксы с едой из пекарен, кафе и магазинов Бишкека со скидкой от 50%.',
     website: 'https://sakta.aprd.kg/',
     appStore: 'https://apps.apple.com/ru/app/sakta/id6836420543',

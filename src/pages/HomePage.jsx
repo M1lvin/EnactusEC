@@ -10,6 +10,7 @@ import ClubPhoto from '../components/ClubPhoto.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import SectionDivider from '../components/SectionDivider.jsx'
 import JoinForm from '../components/JoinForm.jsx'
+import StatsGrid from '../components/StatsGrid.jsx'
 import './HomePage.css'
 
 export default function HomePage() {
@@ -20,6 +21,14 @@ export default function HomePage() {
       <div className="ec-home-content">
         <SectionDivider />
         <AboutPreview text={site.aboutText} />
+        <SectionDivider />
+        <RevealSection className="ec-section ec-reveal ec-home-stats" aria-labelledby="home-stats-title">
+          <div className="ec-container">
+            <h2 id="home-stats-title">{t('В цифрах')}</h2>
+            <p>{t(site.mission || site.enactusInPractice)}</p>
+            <StatsGrid />
+          </div>
+        </RevealSection>
         <SectionDivider />
         <div className="ec-home-team-story">
           <TeamActivities />

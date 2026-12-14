@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Городской транспорт': 'Urban mobility',
+  'Личная безопасность': 'Personal safety',
+  'Года в хронике': 'Years in the timeline',
+  'Данные уточняются': 'Figures pending confirmation',
   'К наградам': 'View awards',
   'Награда команды': 'Team award',
   'На выставке молодёжных стартапов EXPO 2026 команда Enactus EC получила награду «Прорыв года».': 'Enactus EC received the “Breakthrough of the Year” award at EXPO 2026, a showcase for young entrepreneurs.',
