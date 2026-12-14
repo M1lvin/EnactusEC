@@ -1,0 +1,139 @@
+.sakta-page {
+  --sakta-forest: #123c34;
+  --sakta-leaf: #1e624c;
+  --sakta-mint: #d5efdf;
+  --sakta-paper: #fff8e7;
+  --sakta-partner-bg: #e6efe3;
+  --sakta-step-color: #1e624c;
+  --sakta-gap: clamp(28px, 6vw, 92px);
+}
+
+:root[data-theme="dark"] .sakta-page {
+  --sakta-forest: #102e29;
+  --sakta-partner-bg: #202f28;
+  --sakta-step-color: #a6debf;
+}
+
+.sakta-hero {
+  --focus: var(--accent);
+  background: var(--sakta-forest);
+  color: var(--sakta-paper);
+}
+
+.sakta-mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sakta-gap);
+  padding-block: clamp(44px, 7vw, 104px);
+}
+
+.sakta-intro h1 {
+  margin: 0;
+  max-width: 12ch;
+  color: inherit;
+  font-size: clamp(2.5rem, 6.8vw, 6rem);
+  text-wrap: initial;
+}
+
+.sakta-brand {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin-bottom: 24px;
+  font: 800 clamp(1.35rem, 2.35vw, 2rem)/1 var(--body);
+  letter-spacing: .02em;
+}
+
+.sakta-brand .ec-project-logo {
+  width: 1.65em;
+  margin: 0;
+}
+
+.sakta-intro p {
+  max-width: 46ch;
+  margin: 24px 0 0;
+  color: var(--sakta-mint);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+
+.sakta-hero .ec-action:hover {
+  background: var(--sakta-paper);
+  color: var(--sakta-forest) !important;
+}
+
+.sakta-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--sakta-mint);
+  border-radius: var(--radius-small);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.sakta-outline:hover {
+  background: var(--sakta-mint);
+  color: var(--sakta-forest);
+}
+
+.sakta-price {
+  width: min(100%, 390px);
+  margin: 0 auto 10px;
+  padding: clamp(22px, 4vw, 44px);
+  border-radius: 18px 18px 4px 4px;
+  background: var(--sakta-paper);
+  color: #183a30;
+  box-shadow: 9px 10px 0 var(--sakta-leaf);
+  transform: rotate(-4deg);
+}
+
+.sakta-price figcaption { color: #466155; font-size: .875rem; }
+.sakta-price .sakta-product { margin: 12px 0 18px; font: 800 clamp(1.6rem, 3.3vw, 2.8rem)/1.05 var(--heading); }
+.sakta-price dl { margin: 0; border-top: 1px dashed #889b8d; }
+.sakta-price dl div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; padding-top: 12px; }
+.sakta-price dd { margin: 0; }
+.sakta-price dl div:first-child dd { text-decoration: line-through; }
+.sakta-price strong { font: 900 clamp(2.75rem, 5vw, 4.25rem)/1 var(--heading); }
+
+.sakta-flow,
+.sakta-partner-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  gap: var(--sakta-gap);
+  padding-block: var(--section-space);
+}
+
+.sakta-flow h2,
+.sakta-partner h2 { margin: 0 0 14px; }
+.sakta-flow p,
+.sakta-partner p { max-width: 54ch; margin: 0; color: var(--muted); }
+
+.sakta-steps { margin: 0; padding-inline-start: 2.05rem; }
+.sakta-steps li { padding: 0 0 16px 12px; }
+.sakta-steps li + li { padding-top: 16px; border-top: 1px solid var(--border); }
+.sakta-steps li:last-child { padding-bottom: 0; }
+.sakta-steps li::marker { color: var(--sakta-step-color); font: 900 1.65rem var(--heading); }
+.sakta-steps h3 { margin: 0 0 6px; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+
+.sakta-partner { background: var(--sakta-partner-bg); }
+.sakta-partner-inner { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+.sakta-partner .ec-action { justify-self: start; }
+
+.sakta-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 24px;
+  color: var(--muted);
+}
+
+@media (max-width: 767px) {
+  .sakta-mast,
+  .sakta-flow,
+  .sakta-partner-inner { grid-template-columns: minmax(0, 1fr); }
+  .sakta-price { width: min(94%, 390px); transform: none; margin-inline: 0; }
+}
