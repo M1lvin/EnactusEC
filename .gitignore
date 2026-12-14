@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+.netlify/
 .env
 .env.*
 dist-ssr
