@@ -1,64 +1,97 @@
 .ec-startup {
+  --startup-paper: #f5f0e3;
+  --startup-rule: #29261c30;
+  --startup-gold: #8b5c0a;
+  --startup-ease: cubic-bezier(.22, 1, .36, 1);
   position: fixed;
   inset: 0;
   z-index: 150;
   display: grid;
-  place-items: center;
-  overflow: hidden;
+  align-items: center;
   isolation: isolate;
-  background: var(--bg);
+  overflow: hidden;
+  padding-inline: clamp(28px, 12vw, 190px);
+  background: var(--startup-paper);
   color: var(--text);
-  transition: opacity 220ms ease;
+  transition: clip-path 320ms var(--startup-ease), opacity 240ms ease;
+  clip-path: inset(0);
+}
+
+:root[data-theme="dark"] .ec-startup {
+  --startup-paper: #161815;
+  --startup-rule: #f3ebd033;
+  --startup-gold: #ffd469;
 }
 
 .ec-startup[data-ready] {
+  clip-path: inset(0 0 100% 0);
   opacity: 0;
   pointer-events: none;
 }
 
-.ec-startup::before,
-.ec-startup::after {
-  content: '';
+.ec-startup-folds {
   position: absolute;
   z-index: -1;
-  width: min(30vw, 390px);
+  right: -7vw;
+  top: 50%;
+  width: clamp(300px, 61vw, 1100px);
   aspect-ratio: 1;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, transparent), transparent);
-  clip-path: polygon(0 0, 100% 52%, 54% 52%, 0 100%);
+  transform: translateY(-50%);
+  animation: ec-folds-enter 550ms var(--startup-ease) both;
 }
 
-.ec-startup::before { top: 0; left: 0; }
-.ec-startup::after { right: 0; bottom: 0; transform: rotate(180deg); }
-
-.ec-startup-content {
-  display: grid;
-  justify-items: center;
-  gap: 16px;
-  padding: 24px;
+.ec-startup-folds::before,
+.ec-startup-folds::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
+
+.ec-startup-folds::before {
+  background: linear-gradient(155deg, #fff1ac 14%, #ffc64a 47%, #c47d0c 91%);
+  clip-path: polygon(72% 4%, 100% 71%, 21% 84%);
+}
+
+.ec-startup-folds::after {
+  background: linear-gradient(130deg, #f8cd62 23%, #bc7b14 75%);
+  clip-path: polygon(21% 84%, 100% 71%, 70% 96%);
+}
+
+.ec-startup-content { width: min(100%, 580px); }
+.ec-startup-wordmark { overflow: hidden; padding-bottom: 4px; }
 
 .ec-startup-name {
-  font: 900 clamp(46px, 9vw, 88px)/1 var(--heading);
-  letter-spacing: -.035em;
+  display: block;
+  font: 900 clamp(55px, 9vw, 112px)/.98 var(--heading);
+  letter-spacing: -.055em;
+  white-space: nowrap;
+  animation: ec-wordmark-enter 480ms var(--startup-ease) both;
 }
 
-.ec-startup-name span { color: var(--accent-text); }
+.ec-startup-name span { color: var(--startup-gold); }
+
+.ec-startup-status {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 24px);
+  width: min(100%, 285px);
+  margin-top: 18px;
+}
 
 .ec-startup-track {
-  width: min(48vw, 180px);
-  height: 3px;
+  height: 2px;
   overflow: hidden;
-  border-radius: 4px;
-  background: var(--border);
+  background: var(--startup-rule);
 }
 
 .ec-startup-track::before {
   content: '';
   display: block;
-  width: 42%;
+  width: 38%;
   height: 100%;
-  background: var(--accent-text);
-  animation: ec-startup-progress 1.15s ease-in-out infinite alternate;
+  background: var(--startup-gold);
+  animation: ec-startup-progress 1.4s ease-in-out infinite;
 }
 
 .ec-startup-label { color: var(--muted); font-size: 14px; }
@@ -66,11 +99,35 @@
 html[lang="en"] .ec-startup-label[lang="ru"] { display: none; }
 html[lang="en"] .ec-startup-label[lang="en"] { display: inline; }
 
+@keyframes ec-folds-enter {
+  from { opacity: 0; transform: translate(6vw, -50%); }
+}
+
+@keyframes ec-wordmark-enter {
+  from { transform: translateY(105%); }
+}
+
 @keyframes ec-startup-progress {
-  to { transform: translateX(138%); }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(365%); }
+}
+
+@media (max-width: 720px) {
+  .ec-startup-content { padding-bottom: 23vh; }
+  .ec-startup-name { font-size: clamp(40px, 13vw, 82px); }
+  .ec-startup-folds {
+    top: 75%;
+    right: -22vw;
+    width: min(104vw, 600px);
+  }
+}
+
+@media (max-width: 720px) and (max-height: 470px) {
+  .ec-startup-content { padding-bottom: 0; }
+  .ec-startup-folds { top: 57%; width: 58vw; right: -12vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ec-startup { transition: none; }
-  .ec-startup-track::before { animation: none; margin-inline: auto; }
+  .ec-startup-folds, .ec-startup-name, .ec-startup-track::before { animation: none; }
 }

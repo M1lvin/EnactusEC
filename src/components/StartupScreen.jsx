@@ -6,32 +6,43 @@ export default function StartupScreen() {
     const root = document.getElementById('root')
     if (!screen || screen.hasAttribute('data-ready')) return
 
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
     let cancelled = false
-    const timer = setTimeout(reveal, 1500)
+    let openingTimer
+    const deadline = setTimeout(reveal, 1500)
 
     function reveal() {
       if (cancelled || screen.hasAttribute('data-ready')) return
-      clearTimeout(timer)
+      clearTimeout(deadline)
       root.inert = false
       screen.setAttribute('aria-hidden', 'true')
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (motion.matches) {
         screen.remove()
       } else {
         screen.setAttribute('data-ready', '')
-        setTimeout(() => screen.remove(), 250)
+        setTimeout(() => screen.remove(), 340)
       }
+    }
+
+    function finishLoading() {
+      if (cancelled || screen.hasAttribute('data-ready') || !screen.isConnected) return
+      // Allow the wordmark to appear on fast loads without adding time to slow loads.
+      const remaining = motion.matches ? 0 : Math.max(0, 420 - performance.now())
+      if (remaining > 0) openingTimer = setTimeout(reveal, remaining)
+      else reveal()
     }
 
     const hero = root.querySelector('.ec-home-hero img')
     if (hero && !hero.complete) {
-      hero.decode().then(reveal, reveal)
+      hero.decode().then(finishLoading, finishLoading)
     } else {
-      queueMicrotask(reveal)
+      queueMicrotask(finishLoading)
     }
 
     return () => {
       cancelled = true
-      clearTimeout(timer)
+      clearTimeout(deadline)
+      clearTimeout(openingTimer)
     }
   }, [])
 
