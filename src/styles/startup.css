@@ -58,17 +58,40 @@
 }
 
 .ec-startup-content { width: min(100%, 580px); }
-.ec-startup-wordmark { overflow: hidden; padding-bottom: 4px; }
 
 .ec-startup-name {
-  display: block;
+  display: flex;
+  width: max-content;
   font: 900 clamp(55px, 9vw, 112px)/.98 var(--heading);
   letter-spacing: -.055em;
-  white-space: nowrap;
-  animation: ec-wordmark-enter 480ms var(--startup-ease) both;
 }
 
-.ec-startup-name span { color: var(--startup-gold); }
+.ec-startup-name > span {
+  --scatter-x: -.25em;
+  --scatter-y: -.16em;
+  --gather-x: .19em;
+  animation: ec-wordmark-focus 610ms cubic-bezier(.3, .04, .2, 1) both;
+}
+
+.ec-startup-name > :nth-child(2) {
+  --scatter-x: -.07em;
+  --scatter-y: .30em;
+  --gather-x: .07em;
+}
+
+.ec-startup-name > :nth-child(3) {
+  --scatter-x: .10em;
+  --scatter-y: -.25em;
+  --gather-x: -.07em;
+}
+
+.ec-startup-name > .ec-startup-accent {
+  --scatter-x: .31em;
+  --scatter-y: .21em;
+  --gather-x: -.23em;
+  margin-inline-start: .16em;
+  color: var(--startup-gold);
+}
 
 .ec-startup-status {
   display: grid;
@@ -103,8 +126,27 @@ html[lang="en"] .ec-startup-label[lang="en"] { display: inline; }
   from { opacity: 0; transform: translate(6vw, -50%); }
 }
 
-@keyframes ec-wordmark-enter {
-  from { transform: translateY(105%); }
+@keyframes ec-wordmark-focus {
+  0% {
+    opacity: .48;
+    filter: blur(.11em);
+    transform: translate(var(--scatter-x), var(--scatter-y));
+  }
+  34% {
+    opacity: .82;
+    filter: blur(.055em);
+    transform: translateX(var(--gather-x)) scaleX(1.08);
+  }
+  54% {
+    opacity: 1;
+    filter: blur(.024em);
+    transform: translate(calc(var(--scatter-x) * .16), calc(var(--scatter-y) * .12));
+  }
+  74%, 100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
 }
 
 @keyframes ec-startup-progress {
@@ -129,5 +171,5 @@ html[lang="en"] .ec-startup-label[lang="en"] { display: inline; }
 
 @media (prefers-reduced-motion: reduce) {
   .ec-startup { transition: none; }
-  .ec-startup-folds, .ec-startup-name, .ec-startup-track::before { animation: none; }
+  .ec-startup-folds, .ec-startup-name > span, .ec-startup-track::before { animation: none; }
 }

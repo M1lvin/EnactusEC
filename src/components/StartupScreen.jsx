@@ -27,7 +27,7 @@ export default function StartupScreen() {
     function finishLoading() {
       if (cancelled || screen.hasAttribute('data-ready') || !screen.isConnected) return
       // Allow the wordmark to appear on fast loads without adding time to slow loads.
-      const remaining = motion.matches ? 0 : Math.max(0, 420 - performance.now())
+      const remaining = motion.matches ? 0 : Math.max(0, 520 - performance.now())
       if (remaining > 0) openingTimer = setTimeout(reveal, remaining)
       else reveal()
     }
