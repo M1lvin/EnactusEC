@@ -1,18 +1,19 @@
-// Примеры первого сообщения. Приём заявок и условия вступления клуб ещё уточняет.
+// Примеры сообщений для знакомства, а не предложения конкретных ролей.
+// TODO: уточнить у клуба условия и сроки набора, способ подачи заявки и порядок отбора.
 export const students = {
   ru: {
     title: 'Найди себя',
     club: 'в Enactus EC',
-    intro: 'Мы учимся в Инженерном колледже Light Academy в Бишкеке и вместе создаём проекты от переработки кофейного жмыха до приложения для совместных поездок.',
+    intro: 'Мы учимся в Инженерном колледже Light Academy в Бишкеке, вместе создаём проекты и представляем их на EXPO.',
     activities: 'Чем можно заниматься',
-    choose: 'Выбери занятие, и мы покажем, как написать о нём команде.',
+    choose: 'Выбери занятие, чтобы увидеть пример первого сообщения команде.',
     ideas: [
       {
         id: 'project',
         topic: 'Проект',
         title: 'Работать над проектом',
         text: 'В EasyGO! водитель и пассажир выбирают поездку. Попробуй нарисовать экран, на котором сразу видно, по пути ли им.',
-        message: 'Привет, Enactus EC! Мне интересен EasyGO! Хочу попробовать нарисовать экран выбора поездки. С кем можно обсудить идею?',
+        message: 'Привет, Enactus EC! Хочу предложить дизайн экрана выбора поездки для EasyGO! С кем можно обсудить идею?',
       },
       {
         id: 'meeting',
@@ -26,20 +27,20 @@ export const students = {
         topic: 'Выступление',
         title: 'Представлять идеи на сцене',
         text: 'На Pre-EXPO и EXPO мы показываем свои проекты другим командам. Предложи помочь со слайдами или попробуй объяснить идею за минуту.',
-        message: 'Привет, Enactus EC! Хочу попробовать себя в выступлениях. Могу помочь со слайдами или репетицией. Как к вам присоединиться?',
+        message: 'Привет, Enactus EC! Хочу научиться выступать на сцене. Могу помочь со слайдами или репетицией. Как к вам присоединиться?',
       },
     ],
     projects: 'Посмотри, над чем мы работаем',
     team: 'Познакомиться с командой',
     join: 'Как вступить',
-    contact: 'Напиши, что тебе интересно или какую идею хочешь предложить. Если пока выбираешь, просто спроси, как познакомиться с командой.',
+    contact: 'Напиши команде, чем хочешь заняться или какую идею предлагаешь. Можно начать с примера из блокнота.',
     instagram: 'Написать клубу в Instagram',
     form: 'Посмотреть форму вступления',
     demo: 'Это демоверсия. Форма проверяет поля, но не отправляет заявку и не сохраняет данные.',
     draft: 'Первое сообщение',
     topic: 'Тема сообщения',
     undecided: 'Пока выбираю',
-    message: 'Привет, Enactus EC! Хочу узнать о клубе побольше. Пока не знаю, какой проект выбрать. Как познакомиться с командой и вступить в клуб?',
+    message: 'Привет, Enactus EC! Пока не знаю, какой проект выбрать. Как познакомиться с командой и вступить в клуб?',
     copy: 'Скопировать текст',
     copied: 'Текст скопирован',
     manual: 'Выдели текст сообщения и скопируй его вручную.',
@@ -47,7 +48,7 @@ export const students = {
   en: {
     title: 'Find your place',
     club: 'in Enactus EC',
-    intro: 'We study at Light Academy Engineering College in Bishkek. Our projects range from reusing coffee grounds to building a ride-sharing app.',
+    intro: 'We’re students at Light Academy Engineering College in Bishkek. We build projects together and present them at EXPO.',
     activities: 'What you can try',
     choose: 'Pick an activity to see how you could introduce yourself to the team.',
     ideas: [
@@ -56,7 +57,7 @@ export const students = {
         topic: 'A project',
         title: 'Work on a project',
         text: 'In EasyGO! drivers and passengers choose a ride. Try sketching a screen that shows at a glance if they’re heading the same way.',
-        message: 'Hi Enactus EC! I’m interested in EasyGO! I’d like to sketch a screen for choosing a ride. Who could I share my idea with?',
+        message: 'Hi Enactus EC! I’d like to design a screen for choosing a ride in EasyGO! Who could I share my idea with?',
       },
       {
         id: 'meeting',
@@ -76,14 +77,14 @@ export const students = {
     projects: 'See what we’re working on',
     team: 'Meet the team',
     join: 'How to join',
-    contact: 'Tell us what you’d like to try or share an idea. Still deciding? Just ask how you can meet the team.',
+    contact: 'Tell us what you’d like to try or share an idea. You can use the sample message in the notebook to get started.',
     instagram: 'Message the club on Instagram',
     form: 'View the membership form',
     demo: 'This is a demo. The form checks your entries without submitting an application or saving your data.',
     draft: 'Your first message',
     topic: 'Message topic',
     undecided: 'Still deciding',
-    message: 'Hi Enactus EC! I’d like to learn more about the club. I’m still deciding which project to try. How can I meet the team and join?',
+    message: 'Hi Enactus EC! I’m still deciding which project to try. How can I meet the team and join the club?',
     copy: 'Copy text',
     copied: 'Text copied',
     manual: 'Select the message and copy it manually.',

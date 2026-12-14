@@ -59,12 +59,10 @@ function Activities({ copy, onPick }) {
           <ul>
             {copy.ideas.map(idea => (
               <li key={idea.id}>
-                <h3>
-                  <a href="#join" onClick={() => onPick(idea.id)}>
-                    {idea.title}<Arrow direction="next" />
-                  </a>
-                </h3>
-                <p>{idea.text}</p>
+                <a href="#join" aria-labelledby={`idea-${idea.id}`} onClick={() => onPick(idea.id)}>
+                  <h3 id={`idea-${idea.id}`}>{idea.title}<Arrow direction="next" /></h3>
+                  <p>{idea.text}</p>
+                </a>
               </li>
             ))}
           </ul>
@@ -87,9 +85,9 @@ function StudentProjects({ copy }) {
         <ul>
           {projects.map(project => (
             <li key={project.id}>
-              <Link to={`/projects/${project.id}`}>
+              <Link to={`/projects/${project.id}`} aria-labelledby={`students-${project.id}`}>
                 <ProjectLogo src={project.logo} />
-                <h3>{project.wordmark?.join('') || project.name}</h3>
+                <h3 id={`students-${project.id}`}>{project.wordmark?.join('') || project.name}</h3>
                 <p>
                   {t(project.description)}
                   {project.statusNote && <strong>{t(project.statusNote)}</strong>}
@@ -105,7 +103,7 @@ function StudentProjects({ copy }) {
   )
 }
 
-function MessageText({ message, copy }) {
+function CopyMessage({ message, copy }) {
   const [status, setStatus] = useState('copy')
 
   async function copyMessage() {
@@ -119,7 +117,6 @@ function MessageText({ message, copy }) {
 
   return (
     <>
-      <p className="students-message" aria-live="polite">{message}</p>
       <button className="students-copy" type="button" onClick={copyMessage}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {status === 'copied' ? <path d="m4 12 5 5L20 6" /> : <>
@@ -137,10 +134,10 @@ function MessageText({ message, copy }) {
 function HowToJoin({ copy, topic, onPick }) {
   const message = copy.ideas.find(idea => idea.id === topic)?.message ?? copy.message
   return (
-    <RevealSection className="ec-section ec-reveal students-join" aria-labelledby="join">
-      <div className="ec-container students-spread">
+    <RevealSection className="ec-section ec-reveal students-join" aria-labelledby="students-join-title">
+      <div className="ec-container students-spread" id="join">
         <div className="students-contact">
-          <h2 id="join">{copy.join}</h2>
+          <h2 id="students-join-title">{copy.join}</h2>
           <p>{copy.contact}</p>
         </div>
         <div className="students-note">
@@ -152,7 +149,8 @@ function HowToJoin({ copy, topic, onPick }) {
               </button>
             ))}
           </div>
-          <MessageText key={message} message={message} copy={copy} />
+          <p className="students-message" aria-live="polite">{message}</p>
+          <CopyMessage key={message} message={message} copy={copy} />
         </div>
         <div className="students-contact-actions">
           <a className="ec-action" href={instagram.href} target="_blank" rel="noopener noreferrer">
