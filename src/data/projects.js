@@ -75,7 +75,7 @@ export const projects = [
     description: easyGoSolution,
     problem: 'Команда хочет уменьшить пробки в Бишкеке и сократить выбросы от автомобилей.',
     solution: easyGoSolution,
-    result: null, // TODO: заполнить у команды.
+    result: 'Команда представила EasyGO! на EXPO 2026. Оплата токенами ещё в разработке.',
     image: presentation,
     imageAlt: 'Студенты представляют EasyGO на сцене',
     statusNote: 'Некоторые функции в разработке',

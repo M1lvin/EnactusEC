@@ -97,7 +97,8 @@ function ProjectTeam({ project }) {
         <ul className="ec-project-members" lang="ru">
           {project.team.members.map(name => <li key={name}>{name}</li>)}
         </ul>
-        <p className="eg-exhibition">{t(project.exhibition)}</p>
+        <h3 className="eg-exhibition">{t('Что уже сделали')}</h3>
+        <p>{t(project.result)}</p>
         <div className="ec-actions">
           <a className="ec-action" href={project.instagram}>{t('Instagram проекта')} <span aria-hidden="true">↗</span></a>
         </div>

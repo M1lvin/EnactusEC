@@ -1,6 +1,17 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Что уже сделали': 'Progress so far',
+  'Команда представила EasyGO! на EXPO 2026. Оплата токенами ещё в разработке.': 'The team presented EasyGO! at EXPO 2026. Token payments are still in development.',
+  'Страница не найдена': 'Page not found',
+  'Проект не найден': 'Project not found',
+  'Команда EasyGO': 'EasyGO team',
+  'Список остальных участников уточняется.': 'The rest of the team roster is being confirmed.',
+  'Академический эдвайзер': 'Academic adviser',
+  'Номинация академического эдвайзера': 'Academic adviser nomination',
+  'Помогает студентам развивать проекты и поддерживает команду как наставник.': 'Mentors the team and helps students develop their projects.',
+  'Это демонстрационная анкета. Поля проверяются в браузере, данные остаются у вас.': 'This is a demo form. Your entries are checked in the browser and stay with you.',
+  'Данные прошли проверку в браузере. Чтобы обсудить вступление, напишите команде в Instagram.': 'Your entries passed validation in the browser. To discuss joining, message the team on Instagram.',
   'Городской транспорт': 'Urban mobility',
   'Личная безопасность': 'Personal safety',
   'Года в хронике': 'Years in the timeline',

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import TodoNotice from './TodoNotice.jsx'
+import { site } from '../data/site.js'
 import './JoinForm.css'
 import { useLanguage } from '../context/LanguageContext.jsx'
 
@@ -35,7 +35,8 @@ export default function JoinForm() {
   }
 
   function onBlur(event) {
-    const { name, value } = event.target
+    const { relatedTarget, target: { name, value, form } } = event
+    if (relatedTarget?.type === 'submit' && relatedTarget.form === form) return
     setErrors(current => ({ ...current, [name]: validateField(name, value) }))
   }
 
@@ -48,8 +49,7 @@ export default function JoinForm() {
       formRef.current.elements.namedItem(invalid)?.focus()
       return
     }
-    // TODO: выбрать Formspree или EmailJS и подключить отправку на сервер.
-    // Демонстрация успешной проверки: данные не отправляются и нигде не сохраняются.
+    // TODO: согласовать с клубом способ передачи заявок.
     setValues(initialValues)
     setErrors({})
     setSubmitted(true)
@@ -64,13 +64,14 @@ export default function JoinForm() {
   if (submitted) return (
     <div className="ec-join-success">
       <h3 ref={successRef} tabIndex={-1}>{t('Поля успешно проверены')}</h3>
-      <TodoNotice>{t('Заявка не отправлена в клуб. Это демонстрация проверки полей; личные данные не сохранены. TODO: согласовать способ передачи заявки.')}</TodoNotice>
+      <p>{t('Данные прошли проверку в браузере. Чтобы обсудить вступление, напишите команде в Instagram.')}</p>
+      <a className="ec-action" href={site.contacts.instagram.href}>{t('Связаться в Instagram')}</a>
     </div>
   )
 
   return (
     <>
-      <TodoNotice>{t('TODO: условия вступления уточняются у клуба. Сейчас работает только проверка полей: заявка не отправляется, личные данные не сохраняются.')}</TodoNotice>
+      <p>{t('Это демонстрационная анкета. Поля проверяются в браузере, данные остаются у вас.')}</p>
       <form ref={formRef} className="ec-join-form" noValidate onSubmit={onSubmit} autoComplete="off">
         <div className="ec-join-field">
           <label htmlFor={`${id}-name`}>{t('Имя')}</label><input {...fieldProps('name')} type="text" />

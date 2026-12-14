@@ -36,7 +36,7 @@ export default function ProjectPage() {
   const project = projects.find(item => item.id === id)
 
   if (!project) return (
-    <main><PageHero title="Проект не найден" /><div className="ec-page ec-page-content"><Link className="ec-project-back" to="/projects">К списку проектов</Link></div>
+    <main><PageHero title="Проект не найден" /><div className="ec-page ec-page-content"><Link className="ec-project-back" to="/projects">{t('К списку проектов')}</Link></div>
     </main>
   )
 

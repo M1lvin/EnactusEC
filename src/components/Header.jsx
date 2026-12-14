@@ -71,15 +71,15 @@ export default function Header({ links, clubName, description }) {
   return (
     <header ref={headerRef} className={`ec-header ready${open ? ' open' : ''}`}>
       <div className="ec-header-inner">
-      <NavLink className="brand ec-brand" to="/" aria-label={`${clubName} — главная`} onClick={closeNavigation}>
+      <NavLink className="brand ec-brand" to="/" aria-label={`${clubName} — ${t('Главная')}`} onClick={closeNavigation}>
         <ClubLogo alt={clubName} />
       </NavLink>
       <button ref={menuRef} className="menu ec-menu" type="button" aria-controls="navigation"
         aria-expanded={open} onClick={() => { setPanel(null); setOpen(value => !value) }}>
         <span className="ec-menu-icon" aria-hidden="true"><span /><span /><span /></span>
-        <span className="ec-menu-label">Меню</span>
+        <span className="ec-menu-label">{t('Меню')}</span>
       </button>
-      <nav ref={navRef} id="navigation" aria-label="Основная навигация">
+      <nav ref={navRef} id="navigation" aria-label={t('Основная навигация')}>
         {links.filter(link => link.id !== 'join').map(link => (
           <div key={link.id} className={`nav-expand${panel === link.id ? ' expanded' : ''}`}
             onBlur={event => {

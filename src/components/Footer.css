@@ -56,13 +56,8 @@
   margin: 0;
 }
 
-.ec-footer-socials {
-  display: flex;
-  gap: 12px;
-}
-
-.ec-footer-socials li {
-  display: grid;
+.ec-footer-social {
+  display: inline-grid;
   place-items: center;
   width: 42px;
   height: 42px;
@@ -71,7 +66,7 @@
   border-radius: 50%;
 }
 
-.ec-footer-socials svg {
+.ec-footer-social svg {
   width: 22px;
   height: 22px;
 }

@@ -2,4 +2,5 @@
 .ec-contacts a { padding-top: 20px; border-top: 2px solid var(--accent); font-size: 22px; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
 .ec-contacts small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-bottom: 14px; }
 .ec-contacts a:hover { text-decoration: underline; }
+.ec-contacts-address-title { margin-top: 36px; }
 @media(max-width:767px) { .ec-contacts { grid-template-columns: 1fr; } }
