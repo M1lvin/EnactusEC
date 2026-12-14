@@ -1,6 +1,7 @@
 import PageHero from '../components/PageHero.jsx'
 import { ProjectLogo } from '../components/ProjectBrand.jsx'
 import EasyGoPage from './EasyGoPage.jsx'
+import KeepoPage from './KeepoPage.jsx'
 import SaktaPage from './SaktaPage.jsx'
 import { Link, useParams } from 'react-router-dom'
 import TodoNotice from '../components/TodoNotice.jsx'
@@ -40,6 +41,7 @@ export default function ProjectPage() {
 
   if (project.id === 'easygo') return <EasyGoPage project={project} />
   if (project.id === 'sakta') return <SaktaPage project={project} />
+  if (project.id === 'keepo') return <KeepoPage project={project} />
 
   const direction = directions.find(item => item.id === project.direction)
   const { features = [] } = project
