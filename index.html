@@ -12,6 +12,7 @@
         try {
           const saved = localStorage.getItem('enactus-theme')
           if (['light', 'dark', 'system'].includes(saved)) preference = saved
+          if (localStorage.getItem('enactus-language') === 'en') document.documentElement.lang = 'en'
         } catch { /* Системная тема доступна без хранилища. */ }
         const systemTheme = matchMedia('(prefers-color-scheme: dark)')
         document.documentElement.dataset.themePreference = preference
@@ -21,11 +22,21 @@
       })()
     </script>
     <link rel="stylesheet" href="/src/styles/theme.css" />
+    <link rel="stylesheet" href="/src/styles/startup.css" />
     <meta name="description" content="Enactus EC — команда Enactus Инженерного колледжа Light Academy, Бишкек. Наши проекты, команда и возможности участия." />
     <title>Enactus EC — идеи превращаются в действия</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="startup-screen" class="ec-startup" role="status">
+      <div class="ec-startup-content">
+        <strong class="ec-startup-name">Enactus<span> EC</span></strong>
+        <span class="ec-startup-track" aria-hidden="true"></span>
+        <span class="ec-startup-label" lang="ru">Загрузка сайта</span>
+        <span class="ec-startup-label" lang="en">Loading site</span>
+      </div>
+    </div>
+    <noscript><style>.ec-startup { display: none }</style>Для работы сайта включите JavaScript.</noscript>
+    <div id="root" inert></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

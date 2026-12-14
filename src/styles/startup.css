@@ -1,0 +1,76 @@
+.ec-startup {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--bg);
+  color: var(--text);
+  transition: opacity 220ms ease;
+}
+
+.ec-startup[data-ready] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ec-startup::before,
+.ec-startup::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: min(30vw, 390px);
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 25%, transparent), transparent);
+  clip-path: polygon(0 0, 100% 52%, 54% 52%, 0 100%);
+}
+
+.ec-startup::before { top: 0; left: 0; }
+.ec-startup::after { right: 0; bottom: 0; transform: rotate(180deg); }
+
+.ec-startup-content {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.ec-startup-name {
+  font: 900 clamp(46px, 9vw, 88px)/1 var(--heading);
+  letter-spacing: -.035em;
+}
+
+.ec-startup-name span { color: var(--accent-text); }
+
+.ec-startup-track {
+  width: min(48vw, 180px);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--border);
+}
+
+.ec-startup-track::before {
+  content: '';
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--accent-text);
+  animation: ec-startup-progress 1.15s ease-in-out infinite alternate;
+}
+
+.ec-startup-label { color: var(--muted); font-size: 14px; }
+.ec-startup-label[lang="en"],
+html[lang="en"] .ec-startup-label[lang="ru"] { display: none; }
+html[lang="en"] .ec-startup-label[lang="en"] { display: inline; }
+
+@keyframes ec-startup-progress {
+  to { transform: translateX(138%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-startup { transition: none; }
+  .ec-startup-track::before { animation: none; margin-inline: auto; }
+}
