@@ -1,44 +1,47 @@
-import PageHero from '../components/PageHero.jsx'
-import RevealSection from '../components/RevealSection.jsx'
 import { useState } from 'react'
-import SectionTitle from '../components/SectionTitle.jsx'
 import ProjectFilter from '../components/ProjectFilter.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
-import EmptyState from '../components/EmptyState.jsx'
 import { projects } from '../data/projects.js'
 import { directions } from '../data/directions.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
+import './ProjectsPage.css'
 
 export default function ProjectsPage() {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
   const [direction, setDirection] = useState('all')
-  const selectedDirection = directions.find(item => item.id === direction)
-  const filteredProjects = projects.filter(project => project.direction === direction)
-  const unassignedProjects = projects.filter(project => project.direction === null)
-  const visibleProjects = direction === 'all' ? projects : unassignedProjects
+  const all = direction === 'all'
+  const matches = all ? projects : projects.filter(project => project.direction === direction)
+  const pending = all ? [] : projects.filter(project => project.direction == null)
+  const en = language === 'en'
 
   return (
-    <main>
-      <PageHero title="Проекты" /><div className="ec-page ec-page-content">
-      <ProjectFilter options={directions} value={direction} onChange={setDirection} />
-      <div aria-live="polite" aria-atomic="true" className="ec-sr-only">
-        {direction === 'all' ? `${t('Всего проектов')}: ${projects.length}` : `${t('По направлению найдено')}: ${filteredProjects.length}. ${t('Без подтверждённого направления')}: ${unassignedProjects.length}`}
+    <main className="ec-page catalogue">
+      <header className="catalogue-intro">
+        <h1>{en ? 'A day in Bishkek' : 'Один день в Бишкеке'}</h1>
+        <p>{en
+          ? 'Four Enactus EC student projects, from morning coffee to the last pastries of the day.'
+          : 'Четыре проекта студентов Enactus EC — от утреннего кофе до вечерней выпечки.'}</p>
+      </header>
+      <div className="catalogue-tools">
+        <nav aria-label={t('Проекты')}>
+          {[...matches, ...pending].map(project => (
+            <a key={project.id} href={`#${project.id}`}>{project.wordmark?.join('') || project.name}</a>
+          ))}
+        </nav>
+        <ProjectFilter options={directions} value={direction} onChange={setDirection} />
       </div>
-      {direction !== 'all' && (
-        <RevealSection aria-labelledby="filtered-projects">
-          <SectionTitle title={<span id="filtered-projects">{selectedDirection.label}</span>} />
-          {filteredProjects.length
-            ? <div className="ec-grid ec-projects-grid">{filteredProjects.map(project => <ProjectCard key={project.id} project={project} />)}</div>
-            : <EmptyState title={t('Проекты пока не добавлены')} description={t('Направления проектов уточняются. Проекты без направления доступны ниже.')} />}
-        </RevealSection>
+      <div role="status" className={all ? 'ec-sr-only' : 'catalogue-count'}>
+        {all ? `${t('Всего проектов')}: ${projects.length}` : (
+          <>{t(directions.find(item => item.id === direction).label)} · {t('По направлению найдено')}: {matches.length}. {t('Без подтверждённого направления')}: {pending.length}.</>
+        )}
+      </div>
+      {matches.map(project => <ProjectCard key={project.id} project={project} />)}
+      {pending.length > 0 && (
+        <section aria-labelledby="pending-heading">
+          <h2 id="pending-heading">{en ? 'Projects awaiting classification' : 'Направление ещё уточняется'}</h2>
+          {pending.map(project => <ProjectCard key={project.id} project={project} />)}
+        </section>
       )}
-      <RevealSection aria-labelledby="all-projects">
-        <SectionTitle title={<span id="all-projects">{t('Все проекты')}</span>}
-          description={direction === 'all' ? undefined : t('Проекты, направление которых ещё уточняется.')} />
-        {visibleProjects.length
-          ? <div className="ec-grid ec-projects-grid">{visibleProjects.map(project => <ProjectCard key={project.id} project={project} />)}</div>
-          : <EmptyState title={t('Проектов без направления нет')} description={t('Выберите все направления, чтобы увидеть полный список.')} />}
-      </RevealSection>
-    </div></main>
+    </main>
   )
 }
