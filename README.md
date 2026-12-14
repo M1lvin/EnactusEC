@@ -2,7 +2,7 @@
 
 Тема № 6 финального проекта Web & Internet Technologies — команда Enactus Инженерного колледжа Light Academy в Бишкеке.
 
-Публичная ссылка на сайт появится здесь после деплоя.
+[Открыть сайт на Netlify](https://spectacular-brioche-7b7123.netlify.app/)
 
 ## Команда
 
