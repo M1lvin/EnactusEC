@@ -1,12 +1,64 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import ClubPhoto from '../components/ClubPhoto.jsx'
-import { ProjectCover } from '../components/ProjectBrand.jsx'
+import { ProjectCover, ProjectLogo } from '../components/ProjectBrand.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { teamLifeAlternates } from '../data/media.js'
 import { projects } from '../data/projects.js'
 import { site } from '../data/site.js'
 import './AboutPage.css'
+
+function AboutProjects() {
+  const { t } = useLanguage()
+  const [selectedId, setSelectedId] = useState(projects[0]?.id)
+  const project = projects.find(item => item.id === selectedId) ?? projects[0]
+
+  if (!project) return null
+
+  return (
+    <RevealSection className="ec-section ec-reveal ec-about-project-band" aria-labelledby="about-project">
+      <div className="ec-about-projects ec-container">
+        <div className="ec-about-projects-heading">
+          <h2 id="about-project">{t('Наши проекты')}</h2>
+          <Link className="ec-about-text-link" to="/projects">{t('Все проекты')}</Link>
+        </div>
+        <div className="ec-about-project-board">
+          <ul className="ec-about-project-index">
+            {projects.map(item => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  aria-controls="about-project-preview"
+                  aria-pressed={item.id === project.id}
+                  onClick={() => setSelectedId(item.id)}
+                >
+                  <ProjectLogo src={item.logo} />
+                  <span>{item.wordmark?.join('') || item.name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <article id="about-project-preview" className="ec-about-project-preview" aria-labelledby="about-project-name">
+            <div className="ec-about-project-frame">
+              <ProjectCover key={project.id} project={project} />
+              <div className="ec-about-project-copy">
+                <div aria-live="polite" aria-atomic="true" className="ec-about-project-summary">
+                  <h3 id="about-project-name">{project.wordmark?.join('') || project.name}</h3>
+                  {project.description && <p>{t(project.description)}</p>}
+                  {project.statusNote && <p className="ec-about-project-status">{t(project.statusNote)}</p>}
+                </div>
+                <Link className="ec-about-project-open" to={`/projects/${project.id}`}>
+                  {t('О проекте')} <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </RevealSection>
+  )
+}
 
 export default function AboutPage() {
   const { t } = useLanguage()
@@ -63,34 +115,7 @@ export default function AboutPage() {
           </div>
         </RevealSection>
 
-        <RevealSection className="ec-section ec-reveal ec-about-project-band" aria-labelledby="about-project">
-          <div className="ec-about-projects ec-container">
-            <div className="ec-about-projects-heading">
-              <h2 id="about-project">{t('Наши проекты')}</h2>
-              <Link className="ec-about-text-link" to="/projects">{t('Все проекты')}</Link>
-            </div>
-            <ul>
-              {projects.map(project => (
-                <li key={project.id} data-project={project.id}>
-                  <Link className="ec-about-project-card" to={`/projects/${project.id}`} aria-labelledby={`about-project-${project.id}`}>
-                    {(project.logo || project.image) && <ProjectCover project={project} />}
-                    <div className="ec-about-project-copy">
-                      <h3 id={`about-project-${project.id}`}>
-                        {project.wordmark?.join('') || project.name}<span aria-hidden="true">↗</span>
-                      </h3>
-                      {project.description && <p>{t(project.description)}</p>}
-                      {(project.result || project.problem) && <p>{t(project.result || project.problem)}</p>}
-                      {!project.result && !project.problem && project.features?.slice(0, 2).map(feature => (
-                        <p key={feature.id}>{t(feature.label)}</p>
-                      ))}
-                      {project.statusNote && <p className="ec-about-project-status">{t(project.statusNote)}</p>}
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </RevealSection>
+        <AboutProjects />
 
         <RevealSection aria-labelledby="about-join">
           <div className="ec-about-join ec-container">
