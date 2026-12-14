@@ -1,0 +1,260 @@
+/* Light through the canopy, behind the copy. */
+.eb-sunlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(130deg, transparent 8%, #ffbf5f12 14%, transparent 18% 28%, #ffd9860a 30%, transparent 44%);
+}
+.eb-sunlight::before {
+  content: '';
+  position: absolute;
+  width: min(65vw, 680px);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, #ffc76626, transparent);
+  opacity: 0;
+}
+.eb-sunlight span {
+  position: absolute;
+  top: 65%;
+  left: 42%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffda8e;
+  color: #ffd78da8;
+  box-shadow: 3vw -20vh 2px, 7vw -9vh 1px, -18vw 9vh 1px, 10vw -28vh 1px,
+    -30vw -24vh 1px, 12vw -18vh 3px 1px, 43vw 6vh 2px, -12vw -31vh 2px;
+}
+.eb-sunlight span:nth-child(2) { top: 44%; left: 37%; opacity: .6; }
+.eb-sunlight span:last-child { top: 83%; left: 47%; opacity: .75; }
+
+/* The seed lands on the o in the Manrope wordmark. */
+.eb-seed, .eb-sprout {
+  position: absolute;
+  bottom: 68%;
+  left: 35.5%;
+  pointer-events: none;
+}
+.eb-seed, .eb-trail::after {
+  background: url('../media/ecobrew-bean.webp') center / contain no-repeat;
+}
+.eb-seed { width: .3em; height: .35em; margin-left: -.15em; opacity: 0; }
+.eb-sprout {
+  width: .035em;
+  height: .21em;
+  background: #acda60;
+  border-radius: 100% 0;
+  transform-origin: bottom;
+}
+.eb-sprout::before, .eb-sprout::after {
+  content: '';
+  position: absolute;
+  bottom: 45%;
+  width: .26em;
+  height: .18em;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(36deg, #81b33d 46%, #bce763 47%);
+  right: 40%;
+  transform-origin: bottom right;
+}
+.eb-sprout::after {
+  left: 50%;
+  bottom: 68%;
+  width: .31em;
+  height: .24em;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(-38deg, #9ac94c 44%, #d4ed83 45%);
+  transform-origin: bottom left;
+}
+
+/* Paper edges and coffee engravings. */
+.eb-hero::after, .eb-trial::before, .eb-trial::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 -1px;
+  height: clamp(16px, 2.5vw, 46px);
+  background: var(--eb-paper);
+  clip-path: polygon(0 46%, 5% 31%, 7% 38%, 16% 22%, 17% 27%, 25% 12%, 27% 20%, 34% 15%, 37% 24%, 41% 22%, 50% 50%, 52% 43%, 63% 70%, 66% 64%, 72% 73%, 76% 63%, 78% 67%, 79% 60%, 85% 52%, 89% 33%, 91% 39%, 98% 11%, 100% 18%, 100% 100%, 0 100%);
+}
+.eb-trial::before { inset: -1px 0 auto; transform: rotate(180deg); }
+.eb-trial {
+  background: radial-gradient(ellipse at 25% 52%, #486236, transparent 56%), #203721;
+}
+.eb-process, .eb-trial, .eb-team, .eb-photos {
+  position: relative;
+  isolation: isolate;
+}
+.eb-process::before, .eb-process::after, .eb-photos::before, .eb-team::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: clamp(230px, 32vw, 620px);
+  aspect-ratio: 750 / 664;
+  background: url('../media/ecobrew-branch.webp') center / contain no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 88% 45%, 88% 100%, 0 100%);
+  opacity: .22;
+  pointer-events: none;
+}
+.eb-process::before { left: calc(50% - 66vw); top: -3%; transform: rotate(16deg); }
+.eb-process::after { right: calc(50% - 69vw); top: 4%; transform: scaleX(-1) rotate(-7deg); }
+.eb-team::before { right: -18%; bottom: 0; transform: scaleX(-1); }
+.eb-photos::before {
+  width: 115%;
+  left: -10%;
+  opacity: .4;
+  filter: sepia(1);
+  transform: rotate(14deg);
+}
+:root[data-theme="dark"] .eb-page :is(.eb-process, .eb-team)::before,
+:root[data-theme="dark"] .eb-process::after { filter: sepia(1); opacity: .16; }
+
+.eb-trail {
+  position: absolute;
+  width: 42%;
+  right: 88%;
+  top: min(6vw, 76px);
+  aspect-ratio: 160 / 60;
+}
+.eb-trail svg { width: 100%; height: 100%; fill: none; stroke: #859655; stroke-width: 2; stroke-dasharray: .036 .034; }
+.eb-trail::after {
+  content: '';
+  position: absolute;
+  width: 20%;
+  aspect-ratio: .88;
+  top: 18%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.eb-process li:last-child .eb-trail::after { transform: translate(-50%, -50%) scaleX(-1); }
+@media (min-width: 741px) {
+  .eb-process li:last-child .eb-trail { transform: scaleY(-1); }
+}
+
+/* Photo prints lift off the page and open in a native dialog. */
+.eb-print, .eb-viewer, .eb-viewer button { border: 0; padding: 0; background: transparent; }
+.eb-print { position: relative; cursor: zoom-in; }
+.eb-print img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.eb-print span, .eb-viewer button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font: 400 1.6rem/1 var(--body);
+  background: #fff9e9;
+  color: #302119;
+}
+.eb-print span { bottom: 6%; right: 6%; }
+.eb-photos .eb-print:first-child span { left: 6%; right: auto; }
+.eb-print:is(:hover, :focus-visible) { z-index: 1; }
+.eb-print:is(:hover, :focus-visible) span { background: var(--eb-leaf); }
+.eb-viewer { max-width: min(92vw, 1100px); max-height: 94dvh; color: #fff9e9; }
+.eb-viewer::backdrop { background: #120c08e8; }
+.eb-viewer figure { margin: 0; }
+.eb-viewer img { display: block; max-height: 73dvh; max-width: 100%; margin: auto; border-radius: 16px; }
+.eb-photos .eb-viewer img { width: min(430px, 64dvh); height: auto; }
+.eb-viewer figcaption { text-align: center; margin-top: 16px; }
+.eb-viewer button { right: 10px; top: 10px; width: 44px; height: 44px; }
+html:has(.eb-viewer[open]) { overflow: hidden; }
+
+@media (max-width: 740px) {
+  .eb-process::before { left: -180px; top: 9%; }
+  .eb-process::after { right: -164px; top: 50%; }
+  .eb-team::before { bottom: -20px; right: -110px; }
+  .eb-trail { left: calc(50% - 32px); width: 64px; top: -48px; transform: rotate(90deg); }
+  .eb-print span { width: 30px; height: 30px; font-size: 1.25rem; }
+  .eb-sunlight span { left: 14%; }
+  .eb-sunlight span:nth-child(2) { left: 80%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eb-sunlight::before {
+    transform: translate(-50%, -50%) translate(var(--light-x, 40vw), var(--light-y, 12vw));
+    transition: opacity .45s, transform .6s ease-out;
+  }
+  .eb-hero:hover .eb-sunlight::before { opacity: 1; }
+  .eb-sunlight span { animation: eb-pollen 4.5s ease-out both; }
+  .eb-sunlight span:nth-child(2) { animation-delay: .3s; }
+  .eb-sunlight span:last-child { animation-duration: 3.6s; }
+  .eb-intro h1 { animation: eb-rise .7s .15s both; }
+  .eb-intro p { animation: eb-rise .65s .34s both; }
+  .eb-links { animation: eb-rise .6s .48s both; }
+  .eb-seed { animation: eb-plant-seed 1.15s .45s both; }
+  .eb-sprout { animation: eb-grow .4s 1.42s backwards; }
+  .eb-sprout::before { animation: eb-grow .6s 1.56s backwards; }
+  .eb-sprout::after { animation: eb-grow .65s 1.69s backwards; }
+  .eb-intro h1:hover .eb-sprout { rotate: 12deg; }
+  .eb-sprout, .eb-page a span { transition: rotate .35s, translate .3s; }
+  .eb-page a:is(:hover, :focus-visible) span { translate: 3px -3px; }
+  .eb-links .eb-button:is(:hover, :focus-visible) span { translate: 0 4px; }
+
+  .eb-process li { --step-delay: .1s; }
+  .eb-process li:nth-child(2) { --step-delay: .78s; }
+  .eb-process li:last-child { --step-delay: 1.46s; }
+  .eb-step:not(.ec-reveal-pending) img {
+    animation: eb-arrive .55s var(--step-delay) backwards;
+  }
+  .eb-step:not(.ec-reveal-pending) .eb-trail svg {
+    animation: eb-draw .6s calc(var(--step-delay) - .5s) backwards;
+  }
+  .eb-step:not(.ec-reveal-pending) .eb-trail::after {
+    animation: eb-roll .75s calc(var(--step-delay) - .5s) backwards;
+  }
+  @media (max-width: 740px) {
+    .eb-process li:nth-child(n+2) { --step-delay: .5s; }
+  }
+  .eb-photos .eb-print { transition: transform .85s cubic-bezier(.2,.85,.25,1), scale .3s; }
+  .eb-trial.ec-reveal-pending .eb-photos .eb-print { transform: translate(46%, 0) rotate(0); }
+  .eb-trial.ec-reveal-pending .eb-photos .eb-print ~ .eb-print { transform: translate(-46%, 0) rotate(0); }
+  .eb-print { transition: scale .3s; }
+  .eb-print:is(:hover, :focus-visible) { scale: 1.035; }
+  .eb-viewer[open] { animation: eb-arrive .32s ease-out; }
+  .eb-viewer[open]::backdrop { animation: eb-dim .25s; }
+  @supports (animation-timeline: view()) {
+    .eb-process::before, .eb-process::after, .eb-photos::before, .eb-team::before {
+      animation: eb-branch linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes eb-branch {
+  from { translate: 0 6%; rotate: -4deg; }
+  to { translate: 0 -6%; rotate: 4deg; }
+}
+@keyframes eb-rise {
+  from { opacity: 0; translate: 0 20px; }
+}
+@keyframes eb-pollen {
+  from { opacity: 0; translate: 0 38px; }
+  24%, 67% { opacity: .9; }
+  to { opacity: 0; translate: 44px -92px; }
+}
+@keyframes eb-plant-seed {
+  0% { opacity: 0; transform: translate(-1.3em,-1.2em) rotate(-280deg); }
+  18% { opacity: 1; }
+  50% { transform: translate(-.86em,-.16em) rotate(-120deg); animation-timing-function: ease-out; }
+  70% { transform: translate(-.45em,-.46em) rotate(-52deg); animation-timing-function: ease-in; }
+  90% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(.14em) scale(.3); }
+}
+@keyframes eb-grow {
+  0% { scale: 0; }
+  68% { scale: 1.12; }
+}
+@keyframes eb-arrive {
+  from { opacity: 0; translate: 0 15px; scale: .93; }
+}
+@keyframes eb-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes eb-roll {
+  0% { opacity: 0; left: 0; top: 70%; rotate: -110deg; }
+  60% { opacity: 1; left: 54%; top: 18%; rotate: 8deg; }
+}
+@keyframes eb-dim { from { opacity: 0; } }

@@ -1,8 +1,28 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ProjectLogo } from '../components/ProjectBrand.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './EcoBrewPage.css'
+import './EcoBrewArt.css'
+
+function followLight(event) {
+  if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const hero = event.currentTarget
+  const bounds = hero.getBoundingClientRect()
+  hero.style.setProperty('--light-x', `${event.clientX - bounds.left}px`)
+  hero.style.setProperty('--light-y', `${event.clientY - bounds.top}px`)
+}
+
+function CoffeeTrail() {
+  return (
+    <span className="eb-trail" aria-hidden="true">
+      <svg viewBox="0 0 160 60" preserveAspectRatio="none">
+        <path d="M3 44 Q75 -22 157 38" pathLength="1" />
+      </svg>
+    </span>
+  )
+}
 
 function ProductIntro({ project }) {
   const { t } = useLanguage()
@@ -10,10 +30,17 @@ function ProductIntro({ project }) {
 
   return (
     <>
-      <header className="eb-hero">
+      <header className="eb-hero" onPointerMove={followLight}>
         <img src={hero.image} alt={t(hero.alt)} width="1923" height="818" fetchPriority="high" />
+        <div className="eb-sunlight" aria-hidden="true">
+          <span /><span /><span />
+        </div>
         <div className="ec-container eb-intro">
-          <h1>{project.name}</h1>
+          <h1>
+            {project.name}
+            <span className="eb-seed" aria-hidden="true" />
+            <span className="eb-sprout" aria-hidden="true" />
+          </h1>
           <p>{t(hero.title)}</p>
           <div className="eb-links">
             <a className="eb-button" href="#ecobrew-process">{t('Как делают EcoBrew')} <span aria-hidden="true">↓</span></a>
@@ -21,18 +48,47 @@ function ProductIntro({ project }) {
           </div>
         </div>
       </header>
-      <RevealSection className="ec-container ec-reveal eb-process" id="ecobrew-process" aria-labelledby="eb-steps">
+      <section className="ec-container eb-process" id="ecobrew-process" aria-labelledby="eb-steps">
         <h2 id="eb-steps">{t('От кофейни до цветочного горшка')}</h2>
         <ol>
-          {steps.map(step => (
+          {steps.map((step, index) => (
             <li key={step.title}>
-              <img src={step.image} width="440" height="455" alt="" />
-              <h3>{t(step.title)}</h3>
-              <p>{t(step.text)}</p>
+              <RevealSection className="ec-reveal eb-step">
+                {index > 0 && <CoffeeTrail />}
+                <img src={step.image} width="440" height="455" alt="" />
+                <h3>{t(step.title)}</h3>
+                <p>{t(step.text)}</p>
+              </RevealSection>
             </li>
           ))}
         </ol>
-      </RevealSection>
+      </section>
+    </>
+  )
+}
+
+function ProjectPhoto({ src, alt }) {
+  const dialog = useRef(null)
+  const { language, t } = useLanguage()
+  const caption = t(alt)
+
+  return (
+    <>
+      <button className="eb-print" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>
+        <img src={src} alt={caption} loading="lazy" />
+        <span aria-hidden="true">+</span>
+      </button>
+      <dialog className="eb-viewer" ref={dialog} aria-label={caption}
+        onClick={event => {
+          if (event.target === event.currentTarget) event.currentTarget.close()
+        }}
+      >
+        <figure>
+          <img src={src} alt="" loading="lazy" />
+          <figcaption>{caption}</figcaption>
+        </figure>
+        <button type="button" onClick={() => dialog.current.close()} aria-label={language === 'ru' ? 'Закрыть' : 'Close'}>×</button>
+      </dialog>
     </>
   )
 }
@@ -46,7 +102,7 @@ function FirstBatch({ project }) {
       <div className="ec-container eb-split">
         <div className="eb-photos">
           {trial.photos.map(photo => (
-            <img key={photo.src} src={photo.src} alt={t(photo.alt)} loading="lazy" />
+            <ProjectPhoto key={photo.src} {...photo} />
           ))}
         </div>
         <div>
@@ -79,7 +135,7 @@ export default function EcoBrewPage({ project }) {
           <p>{t(project.team.plans)}</p>
           <a className="eb-button" href={project.instagram}>{t('Написать команде')} <span aria-hidden="true">↗</span></a>
         </div>
-        <img src={project.image} alt={t(project.imageAlt)} width="1440" height="961" loading="lazy" />
+        <ProjectPhoto src={project.image} alt={project.imageAlt} />
       </RevealSection>
       <nav className="ec-container eb-back" aria-label={t('Хлебные крошки')}>
         <Link to="/">{t('Главная')}</Link> / <Link to="/projects">{t('Все проекты')}</Link> / <span aria-current="page">{project.name}</span>
