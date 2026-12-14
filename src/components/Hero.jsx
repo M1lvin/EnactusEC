@@ -1,5 +1,5 @@
 import ClubPhoto from './ClubPhoto.jsx'
-import { media } from '../data/media.js'
+import { homeHeroPhoto } from '../data/media.js'
 import { site } from '../data/site.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './Hero.css'
@@ -9,7 +9,7 @@ export default function Hero() {
 
   return (
     <section className="ec-home-hero" aria-labelledby="hero-title">
-      <ClubPhoto photo={media.teamApplause} className="ec-hero-photo" priority />
+      <ClubPhoto photo={homeHeroPhoto} className="ec-hero-photo" priority />
       <div className="ec-hero-bands" aria-hidden="true">
         <span className="band-yellow" />
         <span className="band-base" />
