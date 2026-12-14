@@ -1,5 +1,11 @@
 import presentation from '../media/easygo-presentation.jpg'
 import ecoBrewPresentation from '../media/ecobrew-presentation.webp'
+import ecoBrewHero from '../media/ecobrew-hero.webp'
+import grounds from '../media/ecobrew-grounds.webp'
+import mix from '../media/ecobrew-mix.webp'
+import plant from '../media/ecobrew-plant.webp'
+import ecoBrewProcessing from '../media/ecobrew-processing.webp'
+import ecoBrewTest from '../media/ecobrew-test.webp'
 import ecoBrewLogo from '../media/project-logos/ecobrew.webp'
 import easyGoLogo from '../media/project-logos/easygo.webp'
 import keepoLogo from '../media/project-logos/keepo.webp'
@@ -14,8 +20,46 @@ export const projects = [
     logo: ecoBrewLogo,
     exhibition: 'EXPO 2026 «Жаштар Стартаптары»',
     direction: null, // TODO: заполнить у команды.
-    description: 'EcoBrew перерабатывает кофейный жмых в продукт, который можно использовать в цветочном салоне.',
-    result: 'По сообщению команды, первую партию EcoBrew использует цветочный салон CMD.',
+    description: 'EcoBrew делает натуральное удобрение для растений из кофейного жмыха и яичной скорлупы.',
+    hero: {
+      image: ecoBrewHero,
+      title: 'Натуральное удобрение из кофейного жмыха и яичной скорлупы',
+      alt: 'Упаковка EcoBrew рядом с ростком и яичной скорлупой',
+    },
+    steps: [
+      {
+        image: grounds,
+        title: 'Собираем сырьё',
+        text: 'Забираем у кофеен жмых, а у кондитерских — яичную скорлупу. Так меньше отходов попадает на свалку.',
+      },
+      {
+        image: mix,
+        title: 'Готовим смесь',
+        text: 'Подготавливаем и взвешиваем оба компонента, затем смешиваем их и фасуем удобрение в пакеты.',
+      },
+      {
+        image: plant,
+        title: 'Возвращаем в почву',
+        text: 'Садоводы и флористы могут использовать готовую смесь для подкормки растений.',
+      },
+    ],
+    trial: {
+      text: 'Сначала мы проверили смесь на комнатном растении и сравнили фотографии до и после подкормки.',
+      photos: [
+        { src: ecoBrewProcessing, alt: 'Участник проекта взвешивает сырьё для EcoBrew' },
+        { src: ecoBrewTest, alt: 'Комнатное растение из опыта EcoBrew' },
+      ],
+    },
+    videos: [
+      { title: 'Подготовка смеси', url: 'https://www.instagram.com/enactus_ec/reel/DWl3XzeAiLo/' },
+      { title: 'Запуск в салоне CMD', url: 'https://www.instagram.com/enactus_ec/reel/DWZTwnNjVaP/' },
+      { title: 'Первые продажи', url: 'https://www.instagram.com/enactus_ec/reel/DYtng1RtBh4/' },
+    ],
+    team: {
+      intro: 'Студенты Инженерного колледжа Light Academy представили EcoBrew на EXPO 2026 в составе команды Enactus EC.',
+      plans: 'Теперь команда планирует собирать жмых у новых кофеен, поставлять удобрение в магазины оптом и запустить проект в других городах.',
+    },
+    result: 'Первую партию EcoBrew использовали флористы салона CMD. Позже мы начали продавать удобрение.',
     image: ecoBrewPresentation,
     imageAlt: 'Участники презентации показывают упаковки EcoBrew',
     instagram: 'https://www.instagram.com/eco_brew.ec/',
