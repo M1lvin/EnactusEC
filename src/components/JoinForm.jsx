@@ -14,7 +14,10 @@ function validateField(name, value) {
   }
   if (name === 'group' && !/[\p{L}\p{N}]/u.test(text)) return 'Укажите группу.'
   if (name === 'phone') {
-    const normalized = text.replace(/[\s()-]/g, '')
+    // Only allow a parenthesised area code and single separators between groups.
+    const formatted = /^(?:\+996[ -]?)?(?:\(\d{3}\)[ -]?)?\d+(?:[ -]\d+)*$/
+    if (!formatted.test(text)) return 'Проверьте формат номера и расположение скобок.'
+    const normalized = text.replace(/[ ()-]/g, '')
     if (!/^(?:\+996\d{9}|\d{9,12})$/.test(normalized)) return 'Введите телефон в формате +996 и 9 цифр или от 9 до 12 цифр без знака +.'
   }
   if (name === 'motivation' && Array.from(text).length < 20) return 'Напишите не менее 20 символов.'
@@ -32,6 +35,9 @@ export default function JoinForm() {
     setSubmitted(false)
     const { name, value } = event.target
     setValues(current => ({ ...current, [name]: value }))
+    if (errors[name]) {
+      setErrors(current => ({ ...current, [name]: validateField(name, value) }))
+    }
   }
 
   function onBlur(event) {
