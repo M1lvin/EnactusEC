@@ -1,12 +1,12 @@
 import { projects } from './projects.js'
-import captainPortrait from '../media/team-uluy.jpg'
+import captainPortrait from '../media/team-uluk.jpg'
 import adinaPortrait from '../media/team-adina.jpg'
 import umayPortrait from '../media/team-umay.jpg'
 
 // Портреты и написание имени капитана предоставлены владельцем сайта.
 export const leadership = [
   {
-    name: 'Улуй',
+    name: 'Улук',
     role: 'Капитан команды',
     portrait: { src: captainPortrait, width: 960, height: 1280 },
     framing: { width: '214.3%', left: '-61.6%', top: '-92.9%' },
