@@ -4,10 +4,13 @@ import TeamActivities from '../components/TeamActivities.jsx'
 import TeamLife from '../components/TeamLife.jsx'
 import { site } from '../data/site.js'
 import { featuredReel } from '../data/media.js'
+import { joinPhoto } from '../data/join.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import ClubPhoto from '../components/ClubPhoto.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import SectionDivider from '../components/SectionDivider.jsx'
+import JoinForm from '../components/JoinForm.jsx'
+import StatsGrid from '../components/StatsGrid.jsx'
 import './HomePage.css'
 
 export default function HomePage() {
@@ -19,9 +22,18 @@ export default function HomePage() {
         <SectionDivider />
         <AboutPreview text={site.aboutText} />
         <SectionDivider />
-        <TeamActivities />
+        <RevealSection className="ec-section ec-reveal ec-home-stats" aria-labelledby="home-stats-title">
+          <div className="ec-container">
+            <h2 id="home-stats-title">{t('В цифрах')}</h2>
+            <p>{t(site.mission || site.enactusInPractice)}</p>
+            <StatsGrid />
+          </div>
+        </RevealSection>
         <SectionDivider />
-        <TeamLife />
+        <div className="ec-home-team-story">
+          <TeamActivities />
+          <TeamLife />
+        </div>
         <SectionDivider />
         <RevealSection className="ec-section ec-reveal ec-featured-reel" aria-labelledby="home-reel-title">
           <div className="ec-container">
@@ -34,6 +46,18 @@ export default function HomePage() {
               </div>
               <span className="ec-featured-reel-action">{t('Смотреть в Instagram')}</span>
             </a>
+          </div>
+        </RevealSection>
+        <SectionDivider />
+        <RevealSection className="ec-section ec-reveal ec-home-join" aria-labelledby="home-join-title">
+          <div className="ec-container ec-home-join-layout">
+            <div className="ec-home-join-copy">
+              <h2 id="home-join-title">{t('Стать частью Enactus EC')}</h2>
+              <JoinForm />
+            </div>
+            <figure className="ec-home-join-photo">
+              <ClubPhoto photo={joinPhoto} />
+            </figure>
           </div>
         </RevealSection>
       </div>

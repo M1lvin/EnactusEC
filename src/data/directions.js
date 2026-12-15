@@ -1,6 +1,6 @@
-// TODO: подтвердить направления у клуба.
+// Темы для навигации по каталогу. TODO: согласовать официальные направления с клубом.
 export const directions = [
-  { id: 'ecology', label: 'Экология', todo: true },
-  { id: 'education', label: 'Образование', todo: true },
-  { id: 'social', label: 'Социальная помощь', todo: true },
+  { id: 'ecology', label: 'Экология' },
+  { id: 'mobility', label: 'Городской транспорт' },
+  { id: 'social', label: 'Личная безопасность' },
 ]

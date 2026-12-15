@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import { NavLink } from 'react-router-dom'
 import NavigationPanel from './NavigationPanel.jsx'
 import ClubLogo from './ClubLogo.jsx'
@@ -45,8 +46,8 @@ export default function Header({ links, clubName, description }) {
         menuRef.current?.focus()
       }
     }
-    function onPointerDown(event) {
-      if (!headerRef.current?.contains(event.target)) setPanel(null)
+    function closeOutside(event) {
+      if (!headerRef.current?.contains(event.target)) closeNavigation()
     }
     const desktop = matchMedia('(min-width: 1101px)')
     function onResize() {
@@ -59,27 +60,29 @@ export default function Header({ links, clubName, description }) {
       }
     }
     document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('pointerdown', onPointerDown)
-    desktop.addEventListener('change', onResize)
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
+    const unsubscribe = watchMedia(desktop, onResize)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('pointerdown', onPointerDown)
-      desktop.removeEventListener('change', onResize)
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('focusin', closeOutside)
+      unsubscribe()
     }
   }, [open, panel])
 
   return (
     <header ref={headerRef} className={`ec-header ready${open ? ' open' : ''}`}>
       <div className="ec-header-inner">
-      <NavLink className="brand ec-brand" to="/" aria-label={`${clubName} — главная`} onClick={closeNavigation}>
+      <NavLink className="brand ec-brand" to="/" aria-label={`${clubName} — ${t('Главная')}`} onClick={closeNavigation}>
         <ClubLogo alt={clubName} />
       </NavLink>
       <button ref={menuRef} className="menu ec-menu" type="button" aria-controls="navigation"
         aria-expanded={open} onClick={() => { setPanel(null); setOpen(value => !value) }}>
         <span className="ec-menu-icon" aria-hidden="true"><span /><span /><span /></span>
-        <span className="ec-menu-label">Меню</span>
+        <span className="ec-menu-label">{t('Меню')}</span>
       </button>
-      <nav ref={navRef} id="navigation" aria-label="Основная навигация">
+      <nav ref={navRef} id="navigation" aria-label={t('Основная навигация')}>
         {links.filter(link => link.id !== 'join').map(link => (
           <div key={link.id} className={`nav-expand${panel === link.id ? ' expanded' : ''}`}
             onBlur={event => {
@@ -101,7 +104,7 @@ export default function Header({ links, clubName, description }) {
       </nav>
       <div className="ec-header-actions">
         {join && <NavLink className="ec-join" to={join.to} onClick={closeNavigation}>{t(join.label)}</NavLink>}
-        <div className="ec-language-switch" aria-label={language === 'en' ? 'Choose language' : 'Выбрать язык'}>
+        <div className="ec-language-switch" role="group" aria-label={language === 'en' ? 'Choose language' : 'Выбрать язык'}>
           <button type="button" lang="en" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
           <span aria-hidden="true" />
           <button type="button" lang="ru" aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>RU</button>

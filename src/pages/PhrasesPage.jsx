@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import PageHero from '../components/PageHero.jsx'
 import { phrases } from '../data/phrases.js'
 import './PhrasesPage.css'
@@ -12,16 +13,22 @@ export default function PhrasesPage() {
   const [focused, setFocused] = useState(false)
   const [hidden, setHidden] = useState(() => document.hidden)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const automatic = !paused && !hovered && !focused && !hidden && !reduced
+  const [resumed, setResumed] = useState(false)
+  const automatic = !paused && !hidden && !reduced && (resumed || (!hovered && !focused))
+
+  function togglePlayback() {
+    setResumed(paused)
+    setPaused(!paused)
+  }
 
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const onMotion = () => setReduced(motion.matches)
     const onVisibility = () => setHidden(document.hidden)
-    motion.addEventListener('change', onMotion)
+    const unsubscribe = watchMedia(motion, onMotion)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
-      motion.removeEventListener('change', onMotion)
+      unsubscribe()
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
@@ -36,8 +43,14 @@ export default function PhrasesPage() {
     <main>
       <PageHero title="Слова, которые объединяют" />
       <div className="ec-container ec-page-content ec-phrase-rotator"
-        onPointerEnter={event => { if (event.pointerType !== 'touch') setHovered(true) }}
-        onPointerLeave={() => setHovered(false)} onFocusCapture={() => setFocused(true)}
+        onPointerEnter={event => {
+          if (event.pointerType !== 'touch') {
+            setHovered(true)
+            setResumed(false)
+          }
+        }}
+        onPointerLeave={() => setHovered(false)}
+        onFocusCapture={() => { setFocused(true); setResumed(false) }}
         onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
         <div className="ec-phrases" aria-live={automatic ? 'off' : 'polite'} aria-atomic="true">
           {phrases.map((phrase, position) => (
@@ -50,7 +63,7 @@ export default function PhrasesPage() {
           <button type="button" onClick={() => setIndex(current => (current + 1) % phrases.length)}>{t('Следующая фраза')} <span aria-hidden="true">→</span></button>
           {reduced
             ? <small>{t('Автосмена отключена по настройке уменьшения движения.')}</small>
-            : <button type="button" aria-pressed={paused} onClick={() => setPaused(value => !value)}>{paused ? t('Продолжить') : t('Пауза')}</button>}
+            : <button type="button" aria-pressed={paused} onClick={togglePlayback}>{paused ? t('Продолжить') : t('Пауза')}</button>}
         </div>
       </div>
     </main>

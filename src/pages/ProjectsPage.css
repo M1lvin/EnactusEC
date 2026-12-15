@@ -1,0 +1,39 @@
+.catalogue { padding-block: clamp(28px, 4vw, 64px) var(--section-space); }
+.catalogue-intro h1 { font-size: clamp(2.55rem, 7vw, 6.4rem); margin-bottom: 12px; }
+.catalogue-intro p { font-size: clamp(1rem, 1.6vw, 1.3rem); color: var(--muted); margin: 0; }
+.catalogue-tools, .catalogue-tools nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+.catalogue-tools { margin-block: clamp(18px, 2vw, 32px) 20px; border-top: 1px solid var(--border); padding-top: 16px; }
+.catalogue-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  text-decoration: none;
+  font: 700 1.15rem var(--heading);
+}
+.catalogue-tools a::after { content: '↓'; color: var(--accent-text); }
+.catalogue-tools a:hover { text-decoration: underline 3px var(--accent); text-underline-offset: 5px; }
+.catalogue-filter select {
+  font: inherit;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  padding: 0 14px;
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-small);
+}
+.catalogue-count { color: var(--muted); margin-bottom: 16px; }
+.catalogue #pending-heading { font-size: 1.5rem; }
+@media (max-width: 760px) {
+  .catalogue-tools { padding-top: 4px; gap: 4px; margin-block: 14px; }
+  .catalogue-filter, .catalogue-tools nav { width: 100%; }
+  .catalogue-tools nav { gap: 0 8px; }
+  .catalogue-tools a { font-size: 1rem; gap: 3px; }
+}

@@ -1,5 +1,5 @@
 .ec-home-hero {
-  --band-height: min(13svh, 168px);
+  --band-height: min(13vh, 168px);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -10,6 +10,10 @@
   background: var(--ink);
   color: var(--on-ink);
   --focus: var(--on-ink);
+}
+
+@supports (height: 1svh) {
+  .ec-home-hero { --band-height: min(13svh, 168px); }
 }
 
 .ec-home-hero .ec-hero-photo,
@@ -59,6 +63,7 @@
 }
 
 .ec-hero-bands .band-shadow {
+  background: var(--surface);
   background: color-mix(in srgb, var(--text) 12%, var(--bg));
   clip-path: polygon(0 72%, 42% 100%, 0 100%);
   animation-delay: 480ms;
@@ -71,6 +76,7 @@
 }
 
 .ec-hero-panel {
+  padding-block: min(190px, 28vh) calc(var(--band-height) + 24px);
   padding-block: min(190px, 28svh) calc(var(--band-height) + clamp(16px, 3svh, 40px));
 }
 

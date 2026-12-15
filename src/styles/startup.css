@@ -1,0 +1,188 @@
+.ec-startup {
+  --startup-paper: #f5f0e3;
+  --startup-rule: #29261c30;
+  --startup-gold: #8b5c0a;
+  --startup-ease: cubic-bezier(.22, 1, .36, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding-inline: clamp(28px, 12vw, 190px);
+  background: var(--startup-paper);
+  color: var(--text);
+  transition: clip-path 140ms var(--startup-ease), opacity 120ms ease;
+  clip-path: inset(0);
+}
+
+:root[data-theme="dark"] .ec-startup {
+  --startup-paper: #161815;
+  --startup-rule: #f3ebd033;
+  --startup-gold: #ffd469;
+}
+
+.ec-startup[data-ready] {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ec-startup-folds {
+  position: absolute;
+  z-index: -1;
+  right: -7vw;
+  top: 50%;
+  width: clamp(300px, 61vw, 1100px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  animation: ec-folds-enter 250ms var(--startup-ease) both;
+}
+
+.ec-startup-folds::before,
+.ec-startup-folds::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.ec-startup-folds::before {
+  background: linear-gradient(155deg, #fff1ac 14%, #ffc64a 47%, #c47d0c 91%);
+  clip-path: polygon(72% 4%, 100% 71%, 21% 84%);
+}
+
+.ec-startup-folds::after {
+  background: linear-gradient(130deg, #f8cd62 23%, #bc7b14 75%);
+  clip-path: polygon(21% 84%, 100% 71%, 70% 96%);
+}
+
+.ec-startup-content { width: min(100%, 580px); }
+
+.ec-startup-name {
+  display: flex;
+  width: max-content;
+  font: 900 clamp(55px, 9vw, 112px)/.98 var(--heading);
+  letter-spacing: -.055em;
+}
+
+.ec-startup-name > span {
+  --scatter-x: -.25em;
+  --scatter-y: -.16em;
+  --gather-x: .19em;
+  animation: ec-wordmark-focus 280ms cubic-bezier(.3, .04, .2, 1) both;
+}
+
+.ec-startup-name > :nth-child(2) {
+  --scatter-x: -.07em;
+  --scatter-y: .30em;
+  --gather-x: .07em;
+}
+
+.ec-startup-name > :nth-child(3) {
+  --scatter-x: .10em;
+  --scatter-y: -.25em;
+  --gather-x: -.07em;
+}
+
+.ec-startup-name > .ec-startup-accent {
+  --scatter-x: .31em;
+  --scatter-y: .21em;
+  --gather-x: -.23em;
+  margin-inline-start: .16em;
+  color: var(--startup-gold);
+}
+
+.ec-startup-status {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 24px);
+  width: min(100%, 285px);
+  margin-top: 18px;
+}
+
+.ec-startup-status[hidden] { display: none; }
+.ec-startup-retry { margin-top: 24px; }
+.ec-startup-retry button {
+  display: block;
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  cursor: pointer;
+}
+.ec-startup-retry button .ec-startup-label { color: var(--on-accent); font-weight: 700; }
+
+.ec-startup-track {
+  height: 2px;
+  overflow: hidden;
+  background: var(--startup-rule);
+}
+
+.ec-startup-track::before {
+  content: '';
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: var(--startup-gold);
+  animation: ec-startup-progress 1.4s ease-in-out infinite;
+}
+
+.ec-startup-label { color: var(--muted); font-size: 14px; }
+.ec-startup-label[lang="en"],
+html[lang="en"] .ec-startup-label[lang="ru"] { display: none; }
+html[lang="en"] .ec-startup-label[lang="en"] { display: inline; }
+
+@keyframes ec-folds-enter {
+  from { opacity: 0; transform: translate(6vw, -50%); }
+}
+
+@keyframes ec-wordmark-focus {
+  0% {
+    opacity: .48;
+    filter: blur(.11em);
+    transform: translate(var(--scatter-x), var(--scatter-y));
+  }
+  34% {
+    opacity: .82;
+    filter: blur(.055em);
+    transform: translateX(var(--gather-x)) scaleX(1.08);
+  }
+  54% {
+    opacity: 1;
+    filter: blur(.024em);
+    transform: translate(calc(var(--scatter-x) * .16), calc(var(--scatter-y) * .12));
+  }
+  74%, 100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes ec-startup-progress {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(365%); }
+}
+
+@media (max-width: 720px) {
+  .ec-startup-content { padding-bottom: 23vh; }
+  .ec-startup-name { font-size: clamp(40px, 13vw, 82px); }
+  .ec-startup-folds {
+    top: 75%;
+    right: -22vw;
+    width: min(104vw, 600px);
+  }
+}
+
+@media (max-width: 720px) and (max-height: 470px) {
+  .ec-startup-content { padding-bottom: 0; }
+  .ec-startup-folds { top: 57%; width: 58vw; right: -12vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ec-startup { transition: none; }
+  .ec-startup-folds, .ec-startup-name > span, .ec-startup-track::before { animation: none; }
+}

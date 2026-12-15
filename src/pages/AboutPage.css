@@ -168,126 +168,141 @@
   margin: 0;
 }
 
-.ec-about-projects > ul {
+.ec-about-project-board {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 26px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  min-height: clamp(360px, 38vw, 480px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.ec-about-project-index {
+  display: grid;
+  grid-auto-rows: 1fr;
   padding: 0;
   margin: 0;
   list-style: none;
+  border-inline-end: 1px solid var(--border);
 }
 
-.ec-about-projects > ul > li {
-  grid-column: span 6;
+.ec-about-project-index li + li {
+  border-top: 1px solid var(--border);
 }
 
-.ec-about-projects :is([data-project="ecobrew"], [data-project="sakta"]) {
-  grid-column: span 7;
-}
-
-.ec-about-projects :is([data-project="easygo"], [data-project="keepo"]) {
-  grid-column: span 5;
-}
-
-.ec-about-project-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  text-decoration: none;
-}
-
-.ec-about-project-visual {
+.ec-about-project-index button {
   position: relative;
-  display: grid;
-  place-items: center;
-  height: clamp(156px, 18vw, 248px);
-  overflow: hidden;
-  background: var(--about-logo-bg, var(--chrome));
-}
-
-.ec-about-project-visual img {
-  position: absolute;
-  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 22px);
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 41%;
+  min-height: 54px;
+  padding: clamp(10px, 2vw, 24px);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: 800 clamp(1.15rem, 2.5vw, 2.4rem)/1 var(--heading);
+  text-align: start;
+  cursor: pointer;
 }
 
-.ec-about-project-visual .ec-about-project-logo {
-  position: static;
-  width: min(72%, 218px);
-  height: min(94%, 218px);
-  min-height: 0;
-  object-fit: contain;
-  object-position: center;
+.ec-about-project-index button .ec-project-logo {
+  width: clamp(28px, 3.5vw, 48px);
+  flex: none;
+  margin: 0;
 }
 
-.ec-about-projects [data-project="ecobrew"] {
-  --about-logo-bg: #2e2119;
+.ec-about-project-index button:is([aria-pressed="true"], :hover) {
+  background: var(--chrome);
 }
 
-.ec-about-projects [data-project="easygo"] {
-  --about-logo-bg: #160923;
+.ec-about-project-index button[aria-pressed="true"]::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--accent);
+  content: '';
 }
 
-.ec-about-projects [data-project="keepo"] {
-  --about-logo-bg: #ecebe6;
+.ec-about-project-index button:focus-visible {
+  z-index: 1;
 }
 
-.ec-about-projects [data-project="sakta"] {
-  --about-logo-bg: linear-gradient(125deg, #1e7b5c, #124d43);
+.ec-about-project-preview,
+.ec-about-project-frame {
+  min-width: 0;
+}
+
+.ec-about-project-frame .ec-project-cover {
+  position: relative;
+  isolation: isolate;
+  height: clamp(196px, 23vw, 286px);
+}
+
+.ec-about-project-frame .ec-project-cover::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 45px, rgb(255 255 255 / 13%) 46px 47px, transparent 48px 79px);
+  content: '';
+  pointer-events: none;
+}
+
+.ec-about-project-frame .ec-project-cover[data-project="keepo"]::before {
+  background: repeating-radial-gradient(ellipse at center, transparent 0 45px, rgb(22 42 58 / 15%) 46px 47px, transparent 48px 79px);
+}
+
+.ec-about-project-frame .ec-project-cover .ec-project-logo {
+  height: min(var(--logo-height, 88%), 236px);
 }
 
 .ec-about-project-copy {
-  padding: clamp(18px, 2.6vw, 31px);
-}
-
-.ec-site .ec-about-project-card h3 {
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 8px;
-  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  gap: 8px 24px;
+  padding: clamp(20px, 3vw, 34px);
 }
 
-.ec-about-project-card h3 span {
-  flex: none;
+.ec-about-project-summary {
+  flex: 1 1 280px;
+}
+
+.ec-site .ec-about-project-summary h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+.ec-about-project-summary p {
+  max-width: 56ch;
+  line-height: 1.55;
+}
+
+.ec-site .ec-about-project-summary p + .ec-about-project-status {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.ec-about-project-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  font-weight: 800;
+  text-decoration-color: var(--accent-text);
+  text-underline-offset: .24em;
+}
+
+.ec-about-project-open span {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--border);
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  font-size: 16px;
-}
-
-.ec-about-project-card:is(:hover, :focus-visible) h3 {
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
-
-.ec-about-project-card:is(:hover, :focus-visible) h3 span {
   background: var(--accent);
-  border-color: var(--accent);
   color: var(--on-accent);
-}
-
-.ec-about-project-card p {
-  max-width: 57ch;
-  font-size: .96rem;
-  line-height: 1.6;
-}
-
-.ec-site .ec-about-project-card p + p {
-  margin-top: .55rem;
-}
-
-.ec-about-project-status {
-  color: var(--muted);
 }
 
 .ec-about-join {
@@ -370,6 +385,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .ec-about-project-frame .ec-project-cover .ec-project-logo {
+    animation: ec-about-project-logo-in 320ms cubic-bezier(.2, .75, .25, 1) both;
+  }
+
   .ec-about-join-stub {
     transition: transform 250ms cubic-bezier(.2, .75, .25, 1);
   }
@@ -381,16 +400,6 @@
   @media (hover: hover) and (min-width: 768px) {
     .ec-about-join-stub:hover {
       transform: translateX(8px) rotate(-1.5deg);
-    }
-  }
-
-  .ec-about-project-visual img {
-    transition: transform 360ms ease;
-  }
-
-  @media (hover: hover) {
-    .ec-about-project-card:hover img {
-      transform: scale(1.035);
     }
   }
 
@@ -446,6 +455,11 @@
   to { transform: translateY(0) skewY(0); }
 }
 
+@keyframes ec-about-project-logo-in {
+  from { opacity: .25; transform: translateY(9px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes ec-about-photo-settle {
   from { transform: scale(1.035); }
   to { transform: scale(1); }
@@ -471,13 +485,31 @@
   }
 
   .ec-about-context,
-  .ec-about-projects > ul,
   .ec-about-work ul {
     grid-template-columns: 1fr;
   }
 
-  .ec-about-projects > ul > li[data-project] {
-    grid-column: auto;
+  .ec-about-project-board {
+    grid-template-columns: 1fr;
+  }
+
+  .ec-about-project-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-inline-end: 0;
+  }
+
+  .ec-about-project-index li,
+  .ec-about-project-index li + li {
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ec-about-project-index li:nth-child(odd) {
+    border-inline-end: 1px solid var(--border);
+  }
+
+  .ec-about-project-frame .ec-project-cover {
+    height: clamp(160px, 47vw, 230px);
   }
 
   .ec-about-join {

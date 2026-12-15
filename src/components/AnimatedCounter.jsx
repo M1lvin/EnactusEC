@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 
-export default function AnimatedCounter({ value, label, duration = 1400, todo = false }) {
+export default function AnimatedCounter({ value, label, duration = 1400 }) {
   const { t } = useLanguage()
   const [displayValue, setDisplayValue] = useState(0)
   const ref = useRef(null)
@@ -32,27 +33,27 @@ export default function AnimatedCounter({ value, label, duration = 1400, todo = 
     function onMotionChange() {
       if (motion.matches) { started = true; observer?.disconnect(); finish() }
     }
-    if (motion.matches || !('IntersectionObserver' in window)) start()
+    if (motion.matches || typeof IntersectionObserver !== 'function') start()
     else {
       observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) { start(); observer.disconnect() }
       }, { threshold: 0.15 })
       observer.observe(ref.current)
     }
-    motion.addEventListener('change', onMotionChange)
+    const unsubscribe = watchMedia(motion, onMotionChange)
     return () => {
       cancelAnimationFrame(frame)
       observer?.disconnect()
-      motion.removeEventListener('change', onMotionChange)
+      unsubscribe()
     }
   }, [value, duration])
 
   return (
     <div className="ec-stat" ref={ref}>
       <span className="ec-stat-number" aria-hidden="true">{Number.isFinite(value) ? displayValue : '—'}</span>
-      <span className="ec-sr-only">{Number.isFinite(value) ? value : 'Данные отсутствуют'}</span>
+      {Number.isFinite(value) && <span className="ec-sr-only">{value}</span>}
       <span>{label}</span>
-      {todo && <small>{t('Демонстрационное значение · TODO: подтвердить')}</small>}
+      {!Number.isFinite(value) && <small>{t('Данные уточняются')}</small>}
     </div>
   )
 }

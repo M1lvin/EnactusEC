@@ -2,7 +2,9 @@ import teamWide from '../media/team-1920.jpg'
 import teamSmall from '../media/team-960.jpg'
 import clubPoster from '../media/club-poster.jpg'
 import teamApplause from '../media/team-applause.jpg'
+import teamApplauseRetouched from '../media/team-applause-retouched.webp'
 import teamStage from '../media/team-stage.jpg'
+import teamStageWide from '../media/team-stage-wide.jpg'
 import teamStadium from '../media/team-stadium.jpg'
 import teamMountains from '../media/team-mountains.jpg'
 import stageCloseup from '../media/easygo-presentation.jpg'
@@ -17,8 +19,26 @@ export const media = {
   teamApplause: { src: teamApplause, alt: 'Участники аплодируют в зале', width: 2560, height: 1708 },
 }
 
+export const homeHeroPhoto = {
+  ...media.teamApplause,
+  src: teamApplauseRetouched,
+  width: 1535,
+  height: 1024,
+}
+
+const stagePhoto = {
+  src: teamStage, width: 1024, height: 683,
+  alt: 'Команда представляет EasyGO на фоне экрана с приложением',
+}
+
+export const partnershipPhoto = {
+  ...stagePhoto,
+  srcSet: `${teamStage} 1024w, ${teamStageWide} 2560w`,
+  caption: 'Презентация EasyGO!',
+}
+
 export const teamLifePhotos = [
-  { src: teamStage, width: 1024, height: 683, caption: 'На сцене', alt: 'Команда представляет EasyGO на фоне экрана с приложением' },
+  { ...stagePhoto, caption: 'На сцене' },
   { src: teamStadium, width: 1024, height: 768, caption: 'На трибунах', alt: 'Болельщики держат флаг Кыргызстана на трибуне стадиона' },
   { src: teamMountains, width: 1024, height: 768, caption: 'В горах', alt: 'Участники с флагами Кыргызстана и Enactus у горного склона' },
 ]

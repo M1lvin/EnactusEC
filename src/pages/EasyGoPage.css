@@ -125,7 +125,7 @@
 .eg-icon {
   display: block;
   aspect-ratio: 1;
-  background: url('../media/easygo-icons.png') no-repeat;
+  background: url('../media/easygo-icons.webp') no-repeat;
   background-size: 200% 200%;
 }
 .eg-payment-steps .eg-icon { width: 100%; margin-bottom: 4px; }

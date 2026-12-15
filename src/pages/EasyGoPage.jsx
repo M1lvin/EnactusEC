@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { EasyGoPhone, EasyGoRoad, EasyGoWordmark, SafetyPhone } from '../components/EasyGoArt.jsx'
+import { ProjectLogo } from '../components/ProjectBrand.jsx'
 import RevealSection from '../components/RevealSection.jsx'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './EasyGoPage.css'
@@ -12,7 +13,10 @@ function RideIntro({ project }) {
       <header className="eg-hero">
         <div className="ec-container eg-mast">
           <div className="eg-intro">
-            <h1><EasyGoWordmark parts={project.wordmark} /></h1>
+            <h1>
+              <ProjectLogo src={project.logo} loading="eager" />
+              <EasyGoWordmark parts={project.wordmark} />
+            </h1>
             <p className="eg-lead">{t(hero.lead)} <strong>{t(hero.headline)}</strong></p>
             <p className="eg-subtitle">{t(hero.subtitle)}</p>
           </div>
@@ -93,7 +97,8 @@ function ProjectTeam({ project }) {
         <ul className="ec-project-members" lang="ru">
           {project.team.members.map(name => <li key={name}>{name}</li>)}
         </ul>
-        <p className="eg-exhibition">{t(project.exhibition)}</p>
+        <h3 className="eg-exhibition">{t('Что уже сделали')}</h3>
+        <p>{t(project.result)}</p>
         <div className="ec-actions">
           <a className="ec-action" href={project.instagram}>{t('Instagram проекта')} <span aria-hidden="true">↗</span></a>
         </div>

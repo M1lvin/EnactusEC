@@ -79,9 +79,9 @@ Browser не предоставляет API эмуляции prefers-reduced-mot
 
 - `index.html`
 - `public/fonts/Roboto-OFL.txt`
-- `public/fonts/Roboto.ttf`
+- `public/fonts/Roboto.woff2`
 - `public/fonts/RobotoCondensed-OFL.txt`
-- `public/fonts/RobotoCondensed.ttf`
+- `public/fonts/RobotoCondensed.woff2`
 - `src/components/AboutPreview.css`
 - `src/components/AboutPreview.jsx`
 - `src/components/AnimatedCounter.jsx`
@@ -110,7 +110,7 @@ Browser не предоставляет API эмуляции prefers-reduced-mot
 - `src/media/club-poster.jpg`
 - `src/media/team-1920.jpg`
 - `src/media/team-960.jpg`
-- `src/media/team-poster.jpg`
+- `archive/unused/team-poster.jpg`
 - `src/pages/AboutPage.css`
 - `src/pages/AboutPage.jsx`
 - `src/pages/AchievementsPage.jsx`

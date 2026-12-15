@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 540">
+  <defs>
+    <linearGradient id="edge" x2=".85" y2="1">
+      <stop stop-color="#fff"/><stop offset=".36" stop-color="#bcdbf7"/>
+      <stop offset=".56" stop-color="#6c92bc"/><stop offset=".72" stop-color="#d5e7fd"/>
+      <stop offset="1" stop-color="#49779e"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".5" y2="1">
+      <stop stop-color="#fff"/><stop offset=".55" stop-color="#edf7ff"/><stop offset="1" stop-color="#b8d6f3"/>
+    </linearGradient>
+    <radialGradient id="button" cx=".32" cy=".15" r=".9">
+      <stop stop-color="#589fff"/><stop offset=".68" stop-color="#1860ce"/><stop offset=".96" stop-color="#0a438e"/><stop offset="1" stop-color="#478ce3"/>
+    </radialGradient>
+    <linearGradient id="rope" x2="1" y2=".4">
+      <stop stop-color="#ae4c04"/><stop offset=".35" stop-color="#ffab0a"/><stop offset=".68" stop-color="#ffdc60"/><stop offset="1" stop-color="#ed8600"/>
+    </linearGradient>
+    <path id="loop" d="M0 -125C-40 -170 -89 -279 -12 -292C68 -305 47 -190 0 -125"/>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <g transform="translate(242 319) rotate(29) skewX(-6)">
+    <use href="#loop" stroke="#a45009" stroke-width="27" fill="none"/>
+    <use href="#loop" stroke="url(#rope)" stroke-width="24" fill="none"/>
+    <use href="#loop" stroke="#ffe39a" stroke-width="23" stroke-dasharray="1.5 3" opacity=".52" fill="none"/>
+    <rect x="-162" y="-157" width="350" height="350" rx="128" fill="url(#edge)"/>
+    <rect x="-168" y="-165" width="350" height="350" rx="128" fill="#31597b"/>
+    <rect x="-170" y="-168" width="351" height="351" rx="128" fill="url(#edge)"/>
+    <rect x="-175" y="-175" width="350" height="350" rx="128" fill="url(#face)" stroke="#fff" stroke-width="2"/>
+    <rect x="-40" y="-154" width="80" height="26" rx="13" fill="#fff"/>
+    <rect x="-40" y="-157" width="80" height="26" rx="13" fill="#214066"/>
+    <path d="M-25 -145L-42 -193 M25 -145L42 -193" stroke="#405a75" opacity=".48" stroke-width="28" filter="url(#blur)"/>
+    <path d="M-14 -144L-38 -194 M14 -144L38 -194" stroke="url(#rope)" stroke-width="24" stroke-linecap="round"/>
+    <rect x="-34" y="-214" width="68" height="48" rx="14" fill="url(#edge)"/>
+    <circle cy="9" r="112" fill="#789cc3" filter="url(#blur)"/>
+    <circle r="112" fill="url(#edge)" stroke="#fff" stroke-width="3"/>
+    <circle r="102" fill="#0c346a"/>
+    <circle cx="-3" cy="-6" r="100" fill="url(#button)" stroke="#79bdff" stroke-width="2"/>
+    <path fill="#fff" fill-rule="evenodd" d="M-4 56Q-52 10 -52 -20a48 48 0 1 1 96 0Q44 10 -4 56ZM-4 8C-12 0 -31 -12 -31 -26A15 15 0 0 1 -4 -35A15 15 0 0 1 23 -26C23 -12 4 0 -4 8Z"/>
+    <text x="1" y="149" font-family="Arial,sans-serif" font-size="23" font-weight="bold" fill="#325881" letter-spacing="4" text-anchor="middle">KEEPO</text>
+  </g>
+</svg>
