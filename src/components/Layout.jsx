@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { getMetadata } from '../data/metadata.js'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
@@ -9,8 +9,9 @@ import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function Layout() {
   const { t, language } = useLanguage()
-  const { pathname, hash } = useLocation()
-  const previous = useRef(pathname)
+  const { pathname, hash, key } = useLocation()
+  const navigationType = useNavigationType()
+  const previous = useRef(key)
 
   useEffect(() => {
     const { title, ...tags } = getMetadata(pathname, language)
@@ -23,18 +24,18 @@ export default function Layout() {
   }, [pathname, language])
 
   useEffect(() => {
-    const pageChanged = previous.current !== pathname
-    previous.current = pathname
+    const navigated = previous.current !== key
+    previous.current = key
     const target = hash && document.getElementById(hash.slice(1))
     if (target) {
-      if (pageChanged) document.getElementById('content')?.focus({ preventScroll: true })
+      if (navigated) document.getElementById('content')?.focus({ preventScroll: true })
       target.scrollIntoView({ behavior: 'instant' })
       return
     }
-    if (!pageChanged) return
+    if (!navigated || navigationType === 'POP') return
     window.scrollTo({ top: 0, behavior: 'instant' })
     document.getElementById('content')?.focus({ preventScroll: true })
-  }, [pathname, hash])
+  }, [key, hash, navigationType])
   return (
     <div className="ec-site" id="page-top" tabIndex={-1}>
       <a className="ec-skip" href="#content">{t('К содержимому')}</a>
