@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { getMetadata } from '../data/metadata.js'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import { navigation } from '../data/navigation.js'
@@ -7,9 +8,20 @@ import { site } from '../data/site.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function Layout() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const { pathname, hash } = useLocation()
   const previous = useRef(pathname)
+
+  useEffect(() => {
+    const { title, ...tags } = getMetadata(pathname, language)
+    document.title = title
+    for (const [key, content] of Object.entries(tags)) {
+      const attr = key.startsWith('og:') ? 'property' : 'name'
+      const tag = document.head.querySelector(`meta[${attr}="${key}"]`)
+      if (tag) tag.content = content
+    }
+  }, [pathname, language])
+
   useEffect(() => {
     const pageChanged = previous.current !== pathname
     previous.current = pathname
