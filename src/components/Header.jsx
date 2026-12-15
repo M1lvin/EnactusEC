@@ -45,8 +45,8 @@ export default function Header({ links, clubName, description }) {
         menuRef.current?.focus()
       }
     }
-    function onPointerDown(event) {
-      if (!headerRef.current?.contains(event.target)) setPanel(null)
+    function closeOutside(event) {
+      if (!headerRef.current?.contains(event.target)) closeNavigation()
     }
     const desktop = matchMedia('(min-width: 1101px)')
     function onResize() {
@@ -59,11 +59,13 @@ export default function Header({ links, clubName, description }) {
       }
     }
     document.addEventListener('keydown', onKeyDown)
-    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
     desktop.addEventListener('change', onResize)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('pointerdown', closeOutside)
+      document.removeEventListener('focusin', closeOutside)
       desktop.removeEventListener('change', onResize)
     }
   }, [open, panel])
