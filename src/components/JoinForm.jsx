@@ -42,6 +42,7 @@ export default function JoinForm() {
   }
 
   function onBlur(event) {
+    if (submitted) return
     const { relatedTarget, target: { name, value, form } } = event
     if (relatedTarget?.type === 'submit' && relatedTarget.form === form) return
     setErrors(current => ({ ...current, [name]: validateField(name, value) }))

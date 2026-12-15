@@ -94,6 +94,15 @@ for (const path of ['/', '/join']) {
     expect(outbound).toEqual([])
     await name.fill('Новый Участник')
     await expect(submit).toBeEnabled()
+
+    await group.fill('A-1')
+    await reason.fill('Хочу присоединиться к команде')
+    await phone.fill('0555 123 456')
+    await phone.press('Enter')
+    await expect(submit).toBeDisabled()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.ec-join-error')).toHaveCount(0)
+    await expect(page.locator('.ec-join-success')).toBeVisible()
   })
 }
 
