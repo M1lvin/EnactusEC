@@ -130,7 +130,6 @@ export const projects = [
       history: 'Студенты Инженерного колледжа Light Academy начали разработку EasyGO в декабре 2025 года.',
       members: ['Айдин Калысбеков', 'Оятулло Сидиков', 'Камиль Али Гюрлер'],
     },
-    todo: false,
   },
   {
     id: 'keepo',
