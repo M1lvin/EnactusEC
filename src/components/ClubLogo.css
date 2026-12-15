@@ -1,4 +1,8 @@
-.ec-club-logo { display: block; }
-.ec-club-logo .ec-club-logo-dark { display: none; }
-:root[data-theme="dark"] .ec-club-logo .ec-club-logo-light { display: none; }
-:root[data-theme="dark"] .ec-club-logo .ec-club-logo-dark { display: block; }
+.ec-club-logo {
+  display: block;
+  background: center / contain no-repeat url('../media/logo-centered-light.webp');
+}
+
+:root[data-theme="dark"] .ec-club-logo {
+  background-image: url('../media/logo-centered-dark.webp');
+}
