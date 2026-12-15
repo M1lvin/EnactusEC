@@ -67,5 +67,5 @@ export const curator = {
   },
   description: 'Помогает студентам развивать проекты и поддерживает команду как наставник.',
   source: 'https://www.instagram.com/enactus_kyrgyzstan/reel/DZS1CqgiQOi/',
-  sourceLabel: 'Награда от Enactus Кыргызстан',
+  sourceLabel: 'Номинация от Enactus Кыргызстан',
 }
