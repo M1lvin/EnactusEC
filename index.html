@@ -8,6 +8,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
       (() => {
+        function showRetry() {
+          const screen = document.getElementById('startup-screen')
+          if (!screen || screen.hasAttribute('data-ready')) return
+          screen.querySelector('.ec-startup-status').hidden = true
+          const retry = screen.querySelector('.ec-startup-retry')
+          retry.hidden = false
+          retry.querySelector('button').onclick = () => location.reload()
+        }
+        function onLoadError(event) {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') {
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', showRetry, { once: true })
+            } else showRetry()
+          }
+        }
+        const timeout = setTimeout(showRetry, 15000)
+        window.addEventListener('error', onLoadError, true)
+        window.addEventListener('enactus-ready', () => {
+          clearTimeout(timeout)
+          window.removeEventListener('error', onLoadError, true)
+        }, { once: true })
+
         let preference = 'system'
         try {
           const saved = localStorage.getItem('enactus-theme')
@@ -34,6 +56,14 @@
         <strong class="ec-startup-name" aria-hidden="true">
           <span>En</span><span>ac</span><span>tus</span><span class="ec-startup-accent">EC</span>
         </strong>
+        <div class="ec-startup-retry" hidden>
+          <span class="ec-startup-label" lang="ru">Не удалось загрузить сайт. Проверьте соединение.</span>
+          <span class="ec-startup-label" lang="en">The site could not load. Check your connection.</span>
+          <button type="button">
+            <span class="ec-startup-label" lang="ru">Попробовать снова</span>
+            <span class="ec-startup-label" lang="en">Try again</span>
+          </button>
+        </div>
         <div class="ec-startup-status">
           <span class="ec-startup-label" lang="ru">Загрузка сайта</span>
           <span class="ec-startup-label" lang="en">Loading site</span>

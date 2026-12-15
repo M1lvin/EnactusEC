@@ -11,7 +11,8 @@ export default function StartupScreen() {
 
     queueMicrotask(() => {
       if (cancelled) return
-      root.inert = false
+      root.removeAttribute('inert')
+      window.dispatchEvent(new Event('enactus-ready'))
       screen.setAttribute('aria-hidden', 'true')
       if (motion.matches) {
         screen.remove()

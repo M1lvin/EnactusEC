@@ -102,6 +102,19 @@
   margin-top: 18px;
 }
 
+.ec-startup-status[hidden] { display: none; }
+.ec-startup-retry { margin-top: 24px; }
+.ec-startup-retry button {
+  display: block;
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--accent);
+  cursor: pointer;
+}
+.ec-startup-retry button .ec-startup-label { color: var(--on-accent); font-weight: 700; }
+
 .ec-startup-track {
   height: 2px;
   overflow: hidden;
