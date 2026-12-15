@@ -66,17 +66,13 @@ function PartnershipProjects() {
         <ul>
           {projects.map(project => (
             <li key={project.id}>
-              <Link
-                to={`/projects/${project.id}`}
-                aria-labelledby={`partners-${project.id}`}
-                aria-describedby={`partners-${project.id}-description`}
-              >
+              <Link to={`/projects/${project.id}`}>
                 <ProjectLogo src={project.logo} />
-                <h3 id={`partners-${project.id}`}>{project.wordmark?.join('') || project.name}</h3>
+                <h3>{project.wordmark?.join('') || project.name}</h3>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 19 19 5M6 5h13v13" />
                 </svg>
-                <p id={`partners-${project.id}-description`}>
+                <p>
                   {t(project.description)}
                   {project.statusNote && <strong>{t(project.statusNote)}</strong>}
                 </p>
