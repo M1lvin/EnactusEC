@@ -20,6 +20,21 @@ function pageMetadata() {
     transformIndexHtml(html, context) {
       return context.server ? renderPage(html, context.path) : html
     },
+    // Mirror static hosting in the production preview, including the HTTP status.
+    configurePreviewServer(server) {
+      const errorPage = readFileSync(resolve(server.config.build.outDir, '404.html'))
+      server.middlewares.use((req, res, next) => {
+        const pathname = req.url.split('?')[0].replace(/\/+$/, '') || '/'
+        if (pages[pathname]) {
+          req.url = pathname === '/' ? '/index.html' : pathname + '.html'
+        } else if (req.headers.accept?.includes('text/html') || !pathname.includes('.')) {
+          res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' })
+          res.end(errorPage)
+          return
+        }
+        next()
+      })
+    },
     writeBundle({ dir }) {
       const template = readFileSync(resolve(dir, 'index.html'), 'utf8')
       for (const path of Object.keys(pages)) {
@@ -27,11 +42,13 @@ function pageMetadata() {
         mkdirSync(dirname(file), { recursive: true })
         writeFileSync(file, renderPage(template, path))
       }
+      writeFileSync(resolve(dir, '404.html'), renderPage(template, '/404'))
       copyFileSync('src/media/team-960.jpg', resolve(dir, 'team-preview.jpg'))
     },
   }
 }
 
-export default defineConfig({
+export default defineConfig(({ isPreview }) => ({
+  appType: isPreview ? 'mpa' : 'spa',
   plugins: [react(), pageMetadata()],
-})
+}))
