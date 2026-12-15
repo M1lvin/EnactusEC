@@ -34,16 +34,16 @@ export default function ProjectsPage() {
       </div>
       <div role="status" className={all ? 'ec-sr-only' : 'catalogue-count'}>
         {selectedDirection
-          ? `${t(selectedDirection.label)} · ${t('По направлению найдено')}: ${matches.length}`
+          ? `${t(selectedDirection.label)} · ${t('Проектов по теме')}: ${matches.length}`
           : `${t('Всего проектов')}: ${projects.length}`}
       </div>
       {matches.map(project => <ProjectCard key={project.id} project={project} />)}
       {matches.length === 0 && (
-        <EmptyState title={t('Проекты пока не добавлены')} description={t('Выберите все направления, чтобы увидеть полный список.')} />
+        <EmptyState title={t('Проекты пока не добавлены')} description={t('Выберите «Все темы», чтобы увидеть полный список.')} />
       )}
       {pending.length > 0 && (
         <section aria-labelledby="pending-heading">
-          <h2 id="pending-heading">{en ? 'Projects awaiting classification' : 'Направление ещё уточняется'}</h2>
+          <h2 id="pending-heading">{en ? 'Projects awaiting classification' : 'Тема ещё уточняется'}</h2>
           {pending.map(project => <ProjectCard key={project.id} project={project} />)}
         </section>
       )}
