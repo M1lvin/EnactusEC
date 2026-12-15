@@ -7,7 +7,12 @@ const initialValues = { name: '', group: '', phone: '', motivation: '' }
 
 function validateField(name, value) {
   const text = value.trim()
-  if (!text) return { name: 'Введите имя.', group: 'Укажите группу.', phone: 'Введите телефон.', motivation: 'Расскажите, почему хотите вступить.' }[name]
+  if (!text) return { name: 'Введите фамилию и имя.', group: 'Укажите группу.', phone: 'Введите телефон.', motivation: 'Расскажите, почему хотите вступить.' }[name]
+  if (name === 'name' && (!/^[\p{L}\p{M} ’'ʼ.-]+$/u.test(text) ||
+    text.split(/\s+/).filter(part => /\p{L}/u.test(part)).length < 2)) {
+    return 'Укажите фамилию и имя. Отчество можно добавить при наличии.'
+  }
+  if (name === 'group' && !/[\p{L}\p{N}]/u.test(text)) return 'Укажите группу.'
   if (name === 'phone') {
     const normalized = text.replace(/[\s()-]/g, '')
     if (!/^(?:\+996\d{9}|\d{9,12})$/.test(normalized)) return 'Введите телефон в формате +996 и 9 цифр или от 9 до 12 цифр без знака +.'
@@ -62,8 +67,8 @@ export default function JoinForm() {
       <p>{t('Это демонстрационная анкета. Поля проверяются в браузере, данные остаются у вас.')}</p>
       <form ref={formRef} className="ec-join-form" noValidate onSubmit={onSubmit} autoComplete="off">
         <div className="ec-join-field">
-          <label htmlFor={`${id}-name`}>{t('Имя')}</label><input {...fieldProps('name')} type="text" />
-          <span className="ec-join-hint" id={`${id}-name-hint`}>{t('Обязательное поле.')}</span>
+          <label htmlFor={`${id}-name`}>{t('ФИО')}</label><input {...fieldProps('name')} type="text" autoComplete="name" />
+          <span className="ec-join-hint" id={`${id}-name-hint`}>{t('Фамилия и имя обязательны, отчество при наличии.')}</span>
           {errors.name && <span className="ec-join-error" id={`${id}-name-error`}>{t(errors.name)}</span>}
         </div>
         <div className="ec-join-field">

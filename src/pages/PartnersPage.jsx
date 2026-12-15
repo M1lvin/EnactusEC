@@ -109,6 +109,9 @@ function PartnershipContact() {
           </svg>
           {t('Связаться в Instagram')}
         </a>
+        <p className="ec-partners-phone">
+          {t('Телефон колледжа')} <a href={site.contacts.phone.href}>{site.contacts.phone.label}</a>
+        </p>
         <svg className="ec-partners-plane" viewBox="0 0 400 280" fill="none" aria-hidden="true">
           <path d="M18 124 384 12 291 259 176 187 112 241 106 152Z" />
           <path d="M106 152 384 12 144 168 112 241M144 168l32 19" />

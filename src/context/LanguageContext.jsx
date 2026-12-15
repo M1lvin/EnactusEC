@@ -1,6 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'ФИО': 'Full name',
+  'Введите фамилию и имя.': 'Enter your family name and given name.',
+  'Укажите фамилию и имя. Отчество можно добавить при наличии.': 'Enter your family name and given name. A middle name is optional.',
+  'Фамилия и имя обязательны, отчество при наличии.': 'Family name and given name are required. Middle name is optional.',
   'Руководство клуба': 'Club leadership',
   'Капитан команды': 'Team captain',
   'Вице-капитан': 'Vice-captain',
