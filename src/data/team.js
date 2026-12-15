@@ -2,6 +2,7 @@ import { projects } from './projects.js'
 import captainPortrait from '../media/team-uluk.jpg'
 import adinaPortrait from '../media/team-adina.jpg'
 import umayPortrait from '../media/team-umay.jpg'
+import zhibekPhoto from '../media/team-zhibek-alykulova.jpg'
 
 // Портреты и написание имени капитана предоставлены владельцем сайта.
 export const leadership = [
@@ -60,6 +61,12 @@ export const advisors = [
     id: 'academic',
     name: 'Жибек Эргешовна Алыкулова',
     role: 'Куратор и академический эдвайзер',
+    photo: {
+      src: zhibekPhoto,
+      width: 1200,
+      height: 795,
+      alt: 'Жибек Эргешовна Алыкулова с табличкой «Инженерный колледж»',
+    },
     description: 'Помогает студентам развивать проекты и поддерживает команду как наставник.',
     source: 'https://www.instagram.com/enactus_kyrgyzstan/reel/DZS1CqgiQOi/',
     sourceLabel: 'Награда от Enactus Кыргызстан',

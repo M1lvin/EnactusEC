@@ -41,12 +41,15 @@ export default function TeamPage() {
         <section className="ec-team-section" aria-labelledby="team-advisors">
           <h2 id="team-advisors">{t('Куратор и наставники')}</h2>
           <div className="ec-team-advisors">
-            {advisors.map(({ id, name, role, description, source, sourceLabel }) => (
-              <article key={id}>
-                <p className="ec-team-role">{t(role)}</p>
-                <h3 lang="ru">{name}</h3>
-                <p>{t(description)}</p>
-                <a href={source}>{t(sourceLabel)}</a>
+            {advisors.map(({ id, name, role, description, source, sourceLabel, photo }) => (
+              <article key={id} className={photo ? 'ec-team-advisor-with-photo' : undefined}>
+                {photo && <ClubPhoto photo={photo} className="ec-team-advisor-photo" />}
+                <div className="ec-team-advisor-details">
+                  <p className="ec-team-role">{t(role)}</p>
+                  <h3 lang="ru">{name}</h3>
+                  <p>{t(description)}</p>
+                  <a href={source}>{t(sourceLabel)}</a>
+                </div>
               </article>
             ))}
           </div>

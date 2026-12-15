@@ -6,6 +6,7 @@ const english = {
   'Вице-капитан': 'Vice-captain',
   'Куратор и наставники': 'Faculty adviser and mentors',
   'Куратор и академический эдвайзер': 'Faculty and academic adviser',
+  'Жибек Эргешовна Алыкулова с табличкой «Инженерный колледж»': 'Zhibek Ergeshovna Alykulova holding an Engineering College sign',
   'Бизнес-эдвайзер': 'Business adviser',
   'Делится опытом работы в Enactus и помогает команде развивать проекты.': 'Shares his Enactus experience and helps the team develop its projects.',
   'Награда от Enactus Кыргызстан': 'Award from Enactus Kyrgyzstan',
