@@ -14,14 +14,14 @@
   --radius: 10px; --radius-small: 6px; --transition: 180ms ease;
   --bg: #fcfbf7; --surface: #eeefe6; --chrome: #e6e7db; --text: #232524;
   --muted: #50524b; --border: #c8c9bf; --accent-text: #775000; --panel-shadow: #25251e18;
-  --error: #a52232; --focus: #775000;
+  --control-border: #818376; --error: #a52232; --focus: #775000;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
   --bg: #181a1b; --surface: #21231a; --chrome: #2c2e23; --text: #f1eee7;
   --muted: #c6c1b9; --border: #626459; --accent-text: var(--accent); --panel-shadow: #0004;
   --photo-edge: #8a6400;
-  --error: #ffb3bc; --focus: #ffc222;
+  --control-border: #87897e; --error: #ffb3bc; --focus: #ffc222;
   color-scheme: dark;
 }
 html { background: var(--bg); color: var(--text); font: var(--text-base)/var(--leading-body) var(--body); scroll-behavior: smooth; scroll-padding-top: 116px; }
