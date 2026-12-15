@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { teamLifeAlternates, teamLifePhotos } from '../data/media.js'
 import ClubPhoto from './ClubPhoto.jsx'
@@ -21,12 +22,14 @@ export default function TeamLife() {
   useEffect(() => {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const syncMotion = () => setReduced(motion.matches)
+    // Keep manual controls available when visibility cannot be observed.
+    if (typeof IntersectionObserver !== 'function') return
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
     observer.observe(track.current)
-    motion.addEventListener('change', syncMotion)
+    const unsubscribe = watchMedia(motion, syncMotion)
     return () => {
       observer.disconnect()
-      motion.removeEventListener('change', syncMotion)
+      unsubscribe()
     }
   }, [])
 

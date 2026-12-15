@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './ThemeToggle.css'
 
@@ -14,8 +15,8 @@ export default function ThemeToggle() {
       document.documentElement.dataset.theme = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference
     }
     applyTheme()
-    media.addEventListener('change', applyTheme)
-    return () => media.removeEventListener('change', applyTheme)
+    const unsubscribe = watchMedia(media, applyTheme)
+    return unsubscribe
   }, [preference])
 
   function onChange(event) {

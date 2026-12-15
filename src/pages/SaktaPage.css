@@ -319,7 +319,7 @@
 
 .sakta-steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .sakta-steps li { border: 1px solid var(--sk-line); border-radius: 14px; background: var(--sk-panel); }
-.sakta-steps li:has(.sakta-step[aria-pressed="true"]) { border-color: #588c71; background: var(--sk-active); }
+.sakta-steps li[data-active="true"] { border-color: #588c71; background: var(--sk-active); }
 .sakta-step {
   display: flex;
   align-items: center;

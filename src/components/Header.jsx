@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import { NavLink } from 'react-router-dom'
 import NavigationPanel from './NavigationPanel.jsx'
 import ClubLogo from './ClubLogo.jsx'
@@ -61,12 +62,12 @@ export default function Header({ links, clubName, description }) {
     document.addEventListener('keydown', onKeyDown)
     document.addEventListener('pointerdown', closeOutside)
     document.addEventListener('focusin', closeOutside)
-    desktop.addEventListener('change', onResize)
+    const unsubscribe = watchMedia(desktop, onResize)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       document.removeEventListener('pointerdown', closeOutside)
       document.removeEventListener('focusin', closeOutside)
-      desktop.removeEventListener('change', onResize)
+      unsubscribe()
     }
   }, [open, panel])
 

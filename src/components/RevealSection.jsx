@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 
 export default function RevealSection({ children, ...props }) {
   const ref = useRef(null)
@@ -6,7 +7,7 @@ export default function RevealSection({ children, ...props }) {
   useEffect(() => {
     const element = ref.current
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    if (motion.matches || !('IntersectionObserver' in window)) return
+    if (motion.matches || typeof IntersectionObserver !== 'function') return
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         element.classList.remove('ec-reveal-pending')
@@ -21,10 +22,10 @@ export default function RevealSection({ children, ...props }) {
     }
     element.classList.add('ec-reveal-pending')
     observer.observe(element)
-    motion.addEventListener('change', reveal)
+    const unsubscribe = watchMedia(motion, reveal)
     return () => {
       observer.disconnect()
-      motion.removeEventListener('change', reveal)
+      unsubscribe()
       element.classList.remove('ec-reveal-pending')
     }
   }, [])

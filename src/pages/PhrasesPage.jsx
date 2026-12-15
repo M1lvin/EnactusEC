@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import PageHero from '../components/PageHero.jsx'
 import { phrases } from '../data/phrases.js'
 import './PhrasesPage.css'
@@ -24,10 +25,10 @@ export default function PhrasesPage() {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const onMotion = () => setReduced(motion.matches)
     const onVisibility = () => setHidden(document.hidden)
-    motion.addEventListener('change', onMotion)
+    const unsubscribe = watchMedia(motion, onMotion)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
-      motion.removeEventListener('change', onMotion)
+      unsubscribe()
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])

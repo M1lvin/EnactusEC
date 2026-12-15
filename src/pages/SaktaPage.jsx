@@ -77,7 +77,7 @@ function OrderFlow({ steps, example }) {
         <OrderPreview step={stepId} example={example} />
         <ol className="sakta-steps" role="list">
           {steps.map((step, index) => (
-            <li key={step.id}>
+            <li key={step.id} data-active={step.id === stepId}>
               <button
                 className="sakta-step"
                 type="button"

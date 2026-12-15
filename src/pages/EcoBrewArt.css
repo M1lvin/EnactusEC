@@ -135,7 +135,7 @@
 
 /* Photo prints lift off the page and open in a native dialog. */
 .eb-print, .eb-viewer, .eb-viewer button { border: 0; padding: 0; background: transparent; }
-.eb-print { position: relative; cursor: zoom-in; }
+.eb-print { display: block; position: relative; cursor: zoom-in; }
 .eb-print img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .eb-print span, .eb-viewer button {
   position: absolute;
@@ -152,10 +152,10 @@
 .eb-photos .eb-print:first-child span { left: 6%; right: auto; }
 .eb-print:is(:hover, :focus-visible) { z-index: 1; }
 .eb-print:is(:hover, :focus-visible) span { background: var(--eb-leaf); }
-.eb-viewer { max-width: min(92vw, 1100px); max-height: 94dvh; color: #fff9e9; }
+.eb-viewer { max-width: min(92vw, 1100px); max-height: 94vh; max-height: 94dvh; color: #fff9e9; }
 .eb-viewer::backdrop { background: #120c08e8; }
 .eb-viewer figure { margin: 0; }
-.eb-viewer img { display: block; max-height: 73dvh; max-width: 100%; margin: auto; border-radius: 16px; }
+.eb-viewer img { display: block; max-height: 73vh; max-height: 73dvh; max-width: 100%; margin: auto; border-radius: 16px; }
 .eb-photos .eb-viewer img { width: min(430px, 64dvh); height: auto; }
 .eb-viewer figcaption { text-align: center; margin-top: 16px; }
 .eb-viewer button { right: 10px; top: 10px; width: 44px; height: 44px; }

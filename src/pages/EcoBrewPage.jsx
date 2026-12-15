@@ -72,6 +72,15 @@ function ProjectPhoto({ src, alt }) {
   const { language, t } = useLanguage()
   const caption = t(alt)
 
+  if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) {
+    return (
+      <a className="eb-print" href={src}>
+        <img src={src} alt={caption} loading="lazy" />
+        <span aria-hidden="true">+</span>
+      </a>
+    )
+  }
+
   return (
     <>
       <button className="eb-print" type="button" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { watchMedia } from '../utils/watchMedia.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 
 export default function AnimatedCounter({ value, label, duration = 1400 }) {
@@ -32,18 +33,18 @@ export default function AnimatedCounter({ value, label, duration = 1400 }) {
     function onMotionChange() {
       if (motion.matches) { started = true; observer?.disconnect(); finish() }
     }
-    if (motion.matches || !('IntersectionObserver' in window)) start()
+    if (motion.matches || typeof IntersectionObserver !== 'function') start()
     else {
       observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) { start(); observer.disconnect() }
       }, { threshold: 0.15 })
       observer.observe(ref.current)
     }
-    motion.addEventListener('change', onMotionChange)
+    const unsubscribe = watchMedia(motion, onMotionChange)
     return () => {
       cancelAnimationFrame(frame)
       observer?.disconnect()
-      motion.removeEventListener('change', onMotionChange)
+      unsubscribe()
     }
   }, [value, duration])
 
