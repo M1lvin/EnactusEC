@@ -18,5 +18,7 @@
 .ec-join-hint { color: var(--muted); font-size: 14px; }
 .ec-join-error { color: var(--error); font-size: 14px; }
 .ec-join-submit { justify-self: start; }
-.ec-join-success { margin-top: 28px; }
+.ec-join-submit:disabled { cursor: default; background: var(--surface); color: var(--text) !important; }
+.ec-join-success { margin-top: 20px; }
+.ec-join-success .ec-action { margin-top: 12px; }
 @media (max-width: 650px) { .ec-join-submit { width: 100%; justify-content: center; } }

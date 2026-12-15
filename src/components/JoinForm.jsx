@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { site } from '../data/site.js'
 import './JoinForm.css'
 import { useLanguage } from '../context/LanguageContext.jsx'
@@ -23,13 +23,8 @@ export default function JoinForm() {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const formRef = useRef(null)
-  const successRef = useRef(null)
-
-  useEffect(() => {
-    if (submitted) successRef.current?.focus()
-  }, [submitted])
-
   function onChange(event) {
+    setSubmitted(false)
     const { name, value } = event.target
     setValues(current => ({ ...current, [name]: value }))
   }
@@ -42,6 +37,7 @@ export default function JoinForm() {
 
   function onSubmit(event) {
     event.preventDefault()
+    if (submitted) return
     const nextErrors = Object.fromEntries(Object.entries(values).map(([name, value]) => [name, validateField(name, value)]))
     setErrors(nextErrors)
     const invalid = Object.keys(values).find(name => nextErrors[name])
@@ -60,14 +56,6 @@ export default function JoinForm() {
     onChange, onBlur, 'aria-invalid': Boolean(errors[name]),
     'aria-describedby': `${id}-${name}-hint${errors[name] ? ` ${id}-${name}-error` : ''}`,
   })
-
-  if (submitted) return (
-    <div className="ec-join-success">
-      <h3 ref={successRef} tabIndex={-1}>{t('Поля успешно проверены')}</h3>
-      <p>{t('Данные прошли проверку в браузере. Чтобы обсудить вступление, напишите команде в Instagram.')}</p>
-      <a className="ec-action" href={site.contacts.instagram.href}>{t('Связаться в Instagram')}</a>
-    </div>
-  )
 
   return (
     <>
@@ -93,8 +81,18 @@ export default function JoinForm() {
           <span className="ec-join-hint" id={`${id}-motivation-hint`}>{t('Не менее 20 символов. Обязательное поле.')}</span>
           {errors.motivation && <span className="ec-join-error" id={`${id}-motivation-error`}>{t(errors.motivation)}</span>}
         </div>
-        <button className="ec-action ec-join-submit" type="submit">{t('Проверить заявку')}</button>
+        <button className="ec-action ec-join-submit" type="submit" disabled={submitted}>
+          {t(submitted ? 'Поля успешно проверены' : 'Проверить заявку')}
+        </button>
       </form>
+      <div role="status">
+        {submitted && (
+          <div className="ec-join-success">
+            <p>{t('Данные прошли проверку в браузере. Чтобы обсудить вступление, напишите команде в Instagram.')}</p>
+            <a className="ec-action" href={site.contacts.instagram.href}>{t('Связаться в Instagram')}</a>
+          </div>
+        )}
+      </div>
     </>
   )
 }
