@@ -1,6 +1,9 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Записей в хронике': 'Timeline entries',
+  'Тема проекта': 'Project topic',
+  'Все темы': 'All topics',
   'Награды': 'Awards',
   'Проверьте формат номера и расположение скобок.': 'Check the phone number format and parentheses.',
   'ФИО': 'Full name',

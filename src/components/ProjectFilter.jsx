@@ -4,9 +4,9 @@ export default function ProjectFilter({ options, value, onChange }) {
   const { t } = useLanguage()
   return (
     <label className="catalogue-filter">
-      <span className="ec-sr-only">{t('Направление проекта')}</span>
+      <span className="ec-sr-only">{t('Тема проекта')}</span>
       <select id="project-direction" value={value} onChange={event => onChange(event.target.value)}>
-        <option value="all">{t('Все направления')}</option>
+        <option value="all">{t('Все темы')}</option>
         {options.map(option => <option key={option.id} value={option.id}>{t(option.label)}</option>)}
       </select>
     </label>
