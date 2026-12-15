@@ -64,7 +64,6 @@ export default function TeamLife() {
                 <div className="ec-team-life-frame" aria-hidden={!alternate} data-active={alternate}>
                   <ClubPhoto photo={teamLifeAlternates[index]} />
                 </div>
-                <figcaption>{t(photo.caption)}</figcaption>
                 <button
                   type="button"
                   className="ec-team-life-switch"
@@ -73,6 +72,7 @@ export default function TeamLife() {
                   onClick={() => setAlternateFrames(frames => switchFrame(frames, index))}
                 />
                 <span className="ec-sr-only" id={`team-life-photo-${index}`}>{t(currentPhoto.alt)}</span>
+                <figcaption>{t(photo.caption)}</figcaption>
               </figure>
             )
           })}

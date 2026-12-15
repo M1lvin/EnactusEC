@@ -38,6 +38,7 @@
 .ec-team-life-frame[data-active="true"] { opacity: 1; }
 
 .ec-team-life-track figcaption {
+  pointer-events: none;
   position: absolute;
   inset: auto 0 0;
   padding: 2rem clamp(16px, 2vw, 28px) 1rem;
@@ -56,6 +57,7 @@
 }
 
 .ec-team-life-switch {
+  z-index: 1;
   position: absolute;
   inset: 0;
   width: 100%;
