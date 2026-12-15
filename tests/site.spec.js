@@ -172,7 +172,7 @@ test('startup offers recovery when JavaScript fails', async ({ page }) => {
 
 test('accessible groups, labels and contrast in both themes', async ({ page }) => {
   test.setTimeout(90000)
-  for (const path of ['/join', '/achievements']) {
+  for (const path of ['/join', '/achievements', '/students']) {
     await page.goto(path)
     for (const theme of ['light','dark']) {
       await page.selectOption('#theme-preference', theme)

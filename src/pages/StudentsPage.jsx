@@ -59,8 +59,8 @@ function Activities({ copy, onPick }) {
           <ul>
             {copy.ideas.map(idea => (
               <li key={idea.id}>
-                <a href="#join" aria-labelledby={`idea-${idea.id}`} onClick={() => onPick(idea.id)}>
-                  <h3 id={`idea-${idea.id}`}>{idea.title}<Arrow direction="next" /></h3>
+                <a href="#join" onClick={() => onPick(idea.id)}>
+                  <h3>{idea.title}<Arrow direction="next" /></h3>
                   <p>{idea.text}</p>
                 </a>
               </li>
@@ -85,9 +85,9 @@ function StudentProjects({ copy }) {
         <ul>
           {projects.map(project => (
             <li key={project.id}>
-              <Link to={`/projects/${project.id}`} aria-labelledby={`students-${project.id}`}>
+              <Link to={`/projects/${project.id}`}>
                 <ProjectLogo src={project.logo} />
-                <h3 id={`students-${project.id}`}>{project.wordmark?.join('') || project.name}</h3>
+                <h3>{project.wordmark?.join('') || project.name}</h3>
                 <p>
                   {t(project.description)}
                   {project.statusNote && <strong>{t(project.statusNote)}</strong>}
