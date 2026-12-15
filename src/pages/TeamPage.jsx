@@ -3,7 +3,7 @@ import TeamCard from '../components/TeamCard.jsx'
 import ClubPhoto from '../components/ClubPhoto.jsx'
 import ActionLink from '../components/ActionLink.jsx'
 import { media } from '../data/media.js'
-import { advisors, leadership, teamGroups } from '../data/team.js'
+import { curator, leadership, teamGroups } from '../data/team.js'
 import { site } from '../data/site.js'
 import './TeamPage.css'
 import { useLanguage } from '../context/LanguageContext.jsx'
@@ -39,20 +39,16 @@ export default function TeamPage() {
         </section>
 
         <section className="ec-team-section" aria-labelledby="team-advisors">
-          <h2 id="team-advisors">{t('Куратор и наставники')}</h2>
-          <div className="ec-team-advisors">
-            {advisors.map(({ id, name, role, description, source, sourceLabel, photo }) => (
-              <article key={id} className={photo ? 'ec-team-advisor-with-photo' : undefined}>
-                {photo && <ClubPhoto photo={photo} className="ec-team-advisor-photo" />}
-                <div className="ec-team-advisor-details">
-                  <p className="ec-team-role">{t(role)}</p>
-                  <h3 lang="ru">{name}</h3>
-                  <p>{t(description)}</p>
-                  <a href={source}>{t(sourceLabel)}</a>
-                </div>
-              </article>
-            ))}
-          </div>
+          <h2 id="team-advisors">{t('Куратор команды')}</h2>
+          <article className="ec-team-curator">
+            <ClubPhoto photo={curator.photo} className="ec-team-curator-photo" />
+            <div className="ec-team-curator-details">
+              <p className="ec-team-curator-role">{t(curator.role)}</p>
+              <h3 lang="ru">{curator.name}</h3>
+              <p>{t(curator.description)}</p>
+              <a href={curator.source}>{t(curator.sourceLabel)}</a>
+            </div>
+          </article>
         </section>
 
         <section className="ec-team-section" aria-labelledby="team-members">

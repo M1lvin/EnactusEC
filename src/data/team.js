@@ -56,27 +56,16 @@ export const teamGroups = [
   },
 ]
 
-export const advisors = [
-  {
-    id: 'academic',
-    name: 'Жибек Эргешовна Алыкулова',
-    role: 'Куратор и академический эдвайзер',
-    photo: {
-      src: zhibekPhoto,
-      width: 1200,
-      height: 795,
-      alt: 'Жибек Эргешовна Алыкулова с табличкой «Инженерный колледж»',
-    },
-    description: 'Помогает студентам развивать проекты и поддерживает команду как наставник.',
-    source: 'https://www.instagram.com/enactus_kyrgyzstan/reel/DZS1CqgiQOi/',
-    sourceLabel: 'Награда от Enactus Кыргызстан',
+export const curator = {
+  name: 'Жибек Эргешовна Алыкулова',
+  role: 'Куратор и академический эдвайзер',
+  photo: {
+    src: zhibekPhoto,
+    width: 1200,
+    height: 795,
+    alt: 'Жибек Эргешовна Алыкулова с табличкой «Инженерный колледж»',
   },
-  {
-    id: 'business',
-    name: 'Максим Алексеевич Саткеев',
-    role: 'Бизнес-эдвайзер',
-    description: 'Делится опытом работы в Enactus и помогает команде развивать проекты.',
-    source: 'https://www.instagram.com/enactus_ec/p/DgaC92NjbPx/',
-    sourceLabel: 'Представление от команды',
-  },
-]
+  description: 'Помогает студентам развивать проекты и поддерживает команду как наставник.',
+  source: 'https://www.instagram.com/enactus_kyrgyzstan/reel/DZS1CqgiQOi/',
+  sourceLabel: 'Награда от Enactus Кыргызстан',
+}
