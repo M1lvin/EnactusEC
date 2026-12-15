@@ -31,6 +31,7 @@ export default function JoinForm() {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const formRef = useRef(null)
+
   function onChange(event) {
     setSubmitted(false)
     const { name, value } = event.target

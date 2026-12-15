@@ -41,13 +41,3 @@
   object-fit: contain;
   object-position: center;
 }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ec-project-cover img {
-    transition: transform 360ms ease;
-  }
-
-  :is(.ec-about-project-card, .ec-project-card):hover .ec-project-cover img {
-    transform: scale(1.035);
-  }
-}
