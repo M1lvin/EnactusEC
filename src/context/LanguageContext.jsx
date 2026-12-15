@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
 const english = {
+  'Награды': 'Awards',
   'Проверьте формат номера и расположение скобок.': 'Check the phone number format and parentheses.',
   'ФИО': 'Full name',
   'Введите фамилию и имя.': 'Enter your family name and given name.',

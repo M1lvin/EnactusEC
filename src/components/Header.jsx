@@ -103,7 +103,7 @@ export default function Header({ links, clubName, description }) {
       </nav>
       <div className="ec-header-actions">
         {join && <NavLink className="ec-join" to={join.to} onClick={closeNavigation}>{t(join.label)}</NavLink>}
-        <div className="ec-language-switch" aria-label={language === 'en' ? 'Choose language' : 'Выбрать язык'}>
+        <div className="ec-language-switch" role="group" aria-label={language === 'en' ? 'Choose language' : 'Выбрать язык'}>
           <button type="button" lang="en" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>EN</button>
           <span aria-hidden="true" />
           <button type="button" lang="ru" aria-pressed={language === 'ru'} onClick={() => setLanguage('ru')}>RU</button>

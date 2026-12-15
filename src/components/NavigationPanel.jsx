@@ -4,7 +4,7 @@ import ClubPhoto from './ClubPhoto.jsx'
 import { ProjectLogo } from './ProjectBrand.jsx'
 
 export default function NavigationPanel({ item, description, open, onNavigate }) {
-  return <div className="nav-panel" id={`panel-${item.id}`} aria-labelledby={`nav-${item.id}`} hidden={!open}>
+  return <div role="group" className="nav-panel" id={`panel-${item.id}`} aria-labelledby={`nav-${item.id}`} hidden={!open}>
     <div className="nav-panel-inner">
       <div>
         <h2>{item.label}</h2>

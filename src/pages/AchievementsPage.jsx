@@ -111,7 +111,7 @@ function AwardYear({ year, entries }) {
   return (
     <section className="ec-awards-timeline" aria-labelledby={`year-${year}`}>
       <div className="ec-awards-year ec-container">
-        <h2 id={`year-${year}`}>{year}</h2>
+        <h2 id={`year-${year}`}><span className="ec-sr-only">{t('Награды')} </span>{year}</h2>
         {entries.map((entry, index) => (
           <RevealSection
             key={entry.id}
@@ -161,7 +161,7 @@ function ChronicleYear({ year, items }) {
   return (
     <section className="ec-awards-season" aria-labelledby={`season-${year}`}>
       <div className="ec-awards-yearbook">
-        <h3 id={`season-${year}`}>{year}</h3>
+        <h3 id={`season-${year}`}><span className="ec-sr-only">{t('Хроника')} </span>{year}</h3>
         {photo && (
           <figure>
             <div className="ec-awards-print">
