@@ -21,14 +21,21 @@ export default function TeamPage() {
 
         <section className="ec-team-section" aria-labelledby="team-leadership">
           <h2 id="team-leadership">{t('Руководство клуба')}</h2>
-          <dl className="ec-team-leadership">
-            {leadership.map(({ role, name }) => (
-              <div key={name}>
-                <dt>{t(role)}</dt>
-                <dd lang="ru">{name}</dd>
-              </div>
+          <ul className="ec-team-leadership" role="list">
+            {leadership.map(({ role, name, portrait, framing }) => (
+              <li key={name}>
+                <figure className="ec-team-profile">
+                  <div className="ec-team-portrait">
+                    <img {...portrait} style={framing} alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <figcaption className="ec-team-profile-caption">
+                    <span className="ec-team-profile-name" lang="ru">{name}</span>
+                    <span className="ec-team-profile-role">{t(role)}</span>
+                  </figcaption>
+                </figure>
+              </li>
             ))}
-          </dl>
+          </ul>
         </section>
 
         <section className="ec-team-section" aria-labelledby="team-advisors">

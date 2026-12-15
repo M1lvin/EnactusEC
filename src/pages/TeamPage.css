@@ -14,17 +14,51 @@
 
 .ec-team-leadership {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
   margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.ec-team-leadership > div {
-  padding: 18px 0;
-  border-block: 1px solid var(--border);
+
+.ec-team-leadership > li:first-child { --team-profile-accent: var(--accent); }
+
+.ec-team-profile {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
-.ec-team-leadership dt { color: var(--muted); }
-.ec-team-leadership dd {
-  margin: 8px 0 0;
-  font: 900 clamp(1.75rem, 4vw, 2.75rem) / 1.05 var(--heading);
+
+.ec-team-portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--chrome);
 }
+
+.ec-team-portrait img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.ec-team-profile-caption {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: clamp(14px, 2.3vw, 26px);
+  border-block-start: 3px solid var(--team-profile-accent, transparent);
+}
+
+.ec-team-profile-name {
+  font: 900 clamp(1.7rem, 3.8vw, 2.75rem) / 1.05 var(--heading);
+  letter-spacing: -.025em;
+}
+
+.ec-team-profile-role { color: var(--muted); }
 
 .ec-team-advisors article {
   padding: clamp(18px, 3vw, 28px);
@@ -43,6 +77,9 @@
 
 @media (max-width: 600px) {
   .ec-team-leadership, .ec-team-advisors, .ec-team-grid { grid-template-columns: 1fr; }
-  .ec-team-leadership { gap: 0; }
-  .ec-team-leadership > div + div { border-top: 0; }
+  .ec-team-profile { display: grid; grid-template-columns: minmax(100px, 37%) minmax(0, 1fr); }
+  .ec-team-profile-caption {
+    border-block-start: 0;
+    border-inline-start: 3px solid var(--team-profile-accent, transparent);
+  }
 }

@@ -1,10 +1,28 @@
 import { projects } from './projects.js'
+import captainPortrait from '../media/team-uluy.jpg'
+import adinaPortrait from '../media/team-adina.jpg'
+import umayPortrait from '../media/team-umay.jpg'
 
-// Руководство и отделы из enactus-ec-main (версия от 13 декабря 2026 года).
+// Портреты и написание имени капитана предоставлены владельцем сайта.
 export const leadership = [
-  { name: 'Улук', role: 'Капитан команды' },
-  { name: 'Адина', role: 'Вице-капитан' },
-  { name: 'Умай', role: 'Вице-капитан' },
+  {
+    name: 'Улуй',
+    role: 'Капитан команды',
+    portrait: { src: captainPortrait, width: 960, height: 1280 },
+    framing: { width: '214.3%', left: '-61.6%', top: '-92.9%' },
+  },
+  {
+    name: 'Адина',
+    role: 'Вице-капитан',
+    portrait: { src: adinaPortrait, width: 1920, height: 2560 },
+    framing: { width: '283%', left: '-88.4%', top: '-100.8%' },
+  },
+  {
+    name: 'Умай',
+    role: 'Вице-капитан',
+    portrait: { src: umayPortrait, width: 1112, height: 1280 },
+    framing: { width: '152.7%', left: '-32.4%', top: '-26.9%' },
+  },
 ]
 
 const easyGo = projects.find(project => project.id === 'easygo')
